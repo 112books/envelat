@@ -34,10 +34,11 @@ function envelat_clean_repeat( array $input ): array {
 		) : null;
 	}
 	ksort( $except );
+	$until = envelat_clean_date( $input['until'] ?? '' );
 	return array(
 		'freq'     => $freq,
 		'interval' => min( 99, max( 1, (int) ( $input['interval'] ?? 1 ) ) ),
-		'until'    => envelat_clean_date( $input['until'] ?? '' ),
+		'until'    => $until,
 		'except'   => $except,
 	);
 }
@@ -70,7 +71,9 @@ function envelat_save_fields( int $post_id, array $input ): void {
 		}
 	}
 	$set( 'envelat_links', $links );
-	$set( 'envelat_repeat', envelat_clean_repeat( (array) ( $input['repeat'] ?? array() ) ) );
+	if ( ! empty( $input['price'] ) ) {
+		delete_post_meta( $post_id, 'envelat_price_unknown' );
+	}
 
 	$raw   = trim( (string) ( $input['start'] ?? '' ) );
 	$start = envelat_clean_datetime( $raw );
@@ -83,15 +86,17 @@ function envelat_save_fields( int $post_id, array $input ): void {
 		$set( 'envelat_end', '' );
 	}
 
-	$start = (string) get_post_meta( $post_id, 'envelat_start', true );
-	$set(
-		'envelat_until',
-		$start ? envelat_last_end(
-			$start,
-			(string) get_post_meta( $post_id, 'envelat_end', true ),
-			(array) ( get_post_meta( $post_id, 'envelat_repeat', true ) ?: array() )
-		) : ''
-	);
+	$start  = (string) get_post_meta( $post_id, 'envelat_start', true );
+	$repeat = envelat_clean_repeat( (array) ( $input['repeat'] ?? array() ) );
+	// Un final anterior a l'inici faria desaparèixer l'activitat.
+	if ( $start && ! empty( $repeat['until'] ) && $repeat['until'] < substr( $start, 0, 10 ) ) {
+		$repeat['until'] = substr( $start, 0, 10 );
+	}
+	$set( 'envelat_repeat', $repeat );
+
+	$moved = array_column( array_filter( $repeat['except'] ?? array() ), 'start' );
+	$set( 'envelat_from', $start ? min( array_merge( array( $start ), $moved ) ) : '' );
+	$set( 'envelat_until', $start ? envelat_last_end( $start, (string) get_post_meta( $post_id, 'envelat_end', true ), $repeat ) : '' );
 }
 
 /** @return string[] claus del que falta: date, space, type, image. */

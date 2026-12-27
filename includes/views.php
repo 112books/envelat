@@ -11,7 +11,12 @@ function envelat_date( string $format, string $local ): string {
 }
 
 function envelat_price_label( int $post_id ): string {
-	return (string) get_post_meta( $post_id, 'envelat_price', true ) ?: __( 'Free', 'envelat' );
+	$price = (string) get_post_meta( $post_id, 'envelat_price', true );
+	if ( '' !== $price ) {
+		return $price;
+	}
+	// Importada sense preu: no es pot anunciar com a gratuïta.
+	return get_post_meta( $post_id, 'envelat_price_unknown', true ) ? '' : __( 'Free', 'envelat' );
 }
 
 /** Primer tipus de l'activitat i el seu color. */
@@ -103,7 +108,15 @@ function envelat_month_of( string $value ): string {
 
 function envelat_calendar_view( $atts ): string {
 	global $wp_locale;
-	$atts = shortcode_atts( array( 'month' => '' ), $atts, 'envelat_calendar' );
+	$atts = shortcode_atts(
+		array(
+			'month' => '',
+			'type'  => '',
+			'space' => '',
+		),
+		$atts,
+		'envelat_calendar'
+	);
 	envelat_enqueue_assets();
 
 	// phpcs:ignore WordPress.Security -- navegació pública, validada amb envelat_month_of.
@@ -116,6 +129,8 @@ function envelat_calendar_view( $atts ): string {
 		array(
 			'from'  => "$month-01",
 			'to'    => $last,
+			'type'  => $atts['type'],
+			'space' => $atts['space'],
 			'limit' => 1000,
 		)
 	);
@@ -244,7 +259,9 @@ function envelat_single_data( int $post_id ): string {
 	if ( $place ) {
 		$out .= '<dt>' . esc_html__( 'Where', 'envelat' ) . '</dt><dd>' . esc_html( $place ) . '</dd>';
 	}
-	$out  .= '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( envelat_price_label( $post_id ) ) . '</dd></dl>';
+	$price = envelat_price_label( $post_id );
+	$out  .= $price ? '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( $price ) . '</dd>' : '';
+	$out  .= '</dl>';
 	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
 	if ( $links ) {
 		$kinds = envelat_link_kinds();
@@ -338,7 +355,14 @@ function envelat_register_views(): void {
 		'default' => $default,
 	);
 	$blocks = array(
-		'calendar' => array( 'envelat_calendar_view', array( 'month' => $string( '' ) ) ),
+		'calendar' => array(
+			'envelat_calendar_view',
+			array(
+				'month' => $string( '' ),
+				'type'  => $string( '' ),
+				'space' => $string( '' ),
+			),
+		),
 		'list'     => array(
 			'envelat_list_view',
 			array(

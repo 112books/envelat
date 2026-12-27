@@ -24,7 +24,7 @@ function envelat_events( array $args ): array {
 		'no_found_rows'  => true,
 		'meta_query'     => array(
 			array(
-				'key'     => 'envelat_start',
+				'key'     => 'envelat_from',
 				'value'   => "$to 23:59",
 				'compare' => '<=',
 			),
@@ -46,7 +46,10 @@ function envelat_events( array $args ): array {
 	}
 
 	$found = array();
-	foreach ( get_posts( $query ) as $id ) {
+	$ids   = get_posts( $query );
+	// Sense això es fa una consulta per cada activitat.
+	_prime_post_caches( $ids, true, true );
+	foreach ( $ids as $id ) {
 		$occurrences = envelat_occurrences(
 			(string) get_post_meta( $id, 'envelat_start', true ),
 			(string) get_post_meta( $id, 'envelat_end', true ),

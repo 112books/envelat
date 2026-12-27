@@ -31,6 +31,9 @@ abstract class Envelat_TestCase extends PHPUnit\Framework\TestCase {
 	/** Crea una activitat amb els camps donats. */
 	protected function event( array $meta = array(), array $post = array() ): int {
 		$id = wp_insert_post( $post + array( 'post_type' => 'envelat_event', 'post_status' => 'publish', 'post_title' => 'Acte' ) );
+		if ( isset( $meta['envelat_start'] ) ) {
+			$meta += array( 'envelat_from' => $meta['envelat_start'] );
+		}
 		foreach ( $meta as $key => $value ) {
 			update_post_meta( $id, $key, wp_slash( $value ) );
 		}

@@ -5,8 +5,52 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Adreces en l'idioma del web (no en el de qui té el tauler obert). Es decideixen un sol cop.
+ */
+function envelat_slugs(): array {
+	$saved = get_option( 'envelat_slugs' );
+	if ( is_array( $saved ) ) {
+		return $saved;
+	}
+	$locale = get_locale();
+	$mo     = new MO();
+	foreach ( array( WP_LANG_DIR . "/plugins/envelat-$locale.mo", ENVELAT_DIR . "languages/envelat-$locale.mo" ) as $file ) {
+		if ( is_readable( $file ) && $mo->import_from_file( $file ) ) {
+			break;
+		}
+	}
+	// Els textos han de constar al fitxer de traduccions.
+	$words = array(
+		'events' => array( 'events', _x( 'events', 'URL slug', 'envelat' ) ),
+		'type'   => array( 'event-type', _x( 'event-type', 'URL slug', 'envelat' ) ),
+		'space'  => array( 'space', $slugs['space'] ),
+	);
+	$slugs = array();
+	foreach ( $words as $key => list( $original ) ) {
+		$slugs[ $key ] = sanitize_title( $mo->translate( $original, 'URL slug' ) );
+	}
+	update_option( 'envelat_slugs', $slugs );
+	return $slugs;
+}
+
+/** Si el web ja té una pàgina amb aquesta adreça, mana la pàgina. */
+function envelat_archive_slug(): string|false {
+	$slug = envelat_slugs()['events'];
+	$page = get_page_by_path( $slug );
+	return $page && 'publish' === $page->post_status ? false : $slug;
+}
+
+/** En publicar o treure aquesta pàgina cal refer les adreces. */
+function envelat_page_changed( int $post_id, WP_Post $post ): void {
+	if ( 'page' === $post->post_type && str_starts_with( $post->post_name, envelat_slugs()['events'] ) ) {
+		delete_option( 'rewrite_rules' );
+	}
+}
+add_action( 'save_post', 'envelat_page_changed', 10, 2 );
+
 function envelat_register_data(): void {
-	$slug = _x( 'events', 'URL slug', 'envelat' );
+	$slugs = envelat_slugs();
 
 	register_post_type(
 		'envelat_event',
@@ -24,13 +68,13 @@ function envelat_register_data(): void {
 			'show_in_rest' => true,
 			'menu_icon'    => 'dashicons-calendar-alt',
 			'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', ),
-			'has_archive'  => $slug,
-			'rewrite'      => array( 'slug' => $slug ),
+			'has_archive'  => envelat_archive_slug(),
+			'rewrite'      => array( 'slug' => $slugs['events'] ),
 		)
 	);
 
 	$taxonomies = array(
-		'envelat_type'  => array( __( 'Event types', 'envelat' ), __( 'Event type', 'envelat' ), _x( 'event-type', 'URL slug', 'envelat' ) ),
+		'envelat_type'  => array( __( 'Event types', 'envelat' ), __( 'Event type', 'envelat' ), $slugs['type'] ),
 		'envelat_space' => array( __( 'Spaces', 'envelat' ), __( 'Space', 'envelat' ), _x( 'space', 'URL slug', 'envelat' ) ),
 	);
 	foreach ( $taxonomies as $name => list( $plural, $singular, $url ) ) {
@@ -64,6 +108,8 @@ function envelat_register_data(): void {
 	// Les dates són en hora local del web, format 'Y-m-d H:i'. S'editen només des de la caixa pròpia.
 	$fields = array(
 		'envelat_start'      => 'string',
+		'envelat_from'       => 'string',
+		'envelat_price_unknown' => 'boolean',
 		'envelat_end'        => 'string',
 		'envelat_until'      => 'string',
 		'envelat_venue_text' => 'string',

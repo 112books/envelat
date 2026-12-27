@@ -24,7 +24,7 @@
 	}
 
 	register('weather', t.weather, function () { return []; });
-	register('calendar', t.calendar, function (a, set) { return [text('month', a, set)]; });
+	register('calendar', t.calendar, function (a, set) { return [text('month', a, set), text('type', a, set), text('space', a, set)]; });
 	register('list', t.list, function (a, set) {
 		return [
 			el(C.SelectControl, { key: 'when', label: t.when, value: a.when, options: [{ value: 'upcoming', label: t.upcoming }, { value: 'past', label: t.past }], onChange: function (v) { set({ when: v }); } }),

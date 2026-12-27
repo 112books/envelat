@@ -130,6 +130,11 @@ function envelat_import_one( string $key, array $unit ): string {
 				'post_author'   => $source->post_author,
 				'post_date'     => $source->post_date,
 				'post_password' => $source->post_password,
+				// Marcada des del primer moment: si el procés es talla, no es torna a importar.
+				'meta_input'    => array(
+					'envelat_imported_from' => $key,
+					'envelat_old_slug'      => $source->post_name,
+				),
 			)
 		),
 		true
@@ -137,8 +142,9 @@ function envelat_import_one( string $key, array $unit ): string {
 	if ( is_wp_error( $id ) ) {
 		return $source->post_title . ': ' . $id->get_error_message();
 	}
-	update_post_meta( $id, 'envelat_imported_from', $key );
-	update_post_meta( $id, 'envelat_old_slug', $source->post_name );
+	if ( '' === trim( (string) get_post_meta( $source->ID, '_EventCost', true ) ) ) {
+		update_post_meta( $id, 'envelat_price_unknown', 1 );
+	}
 
 	$url = (string) get_post_meta( $source->ID, '_EventURL', true );
 	envelat_save_fields(
@@ -166,6 +172,7 @@ function envelat_import_one( string $key, array $unit ): string {
 		$space = envelat_ensure_term( $venue->post_title, 'envelat_space' );
 		if ( $space ) {
 			wp_set_object_terms( $id, array( $space ), 'envelat_space' );
+			add_term_meta( $space, 'envelat_old_slug', $venue->post_name, true );
 			$address = implode( ', ', array_filter( array( get_post_meta( $venue->ID, '_VenueAddress', true ), get_post_meta( $venue->ID, '_VenueCity', true ) ) ) );
 			if ( $address && ! term_description( $space ) ) {
 				wp_update_term( $space, 'envelat_space', array( 'description' => wp_slash( $address ) ) );
@@ -173,9 +180,9 @@ function envelat_import_one( string $key, array $unit ): string {
 		}
 	}
 
-	$categories = $wpdb->get_col(
+	$categories = $wpdb->get_results(
 		$wpdb->prepare(
-			"SELECT t.name FROM {$wpdb->terms} t
+			"SELECT t.name, t.slug FROM {$wpdb->terms} t
 			JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id
 			JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id
 			WHERE tt.taxonomy = 'tribe_events_cat' AND tr.object_id = %d",
@@ -183,15 +190,40 @@ function envelat_import_one( string $key, array $unit ): string {
 		)
 	);
 	$types      = array();
-	foreach ( $categories as $name ) {
-		$types[] = envelat_ensure_term( html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ), 'envelat_type' );
+	foreach ( $categories as $category ) {
+		$type = envelat_ensure_term( html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ), 'envelat_type' );
+		if ( $type ) {
+			add_term_meta( $type, 'envelat_old_slug', $category->slug, true );
+		}
+		$types[] = $type;
 	}
 	wp_set_object_terms( $id, array_values( array_filter( $types ) ), 'envelat_type' );
 	return '';
 }
 
-/** Importa un lot. Les que fallen s'aparten perquè no encallin les següents. */
+/** Només una importació alhora: dos clics seguits duplicarien les activitats. */
 function envelat_import_run( int $batch = 50 ): array {
+	$lock = (int) get_option( 'envelat_import_lock' );
+	if ( $lock && time() - $lock > 10 * MINUTE_IN_SECONDS ) {
+		delete_option( 'envelat_import_lock' );
+	}
+	// add_option falla si ja existeix: és la comprovació i el bloqueig en un sol pas.
+	if ( ! add_option( 'envelat_import_lock', time(), '', false ) ) {
+		return array(
+			'done'      => 0,
+			'remaining' => count( array_diff_key( envelat_import_units(), array_flip( envelat_imported_keys() ) ) ),
+			'errors'    => array( __( 'An import is already running. Wait a moment and try again.', 'envelat' ) ),
+		);
+	}
+	try {
+		return envelat_import_batch( $batch );
+	} finally {
+		delete_option( 'envelat_import_lock' );
+	}
+}
+
+/** Importa un lot. Les que fallen s'aparten perquè no encallin les següents. */
+function envelat_import_batch( int $batch ): array {
 	$failed  = (array) get_option( 'envelat_import_failed', array() );
 	$pending = array_diff_key( envelat_import_units(), array_flip( array_merge( envelat_imported_keys(), $failed ) ) );
 	$done    = 0;
@@ -213,23 +245,46 @@ function envelat_import_run( int $batch = 50 ): array {
 	);
 }
 
-/** Adreça nova per a una adreça antiga d'activitat, o ''. */
+/** Adreça nova per a una adreça antiga d'activitat, categoria o lloc; o ''. */
 function envelat_old_address_target( string $request ): string {
 	// Mentre l'extensió d'origen hi sigui, les seves adreces són seves.
 	if ( post_type_exists( 'tribe_events' ) ) {
 		return '';
 	}
 	$options = (array) get_option( 'tribe_events_calendar_options', array() );
-	$base    = preg_quote( $options['singleEventsSlug'] ?? 'event', '#' );
 	$path    = (string) wp_parse_url( $request, PHP_URL_PATH );
-	if ( ! preg_match( "#/$base/([^/]+)(/\\d{4}-\\d{2}-\\d{2}(/\\d+)?)?/?$#", $path, $match ) ) {
+	$archive = preg_quote( $options['eventsSlug'] ?? 'events', '#' );
+
+	$terms = array(
+		'envelat_type'  => "#/$archive/category/(?:[^/]+/)*?([^/]+)/?$#",
+		'envelat_space' => '#/venue/([^/]+)/?$#',
+	);
+	foreach ( $terms as $taxonomy => $pattern ) {
+		if ( preg_match( $pattern, $path, $match ) ) {
+			$found = get_terms(
+				array(
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'meta_key'   => 'envelat_old_slug',
+					'meta_value' => sanitize_title( $match[1] ),
+				)
+			);
+			return is_array( $found ) && $found ? (string) get_term_link( $found[0] ) : '';
+		}
+	}
+
+	$base = preg_quote( $options['singleEventsSlug'] ?? 'event', '#' );
+	if ( ! preg_match( "#/$base/([^/]+)(?:/(\\d{4}-\\d{2}-\\d{2})(?:/\\d+)?)?/?$#", $path, $match ) ) {
 		return '';
 	}
 	$found = get_posts(
 		array(
 			'post_type'      => 'envelat_event',
 			'post_status'    => 'publish',
-			'posts_per_page' => 1,
+			'posts_per_page' => -1,
+			'meta_key'       => 'envelat_start',
+			'orderby'        => 'meta_value',
+			'order'          => 'ASC',
 			'meta_query'     => array(
 				array(
 					'key'   => 'envelat_old_slug',
@@ -238,7 +293,18 @@ function envelat_old_address_target( string $request ): string {
 			),
 		)
 	);
-	return $found ? (string) get_permalink( $found[0] ) : '';
+	if ( ! $found ) {
+		return '';
+	}
+	// D'una sèrie: la data de l'adreça; sense data, la propera.
+	$wanted = $match[2] ?? current_datetime()->format( 'Y-m-d' );
+	foreach ( $found as $post ) {
+		$start = substr( (string) get_post_meta( $post->ID, 'envelat_start', true ), 0, 10 );
+		if ( isset( $match[2] ) ? $start === $wanted : $start >= $wanted ) {
+			return (string) get_permalink( $post );
+		}
+	}
+	return (string) get_permalink( $found[0] );
 }
 
 function envelat_redirect_old_address(): void {
