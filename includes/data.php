@@ -94,6 +94,7 @@ function envelat_activate(): void {
 	envelat_register_feeds();
 	envelat_register_data();
 	flush_rewrite_rules();
+	add_option( 'envelat_redirect', 1 );
 }
 register_activation_hook( ENVELAT_FILE, 'envelat_activate' );
 register_deactivation_hook( ENVELAT_FILE, 'flush_rewrite_rules' );

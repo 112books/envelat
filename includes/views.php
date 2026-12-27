@@ -63,6 +63,11 @@ function envelat_empty(): string {
 	return '<p class="envelat-empty">' . esc_html__( 'No events scheduled', 'envelat' ) . '</p>';
 }
 
+/** El crèdit només surt si s'ha activat. */
+function envelat_credit(): string {
+	return envelat_setting( 'credit' ) ? '<p class="envelat-credit"><small>Powered by <a href="https://linuxbcn.com">LinuxBCN.com</a></small></p>' : '';
+}
+
 function envelat_list_view( $atts ): string {
 	$atts = shortcode_atts(
 		array(
@@ -89,7 +94,7 @@ function envelat_list_view( $atts ): string {
 
 	$events = array_filter( envelat_events( $args ), static fn( $event ) => ( $event['end'] < $now ) === $past );
 	$events = array_slice( $events, 0, $limit );
-	return '<div class="envelat">' . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . '</div>';
+	return '<div class="envelat">' . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . envelat_credit() . '</div>';
 }
 
 function envelat_month_of( string $value ): string {
@@ -175,7 +180,7 @@ function envelat_calendar_view( $atts ): string {
 	$out .= str_repeat( '<td></td>', ( 7 - ( $blank + $length ) % 7 ) % 7 ) . '</tr></tbody></table>';
 
 	if ( ! $events ) {
-		return $out . envelat_empty() . '</div>';
+		return $out . envelat_empty() . envelat_credit() . '</div>';
 	}
 	// La llista de sota és on porten els dies al mòbil.
 	$items = '';
@@ -189,7 +194,7 @@ function envelat_calendar_view( $atts ): string {
 			}
 		}
 	}
-	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul></div>';
+	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_credit() . '</div>';
 }
 
 /** Dades de la fitxa: tipus, quan, on, preu i enllaços. */
