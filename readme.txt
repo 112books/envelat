@@ -47,5 +47,8 @@ Only if you tick "Delete all Envelat data" in the settings.
 * People you work with: personal link, email code, acceptance records, rights and automatic deletion.
 * Event status (cancelled, postponed, sold out), all-day events, structured data, duplicate and "Add to my calendar".
 
+= 1.0.1 =
+* Fixed the address of the space pages, which could change with the language of the logged-in user.
+
 = 1.0.0 =
 * First version.
