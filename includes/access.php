@@ -1,0 +1,100 @@
+<?php
+/**
+ * Enllaç personal, codi per correu i sessió.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Crea un enllaç nou (anul·la l'anterior). Només se'n desa el resum. */
+function envelat_token_create( int $person ): string {
+	$token = bin2hex( random_bytes( 32 ) );
+	update_post_meta( $person, 'envelat_token_hash', hash( 'sha256', $token ) );
+	update_post_meta( $person, 'envelat_token_expires', time() + 30 * DAY_IN_SECONDS );
+	return $token;
+}
+
+/** Persona d'un enllaç vàlid, o 0. */
+function envelat_token_person( string $token ): int {
+	if ( ! preg_match( '/^[0-9a-f]{64}$/', $token ) ) {
+		return 0;
+	}
+	$found = get_posts(
+		array(
+			'post_type'      => 'envelat_person',
+			'post_status'    => 'private',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_key'       => 'envelat_token_hash',
+			'meta_value'     => hash( 'sha256', $token ),
+		)
+	);
+	return $found && (int) get_post_meta( $found[0], 'envelat_token_expires', true ) > time() ? (int) $found[0] : 0;
+}
+
+function envelat_token_revoke( int $person ): void {
+	delete_post_meta( $person, 'envelat_token_hash' );
+	delete_post_meta( $person, 'envelat_token_expires' );
+}
+
+function envelat_code_hash( int $person, string $code ): string {
+	return hash_hmac( 'sha256', "$person:$code", wp_salt( 'auth' ) );
+}
+
+/** Envia un codi de 6 xifres a la persona (o a l'adreça nova que vol confirmar). */
+function envelat_code_send( int $person, string $email = '' ): bool {
+	$email = $email ? sanitize_email( $email ) : ( envelat_person( $person )['email'] ?? '' );
+	if ( ! $email || (int) get_post_meta( $person, 'envelat_code_sent', true ) > time() - MINUTE_IN_SECONDS ) {
+		return false;
+	}
+	$code = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
+	/* translators: %s: codi de sis xifres. */
+	$message = sprintf( __( "Your code is %s\n\nIt is valid for 10 minutes. If you did not ask for it, ignore this message.", 'envelat' ), $code );
+	if ( ! wp_mail( $email, __( 'Your access code', 'envelat' ), $message ) ) {
+		return false;
+	}
+	update_post_meta( $person, 'envelat_code', envelat_code_hash( $person, $code ) );
+	update_post_meta( $person, 'envelat_code_email', wp_slash( $email ) );
+	update_post_meta( $person, 'envelat_code_expires', time() + 10 * MINUTE_IN_SECONDS );
+	update_post_meta( $person, 'envelat_code_tries', 0 );
+	update_post_meta( $person, 'envelat_code_sent', time() );
+	return true;
+}
+
+/** Comprova el codi: un sol ús i cinc intents. */
+function envelat_code_check( int $person, string $code ): bool {
+	$hash  = (string) get_post_meta( $person, 'envelat_code', true );
+	$tries = (int) get_post_meta( $person, 'envelat_code_tries', true );
+	if ( ! $hash || $tries >= 5 || (int) get_post_meta( $person, 'envelat_code_expires', true ) < time() ) {
+		return false;
+	}
+	update_post_meta( $person, 'envelat_code_tries', $tries + 1 );
+	if ( ! hash_equals( $hash, envelat_code_hash( $person, trim( $code ) ) ) ) {
+		return false;
+	}
+	delete_post_meta( $person, 'envelat_code' );
+	return true;
+}
+
+function envelat_session_sign( int $person, int $expires ): string {
+	// Depèn de l'enllaç vigent: en revocar-lo, la sessió cau.
+	return hash_hmac( 'sha256', "$person|$expires|" . get_post_meta( $person, 'envelat_token_hash', true ), wp_salt( 'auth' ) );
+}
+
+function envelat_session_value( int $person ): string {
+	$expires = time() + HOUR_IN_SECONDS;
+	return "$person|$expires|" . envelat_session_sign( $person, $expires );
+}
+
+function envelat_session_person( string $value ): int {
+	$parts = explode( '|', $value );
+	if ( 3 !== count( $parts ) ) {
+		return 0;
+	}
+	list( $person, $expires, $sign ) = $parts;
+	$person  = (int) $person;
+	$expires = (int) $expires;
+	if ( $expires < time() || ! get_post_meta( $person, 'envelat_token_hash', true ) || ! hash_equals( envelat_session_sign( $person, $expires ), $sign ) ) {
+		return 0;
+	}
+	return envelat_person( $person ) ? $person : 0;
+}

@@ -40,6 +40,11 @@ function envelat_apply_setup( array $input ): void {
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
 	}
+	foreach ( array( 'text_privacy', 'text_terms', 'text_contact' ) as $key ) {
+		if ( isset( $input[ $key ] ) ) {
+			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
+		}
+	}
 	$settings['setup_done'] = true;
 	update_option( 'envelat_settings', $settings );
 
@@ -159,6 +164,16 @@ function envelat_setup_page(): void {
 	envelat_check( 'delete_data', __( 'Delete all Envelat data when the plugin is deleted.', 'envelat' ) );
 	if ( envelat_setting( 'for_profit' ) ) {
 		echo '<p>' . esc_html__( 'Envelat is free software. If you make a profit, please consider a yearly contribution:', 'envelat' ) . ' <a href="https://linuxbcn.com">linuxbcn.com</a></p>';
+	}
+
+	echo '<h2>' . esc_html__( '5. Personal data texts', 'envelat' ) . '</h2><p>' . esc_html__( 'Shown to each person before they accept. Have them reviewed by your legal adviser. Empty uses the template.', 'envelat' ) . '</p>';
+	$texts = array(
+		'text_privacy' => __( 'Privacy information', 'envelat' ),
+		'text_terms'   => __( 'Conditions for projects (optional)', 'envelat' ),
+		'text_contact' => __( 'Sentence for the future contact checkbox', 'envelat' ),
+	);
+	foreach ( $texts as $key => $label ) {
+		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="%3$d" class="large-text">%4$s</textarea></p>', esc_attr( $key ), esc_html( $label ), 'text_contact' === $key ? 2 : 6, esc_textarea( (string) envelat_setting( $key ) ) );
 	}
 
 	submit_button( __( 'Save', 'envelat' ) );

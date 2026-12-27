@@ -58,6 +58,7 @@ function envelat_save_fields( int $post_id, array $input ): void {
 
 	$set( 'envelat_venue_text', sanitize_text_field( $input['venue_text'] ?? '' ) );
 	$set( 'envelat_price', sanitize_text_field( $input['price'] ?? '' ) );
+	$set( 'envelat_terms', sanitize_textarea_field( $input['terms'] ?? '' ) );
 
 	$links = array();
 	foreach ( (array) ( $input['links'] ?? array() ) as $link ) {
@@ -182,6 +183,8 @@ function envelat_meta_box( WP_Post $post ): void {
 	envelat_field( __( 'External venue (if it is not one of your spaces)', 'envelat' ), 'envelat[venue_text]', $get( 'envelat_venue_text' ), 'text', 'id="envelat-venue" class="regular-text"' );
 	envelat_field( __( 'Price (empty means free)', 'envelat' ), 'envelat[price]', $get( 'envelat_price' ) );
 	echo '</p>';
+
+	echo '<p><label>' . esc_html__( 'Conditions for the people in this event (empty uses the general ones)', 'envelat' ) . '<br><textarea name="envelat[terms]" rows="3" class="large-text">' . esc_textarea( $get( 'envelat_terms' ) ) . '</textarea></label></p>';
 
 	echo '<fieldset><legend><strong>' . esc_html__( 'Repeats', 'envelat' ) . '</strong></legend>';
 	envelat_select(
