@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Envelat 1.0.0\n"
+"Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: https://linuxbcn.com\n"
-"POT-Creation-Date: 2026-12-27 20:29+0100\n"
+"POT-Creation-Date: 2026-12-28 00:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,39 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#. translators: %s: codi de sis xifres.
+#: includes/access.php:57
+#, php-format
+msgid ""
+"Your code is %s\n"
+"\n"
+"It is valid for 10 minutes. If you did not ask for it, ignore this message."
+msgstr ""
+
+#: includes/access.php:58
+msgid "Your access code"
+msgstr ""
+
+#. translators: 1: nom de l'entitat, 2: correu de contacte.
+#: includes/consent.php:27
+#, php-format
+msgid ""
+"[Template, needs legal review]\n"
+"Controller: %1$s.\n"
+"Why: to organise the projects you take part in (contract or legitimate "
+"interest). Contacting you about future projects needs your consent.\n"
+"Who sees your data: the organising team. We do not sell it.\n"
+"How long: 12 months and 1 day after your last project, unless you agree to "
+"be contacted again. Acceptance records are kept 3 years.\n"
+"Your rights: access, correct, delete, object, restrict and take your data "
+"with you, and withdraw consent at any time: %2$s. You can also complain to "
+"the data protection authority."
+msgstr ""
+
+#: includes/consent.php:33
+msgid "I want to be contacted about future projects."
+msgstr ""
 
 #: includes/data.php:25
 msgctxt "URL slug"
@@ -27,7 +60,7 @@ msgctxt "URL slug"
 msgid "event-type"
 msgstr ""
 
-#: includes/data.php:59 includes/import-tec.php:354
+#: includes/data.php:59 includes/import-tec.php:358
 msgid "Events"
 msgstr ""
 
@@ -59,7 +92,7 @@ msgstr ""
 msgid "Event types"
 msgstr ""
 
-#: includes/data.php:77 includes/editor.php:117
+#: includes/data.php:77 includes/editor.php:128
 msgid "Event type"
 msgstr ""
 
@@ -76,141 +109,182 @@ msgctxt "URL slug"
 msgid "space"
 msgstr ""
 
-#: includes/editor.php:115
+#: includes/editor.php:126
 msgid "Date and time"
 msgstr ""
 
-#: includes/editor.php:116
+#: includes/editor.php:127
 msgid "Space or external venue"
 msgstr ""
 
-#: includes/editor.php:118
+#: includes/editor.php:129
 msgid "Featured image"
 msgstr ""
 
-#: includes/editor.php:135
+#: includes/editor.php:146
 msgid "When, where and price"
 msgstr ""
 
-#: includes/editor.php:167
+#: includes/editor.php:178
 msgid "Starts"
 msgstr ""
 
-#: includes/editor.php:168
+#: includes/editor.php:179
 msgid "Ends"
 msgstr ""
 
-#: includes/editor.php:170
+#: includes/editor.php:180
+msgid "All day (the times are ignored)"
+msgstr ""
+
+#: includes/editor.php:181 includes/people-admin.php:58
+msgid "Status"
+msgstr ""
+
+#: includes/editor.php:183
 msgid "External venue (if it is not one of your spaces)"
 msgstr ""
 
-#: includes/editor.php:171
+#: includes/editor.php:184
 msgid "Price (empty means free)"
 msgstr ""
 
-#: includes/editor.php:174
+#: includes/editor.php:187
+msgid "Conditions for the people in this event (empty uses the general ones)"
+msgstr ""
+
+#: includes/editor.php:189
 msgid "Repeats"
 msgstr ""
 
-#: includes/editor.php:176
+#: includes/editor.php:191
 msgid "Frequency"
 msgstr ""
 
-#: includes/editor.php:179
+#: includes/editor.php:194
 msgid "Does not repeat"
 msgstr ""
 
-#: includes/editor.php:180
+#: includes/editor.php:195
 msgid "Weekly"
 msgstr ""
 
-#: includes/editor.php:181
+#: includes/editor.php:196
 msgid "Monthly"
 msgstr ""
 
-#: includes/editor.php:182
+#: includes/editor.php:197
 msgid "Yearly"
 msgstr ""
 
-#: includes/editor.php:186
+#: includes/editor.php:201
 msgid "Every (weeks, months or years)"
 msgstr ""
 
-#: includes/editor.php:187
+#: includes/editor.php:202
 msgid "Until (included)"
 msgstr ""
 
-#: includes/editor.php:188
+#: includes/editor.php:203
 msgid ""
 "Exceptions: give the original date. Leave the new time empty to cancel that "
 "date."
 msgstr ""
 
-#: includes/editor.php:198
+#: includes/editor.php:213
 msgid "Original date"
 msgstr ""
 
-#: includes/editor.php:199
+#: includes/editor.php:214
 msgid "New start"
 msgstr ""
 
-#: includes/editor.php:200
+#: includes/editor.php:215
 msgid "New end"
 msgstr ""
 
-#: includes/editor.php:203
+#: includes/editor.php:218
 msgid "Add exception"
 msgstr ""
 
-#: includes/editor.php:205
+#: includes/editor.php:220
 msgid "Links"
 msgstr ""
 
-#: includes/editor.php:214
+#: includes/editor.php:229 includes/people-admin.php:57 includes/people.php:127
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:215 includes/setup.php:116
+#: includes/editor.php:230 includes/setup.php:121
 msgid "Address"
 msgstr ""
 
-#: includes/editor.php:218
+#: includes/editor.php:233
 msgid "Add link"
 msgstr ""
 
-#: includes/editor.php:220
+#: includes/editor.php:235
 msgid "Featured image: recommended size 1600 x 1000 px, landscape."
 msgstr ""
 
-#: includes/editor.php:224
+#: includes/editor.php:239
 msgid "Still missing:"
 msgstr ""
 
-#: includes/editor.php:230
+#: includes/editor.php:245
 msgid "Tickets"
 msgstr ""
 
-#: includes/editor.php:231
+#: includes/editor.php:246
 msgid "Website"
 msgstr ""
 
-#: includes/editor.php:232
+#: includes/editor.php:247
 msgid "Social media"
 msgstr ""
 
-#: includes/editor.php:247
+#: includes/editor.php:262
 msgid "Before publishing, this is missing:"
 msgstr ""
 
-#: includes/editor.php:248
+#: includes/editor.php:263
 msgid "I will complete it"
 msgstr ""
 
-#: includes/editor.php:249
+#: includes/editor.php:264
 msgid "Publish anyway"
 msgstr ""
 
-#: includes/feeds.php:95
+#: includes/extras.php:10
+msgid "Scheduled"
+msgstr ""
+
+#: includes/extras.php:11
+msgid "Cancelled"
+msgstr ""
+
+#: includes/extras.php:12
+msgid "Postponed"
+msgstr ""
+
+#: includes/extras.php:13
+msgid "Sold out"
+msgstr ""
+
+#: includes/extras.php:30
+msgid "All day"
+msgstr ""
+
+#: includes/extras.php:140
+msgid "Duplicate"
+msgstr ""
+
+#: includes/extras.php:151 includes/import-tec.php:329
+#: includes/people-admin.php:121 includes/setup.php:77
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/feeds.php:104
 msgid "Upcoming events"
 msgstr ""
 
@@ -228,127 +302,465 @@ msgstr ""
 msgid "An import is already running. Wait a moment and try again."
 msgstr ""
 
-#: includes/import-tec.php:325 includes/setup.php:72
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: includes/import-tec.php:335 includes/import-tec.php:376
+#: includes/import-tec.php:339 includes/import-tec.php:380
 msgid "Import from The Events Calendar"
 msgstr ""
 
 #. translators: 1: importades, 2: pendents.
-#: includes/import-tec.php:341
+#: includes/import-tec.php:345
 #, php-format
 msgid "Imported: %1$d. Still to import: %2$d."
 msgstr ""
 
-#: includes/import-tec.php:355
+#: includes/import-tec.php:359
 msgid "Venues"
 msgstr ""
 
-#: includes/import-tec.php:356
+#: includes/import-tec.php:360
 msgid "Organisers"
 msgstr ""
 
-#: includes/import-tec.php:357
+#: includes/import-tec.php:361
 msgid "Categories"
 msgstr ""
 
-#: includes/import-tec.php:358
+#: includes/import-tec.php:362
 msgid "Events already imported"
 msgstr ""
 
-#: includes/import-tec.php:365
+#: includes/import-tec.php:369
 msgid ""
 "Nothing is deleted or changed in the original events. Make a backup of your "
 "site before importing. Each click imports up to 50 events."
 msgstr ""
 
-#: includes/import-tec.php:369 includes/import-tec.php:376
+#: includes/import-tec.php:373 includes/import-tec.php:380
 msgid "Import"
 msgstr ""
 
-#: includes/setup.php:93 includes/setup.php:115
+#. translators: 1: nom de la persona, 2: entitat, 3: enllaç.
+#: includes/people-admin.php:20
+#, php-format
+msgid ""
+"Hello %1$s,\n"
+"\n"
+"%2$s asks you to check your details and read how they are used:\n"
+"%3$s\n"
+"\n"
+"The link is personal and works for 30 days. Do not forward it."
+msgstr ""
+
+#. translators: %s: entitat.
+#: includes/people-admin.php:22
+#, php-format
+msgid "Your details at %s"
+msgstr ""
+
+#: includes/people-admin.php:56 includes/portal.php:178 includes/setup.php:98
+#: includes/setup.php:120
 msgid "Name"
 msgstr ""
 
-#: includes/setup.php:96
+#: includes/people-admin.php:71
+msgid "Pending"
+msgstr ""
+
+#: includes/people-admin.php:72
+msgid "Validated"
+msgstr ""
+
+#: includes/people-admin.php:73
+msgid "Consent withdrawn"
+msgstr ""
+
+#: includes/people-admin.php:77
+msgid "Deletion requested"
+msgstr ""
+
+#: includes/people-admin.php:88
+msgid "Email the link"
+msgstr ""
+
+#: includes/people-admin.php:89
+msgid "Get the link"
+msgstr ""
+
+#: includes/people-admin.php:90
+msgid "Revoke link"
+msgstr ""
+
+#: includes/people-admin.php:91
+msgid "Export data"
+msgstr ""
+
+#: includes/people-admin.php:92
+msgid "Erase"
+msgstr ""
+
+#: includes/people-admin.php:96
+msgid "Erase this person for good?"
+msgstr ""
+
+#: includes/people-admin.php:108
+msgid "Personal link, valid for 30 days. The previous one no longer works."
+msgstr ""
+
+#: includes/people-admin.php:108
+msgid "Personal link"
+msgstr ""
+
+#: includes/people-admin.php:114
+msgid "Back to the list"
+msgstr ""
+
+#: includes/people-admin.php:149
+msgid "Link sent."
+msgstr ""
+
+#: includes/people-admin.php:150
+msgid ""
+"The link could not be sent. Check the email address and that the site can "
+"send mail."
+msgstr ""
+
+#: includes/people-admin.php:151
+msgid "Link revoked."
+msgstr ""
+
+#: includes/people-admin.php:152
+msgid "Person erased. Acceptance records are kept."
+msgstr ""
+
+#: includes/people.php:13
+msgid "Supplier"
+msgstr ""
+
+#: includes/people.php:14
+msgid "Client"
+msgstr ""
+
+#: includes/people.php:15
+msgid "Collaborator"
+msgstr ""
+
+#: includes/people.php:16
+msgid "Team"
+msgstr ""
+
+#: includes/people.php:29 includes/people.php:162
+msgid "People"
+msgstr ""
+
+#: includes/people.php:30
+msgid "Person"
+msgstr ""
+
+#: includes/people.php:31
+msgid "Add New Person"
+msgstr ""
+
+#: includes/people.php:32
+msgid "Edit Person"
+msgstr ""
+
+#: includes/people.php:33 includes/people.php:144
+msgid "No people found."
+msgstr ""
+
+#: includes/people.php:119 includes/portal.php:179
+msgid "Email"
+msgstr ""
+
+#: includes/people.php:120 includes/portal.php:180
+msgid "Phone"
+msgstr ""
+
+#: includes/people.php:128
+msgid "Keep only what you need. Do not write health data here."
+msgstr ""
+
+#: includes/people.php:160
+msgid "Contact details"
+msgstr ""
+
+#: includes/portal.php:27 includes/portal.php:120
+msgid "This could not be done. Open your link again."
+msgstr ""
+
+#: includes/portal.php:32
+msgid ""
+"The code could not be sent. Wait a minute and try again, or contact the "
+"organisation."
+msgstr ""
+
+#: includes/portal.php:35
+msgid "We have sent you a code."
+msgstr ""
+
+#: includes/portal.php:40 includes/portal.php:97
+msgid "Wrong or expired code."
+msgstr ""
+
+#: includes/portal.php:45
+msgid "Your session has ended. Ask for a new code."
+msgstr ""
+
+#: includes/portal.php:55
+msgid "To continue you have to accept the conditions."
+msgstr ""
+
+#: includes/portal.php:89
+msgid ""
+"Saved. To change your email, type the code we have sent to the new address."
+msgstr ""
+
+#: includes/portal.php:92
+msgid "Saved. Thank you."
+msgstr ""
+
+#: includes/portal.php:103
+msgid "Your email address was changed"
+msgstr ""
+
+#: includes/portal.php:103
+msgid ""
+"The email address of your details has been changed. If it was not you, "
+"contact the organisation."
+msgstr ""
+
+#: includes/portal.php:105
+msgid "Email changed."
+msgstr ""
+
+#: includes/portal.php:109
+msgid "Your consent has been withdrawn."
+msgstr ""
+
+#. translators: %s: nom de la persona.
+#: includes/portal.php:114
+msgid "Request to delete personal data"
+msgstr ""
+
+#: includes/portal.php:114
+#, php-format
+msgid "%s asks you to delete their data. You have one month to answer."
+msgstr ""
+
+#: includes/portal.php:115
+msgid "Your request has been sent. You will get an answer within one month."
+msgstr ""
+
+#: includes/portal.php:131
+msgid "This is what you have confirmed:"
+msgstr ""
+
+#: includes/portal.php:135
+msgid "Yes"
+msgstr ""
+
+#: includes/portal.php:135
+msgid "No"
+msgstr ""
+
+#: includes/portal.php:136
+msgid "Copy of what you accepted"
+msgstr ""
+
+#: includes/portal.php:155
+msgid ""
+"This link is not valid or has expired. Ask the organisation for a new one."
+msgstr ""
+
+#: includes/portal.php:161
+msgid "6-digit code"
+msgstr ""
+
+#. translators: %s: adreça amagada.
+#: includes/portal.php:165
+#, php-format
+msgid "To see your details we will send a code to %s"
+msgstr ""
+
+#: includes/portal.php:167
+msgid "Send me the code"
+msgstr ""
+
+#: includes/portal.php:168
+msgid "Enter"
+msgstr ""
+
+#. translators: %s: nom de la persona.
+#: includes/portal.php:172
+#, php-format
+msgid "Hello, %s"
+msgstr ""
+
+#: includes/portal.php:174
+msgid "Confirm the new email"
+msgstr ""
+
+#: includes/portal.php:177
+msgid "1. Your details"
+msgstr ""
+
+#: includes/portal.php:184
+msgid "2. Your projects"
+msgstr ""
+
+#: includes/portal.php:190
+msgid "None for now."
+msgstr ""
+
+#: includes/portal.php:194
+msgid "3. What we do with your data"
+msgstr ""
+
+#. translators: %s: nom de l'activitat.
+#: includes/portal.php:202
+#, php-format
+msgid "I have read and accept the conditions of \"%s\""
+msgstr ""
+
+#: includes/portal.php:207
+msgid "4. Conditions"
+msgstr ""
+
+#: includes/portal.php:209
+msgid "5. Later (optional)"
+msgstr ""
+
+#: includes/portal.php:210
+msgid "Save and confirm"
+msgstr ""
+
+#: includes/portal.php:212
+msgid "6. Your rights"
+msgstr ""
+
+#: includes/portal.php:213
+msgid "Download my data"
+msgstr ""
+
+#: includes/portal.php:214
+msgid "Withdraw consent"
+msgstr ""
+
+#: includes/portal.php:215
+msgid "Ask for my data to be deleted"
+msgstr ""
+
+#: includes/privacy.php:112
+msgid "Acceptance records are kept for 3 years to defend legal claims."
+msgstr ""
+
+#: includes/privacy.php:144
+msgid ""
+"Envelat stores the contact details of the people who work on your events, "
+"their acceptance records and, if you import from The Events Calendar, "
+"organiser names inside the event text. External videos load only when "
+"clicked. If the weather block is on, the venue coordinates are sent to Open-"
+"Meteo."
+msgstr ""
+
+#: includes/setup.php:101
 msgid "Colour"
 msgstr ""
 
-#: includes/setup.php:104 includes/setup.php:169
+#: includes/setup.php:109 includes/setup.php:184
 msgid "Envelat settings"
 msgstr ""
 
-#: includes/setup.php:104
+#: includes/setup.php:109
 msgid "Set up Envelat"
 msgstr ""
 
-#: includes/setup.php:107
+#: includes/setup.php:112
 msgid "Saved."
 msgstr ""
 
-#: includes/setup.php:109
+#: includes/setup.php:114
 msgid "Everything here is optional and can be changed later."
 msgstr ""
 
-#: includes/setup.php:113
+#: includes/setup.php:118
 msgid "1. Your organisation"
 msgstr ""
 
-#: includes/setup.php:117
+#: includes/setup.php:122
 msgid "Latitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:118
+#: includes/setup.php:123
 msgid "Longitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:130
+#: includes/setup.php:135
 msgid "2. Event types"
 msgstr ""
 
-#: includes/setup.php:145
+#: includes/setup.php:150
 msgid "3. Spaces"
 msgstr ""
 
-#: includes/setup.php:145
+#: includes/setup.php:150
 msgid "One per line."
 msgstr ""
 
-#: includes/setup.php:155
+#: includes/setup.php:160
 msgid "4. Optional"
 msgstr ""
 
-#: includes/setup.php:156
+#: includes/setup.php:161
 msgid ""
 "Show the weather forecast. The coordinates are sent to Open-Meteo, whose "
 "free service is only for non-commercial use."
 msgstr ""
 
-#: includes/setup.php:157
+#: includes/setup.php:162
 msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
 msgstr ""
 
-#: includes/setup.php:158
+#: includes/setup.php:163
 msgid "We are a for-profit organisation."
 msgstr ""
 
-#: includes/setup.php:159
+#: includes/setup.php:164
 msgid "Delete all Envelat data when the plugin is deleted."
 msgstr ""
 
-#: includes/setup.php:161
+#: includes/setup.php:166
 msgid ""
 "Envelat is free software. If you make a profit, please consider a yearly "
 "contribution:"
 msgstr ""
 
-#: includes/setup.php:164
-msgid "Save"
+#: includes/setup.php:169
+msgid "5. Personal data texts"
 msgstr ""
 
 #: includes/setup.php:169
+msgid ""
+"Shown to each person before they accept. Have them reviewed by your legal "
+"adviser. Empty uses the template."
+msgstr ""
+
+#: includes/setup.php:171
+msgid "Privacy information"
+msgstr ""
+
+#: includes/setup.php:172
+msgid "Conditions for projects (optional)"
+msgstr ""
+
+#: includes/setup.php:173
+msgid "Sentence for the future contact checkbox"
+msgstr ""
+
+#: includes/setup.php:179
+msgid "Save"
+msgstr ""
+
+#: includes/setup.php:184
 msgid "Settings"
 msgstr ""
 
@@ -372,61 +784,65 @@ msgstr ""
 msgid "Repeats yearly"
 msgstr ""
 
-#: includes/views.php:255
+#: includes/views.php:259
 msgid "When"
 msgstr ""
 
-#: includes/views.php:260
+#: includes/views.php:264
 msgid "Where"
 msgstr ""
 
-#: includes/views.php:263
+#: includes/views.php:267
 msgid "Price"
 msgstr ""
 
+#: includes/views.php:280
+msgid "Add to my calendar"
+msgstr ""
+
 #. translators: %s: nom del web extern.
-#: includes/views.php:291
+#: includes/views.php:300
 #, php-format
 msgid "Load video from %s"
 msgstr ""
 
-#: includes/views.php:337
+#: includes/views.php:346
 msgid "Events calendar"
 msgstr ""
 
-#: includes/views.php:338
+#: includes/views.php:347
 msgid "Events list"
 msgstr ""
 
-#: includes/views.php:339
+#: includes/views.php:348
 msgid "Weather forecast"
 msgstr ""
 
-#: includes/views.php:340
+#: includes/views.php:349
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr ""
 
-#: includes/views.php:341
+#: includes/views.php:350
 msgid "Which events"
 msgstr ""
 
-#: includes/views.php:342
+#: includes/views.php:351
 msgid "Upcoming"
 msgstr ""
 
-#: includes/views.php:343
+#: includes/views.php:352
 msgid "Past"
 msgstr ""
 
-#: includes/views.php:344
+#: includes/views.php:353
 msgid "Event type (slug)"
 msgstr ""
 
-#: includes/views.php:345
+#: includes/views.php:354
 msgid "Space (slug)"
 msgstr ""
 
-#: includes/views.php:346
+#: includes/views.php:355
 msgid "How many"
 msgstr ""
 
