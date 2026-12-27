@@ -1,0 +1,248 @@
+<?php
+/**
+ * Caixa d'edició, desat i repàs abans de publicar.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Accepta 'Y-m-d H:i' o el format del camp datetime-local; '' si no és vàlid. */
+function envelat_clean_datetime( $value ): string {
+	$value = is_string( $value ) ? str_replace( 'T', ' ', trim( $value ) ) : '';
+	return envelat_local_time( $value ) ? $value : '';
+}
+
+function envelat_clean_date( $value ): string {
+	return is_string( $value ) && envelat_local_time( "$value 00:00" ) ? $value : '';
+}
+
+function envelat_clean_repeat( array $input ): array {
+	$freq = $input['freq'] ?? '';
+	if ( ! in_array( $freq, array( 'weekly', 'monthly', 'yearly' ), true ) ) {
+		return array( 'freq' => '' );
+	}
+	$except = array();
+	foreach ( (array) ( $input['except'] ?? array() ) as $row ) {
+		$date = envelat_clean_date( $row['date'] ?? '' );
+		if ( ! $date ) {
+			continue;
+		}
+		$start           = envelat_clean_datetime( $row['start'] ?? '' );
+		$end             = envelat_clean_datetime( $row['end'] ?? '' );
+		$except[ $date ] = $start ? array(
+			'start' => $start,
+			'end'   => $end > $start ? $end : $start,
+		) : null;
+	}
+	ksort( $except );
+	return array(
+		'freq'     => $freq,
+		'interval' => min( 99, max( 1, (int) ( $input['interval'] ?? 1 ) ) ),
+		'until'    => envelat_clean_date( $input['until'] ?? '' ),
+		'except'   => $except,
+	);
+}
+
+/** Sanititza i desa tots els camps d'una activitat. */
+function envelat_save_fields( int $post_id, array $input ): void {
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+	$set = static function ( string $key, $value ) use ( $post_id ) {
+		if ( '' === $value || array() === $value ) {
+			delete_post_meta( $post_id, $key );
+		} else {
+			update_post_meta( $post_id, $key, wp_slash( $value ) );
+		}
+	};
+
+	$set( 'envelat_venue_text', sanitize_text_field( $input['venue_text'] ?? '' ) );
+	$set( 'envelat_price', sanitize_text_field( $input['price'] ?? '' ) );
+
+	$links = array();
+	foreach ( (array) ( $input['links'] ?? array() ) as $link ) {
+		$url = esc_url_raw( trim( $link['url'] ?? '' ), array( 'http', 'https' ) );
+		if ( $url ) {
+			$kind    = $link['kind'] ?? '';
+			$links[] = array(
+				'kind' => in_array( $kind, array( 'tickets', 'web', 'social' ), true ) ? $kind : 'web',
+				'url'  => $url,
+			);
+		}
+	}
+	$set( 'envelat_links', $links );
+	$set( 'envelat_repeat', envelat_clean_repeat( (array) ( $input['repeat'] ?? array() ) ) );
+
+	$raw   = trim( (string) ( $input['start'] ?? '' ) );
+	$start = envelat_clean_datetime( $raw );
+	if ( $start ) {
+		$end = envelat_clean_datetime( $input['end'] ?? '' );
+		$set( 'envelat_start', $start );
+		$set( 'envelat_end', $end > $start ? $end : $start );
+	} elseif ( '' === $raw ) {
+		$set( 'envelat_start', '' );
+		$set( 'envelat_end', '' );
+	}
+
+	$start = (string) get_post_meta( $post_id, 'envelat_start', true );
+	$set(
+		'envelat_until',
+		$start ? envelat_last_end(
+			$start,
+			(string) get_post_meta( $post_id, 'envelat_end', true ),
+			(array) ( get_post_meta( $post_id, 'envelat_repeat', true ) ?: array() )
+		) : ''
+	);
+}
+
+/** @return string[] claus del que falta: date, space, type, image. */
+function envelat_missing( int $post_id ): array {
+	$missing = array(
+		'date'  => ! get_post_meta( $post_id, 'envelat_start', true ),
+		'space' => ! get_post_meta( $post_id, 'envelat_venue_text', true ) && ! has_term( '', 'envelat_space', $post_id ),
+		'type'  => ! has_term( '', 'envelat_type', $post_id ),
+		'image' => ! has_post_thumbnail( $post_id ),
+	);
+	return array_keys( array_filter( $missing ) );
+}
+
+function envelat_missing_labels(): array {
+	return array(
+		'date'  => __( 'Date and time', 'envelat' ),
+		'space' => __( 'Space or external venue', 'envelat' ),
+		'type'  => __( 'Event type', 'envelat' ),
+		'image' => __( 'Featured image', 'envelat' ),
+	);
+}
+
+function envelat_save_post( int $post_id ): void {
+	if ( ! isset( $_POST['envelat_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['envelat_nonce'] ), 'envelat_save' ) ) {
+		return;
+	}
+	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	// Cada camp es neteja a envelat_save_fields.
+	envelat_save_fields( $post_id, (array) wp_unslash( $_POST['envelat'] ?? array() ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+}
+add_action( 'save_post_envelat_event', 'envelat_save_post' );
+
+function envelat_add_meta_box(): void {
+	add_meta_box( 'envelat-data', __( 'When, where and price', 'envelat' ), 'envelat_meta_box', 'envelat_event', 'normal', 'high' );
+}
+add_action( 'add_meta_boxes', 'envelat_add_meta_box' );
+
+/** Un camp amb la seva etiqueta. */
+function envelat_field( string $label, string $name, string $value, string $type = 'text', string $attr = '' ): void {
+	printf(
+		'<label style="display:inline-block;margin:0 1em .5em 0">%s<br><input type="%s" name="%s" value="%s" %s></label>',
+		esc_html( $label ),
+		esc_attr( $type ),
+		esc_attr( $name ),
+		esc_attr( $value ),
+		$attr // phpcs:ignore WordPress.Security.EscapeOutput -- atributs fixos del codi.
+	);
+}
+
+function envelat_select( string $label, string $name, array $options, string $value ): void {
+	printf( '<label style="display:inline-block;margin:0 1em .5em 0">%s<br><select name="%s">', esc_html( $label ), esc_attr( $name ) );
+	foreach ( $options as $key => $text ) {
+		printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $value, $key, false ), esc_html( $text ) );
+	}
+	echo '</select></label>';
+}
+
+function envelat_meta_box( WP_Post $post ): void {
+	$get    = static fn( $key ) => (string) get_post_meta( $post->ID, $key, true );
+	$local  = static fn( $value ) => str_replace( ' ', 'T', (string) $value );
+	$repeat = (array) ( get_post_meta( $post->ID, 'envelat_repeat', true ) ?: array() );
+
+	wp_nonce_field( 'envelat_save', 'envelat_nonce' );
+
+	echo '<p>';
+	envelat_field( __( 'Starts', 'envelat' ), 'envelat[start]', $local( $get( 'envelat_start' ) ), 'datetime-local', 'id="envelat-start"' );
+	envelat_field( __( 'Ends', 'envelat' ), 'envelat[end]', $local( $get( 'envelat_end' ) ), 'datetime-local' );
+	echo '</p><p>';
+	envelat_field( __( 'External venue (if it is not one of your spaces)', 'envelat' ), 'envelat[venue_text]', $get( 'envelat_venue_text' ), 'text', 'id="envelat-venue" class="regular-text"' );
+	envelat_field( __( 'Price (empty means free)', 'envelat' ), 'envelat[price]', $get( 'envelat_price' ) );
+	echo '</p>';
+
+	echo '<fieldset><legend><strong>' . esc_html__( 'Repeats', 'envelat' ) . '</strong></legend>';
+	envelat_select(
+		__( 'Frequency', 'envelat' ),
+		'envelat[repeat][freq]',
+		array(
+			''        => __( 'Does not repeat', 'envelat' ),
+			'weekly'  => __( 'Weekly', 'envelat' ),
+			'monthly' => __( 'Monthly', 'envelat' ),
+			'yearly'  => __( 'Yearly', 'envelat' ),
+		),
+		(string) ( $repeat['freq'] ?? '' )
+	);
+	envelat_field( __( 'Every (weeks, months or years)', 'envelat' ), 'envelat[repeat][interval]', (string) ( $repeat['interval'] ?? 1 ), 'number', 'min="1" max="99" class="small-text"' );
+	envelat_field( __( 'Until (included)', 'envelat' ), 'envelat[repeat][until]', (string) ( $repeat['until'] ?? '' ), 'date' );
+	echo '<p>' . esc_html__( 'Exceptions: give the original date. Leave the new time empty to cancel that date.', 'envelat' ) . '</p>';
+
+	$rows = array();
+	foreach ( (array) ( $repeat['except'] ?? array() ) as $date => $change ) {
+		$rows[] = array( $date, $local( $change['start'] ?? '' ), $local( $change['end'] ?? '' ) );
+	}
+	$rows[] = array( '', '', '' );
+	echo '<div data-envelat-rows>';
+	foreach ( $rows as $i => list( $date, $start, $end ) ) {
+		echo '<div data-envelat-row>';
+		envelat_field( __( 'Original date', 'envelat' ), "envelat[repeat][except][$i][date]", (string) $date, 'date' );
+		envelat_field( __( 'New start', 'envelat' ), "envelat[repeat][except][$i][start]", $start, 'datetime-local' );
+		envelat_field( __( 'New end', 'envelat' ), "envelat[repeat][except][$i][end]", $end, 'datetime-local' );
+		echo '</div>';
+	}
+	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p></fieldset>';
+
+	echo '<fieldset><legend><strong>' . esc_html__( 'Links', 'envelat' ) . '</strong></legend>';
+	$links   = (array) ( get_post_meta( $post->ID, 'envelat_links', true ) ?: array() );
+	$links[] = array(
+		'kind' => 'tickets',
+		'url'  => '',
+	);
+	echo '<div data-envelat-rows>';
+	foreach ( array_values( $links ) as $i => $link ) {
+		echo '<div data-envelat-row>';
+		envelat_select( __( 'Kind', 'envelat' ), "envelat[links][$i][kind]", envelat_link_kinds(), (string) $link['kind'] );
+		envelat_field( __( 'Address', 'envelat' ), "envelat[links][$i][url]", (string) $link['url'], 'url', 'class="regular-text"' );
+		echo '</div>';
+	}
+	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add link', 'envelat' ) . '</button></p></fieldset>';
+
+	echo '<p class="description">' . esc_html__( 'Featured image: recommended size 1600 x 1000 px, landscape.', 'envelat' ) . '</p>';
+
+	$missing = 'publish' === $post->post_status ? envelat_missing( $post->ID ) : array();
+	if ( $missing ) {
+		echo '<p><strong>' . esc_html__( 'Still missing:', 'envelat' ) . '</strong> ' . esc_html( implode( ', ', array_intersect_key( envelat_missing_labels(), array_flip( $missing ) ) ) ) . '</p>';
+	}
+}
+
+function envelat_link_kinds(): array {
+	return array(
+		'tickets' => __( 'Tickets', 'envelat' ),
+		'web'     => __( 'Website', 'envelat' ),
+		'social'  => __( 'Social media', 'envelat' ),
+	);
+}
+
+function envelat_editor_assets( string $hook ): void {
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || 'envelat_event' !== get_current_screen()->post_type ) {
+		return;
+	}
+	$deps = get_current_screen()->is_block_editor() ? array( 'wp-data' ) : array();
+	wp_enqueue_script( 'envelat-editor', plugins_url( 'assets/editor.js', ENVELAT_FILE ), $deps, ENVELAT_VERSION, true );
+	wp_localize_script(
+		'envelat-editor',
+		'envelatEditor',
+		array(
+			'labels'  => envelat_missing_labels(),
+			'title'   => __( 'Before publishing, this is missing:', 'envelat' ),
+			'back'    => __( 'I will complete it', 'envelat' ),
+			'publish' => __( 'Publish anyway', 'envelat' ),
+		)
+	);
+}
+add_action( 'admin_enqueue_scripts', 'envelat_editor_assets' );

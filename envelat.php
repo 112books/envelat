@@ -19,7 +19,7 @@ define( 'ENVELAT_VERSION', '1.0.0' );
 define( 'ENVELAT_FILE', __FILE__ );
 define( 'ENVELAT_DIR', plugin_dir_path( __FILE__ ) );
 
-foreach ( array( 'data', 'recurrence', 'query' ) as $envelat_file ) {
+foreach ( array( 'data', 'recurrence', 'query', 'editor' ) as $envelat_file ) {
 	require_once ENVELAT_DIR . "includes/$envelat_file.php";
 }
 
