@@ -28,7 +28,8 @@
 .envelat-video { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; font: inherit; color: inherit; background: color-mix(in srgb, currentColor 10%, transparent); border: 0; }
 
 @media (max-width: 600px) {
-	.envelat-title { font-size: 1.25em; }
+	.envelat-title { font-size: 1.1em; }
+	.envelat-nav a { font-size: .85em; white-space: nowrap; }
 	.envelat-calendar td { height: 54px; padding: 2px; }
 	.envelat-calendar a.envelat-num { display: block; min-height: 24px; font-weight: 700; text-decoration: underline; }
 	.envelat-event { display: inline-block; width: 10px; height: 10px; border: 0; padding: 0; margin: 2px 2px 0 0; border-radius: 50%; background: var(--envelat-c); pointer-events: none; }
