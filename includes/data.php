@@ -91,8 +91,19 @@ function envelat_protect_meta( bool $protected, string $key ): bool {
 add_filter( 'is_protected_meta', 'envelat_protect_meta', 10, 2 );
 
 function envelat_activate(): void {
+	envelat_register_feeds();
 	envelat_register_data();
 	flush_rewrite_rules();
 }
 register_activation_hook( ENVELAT_FILE, 'envelat_activate' );
 register_deactivation_hook( ENVELAT_FILE, 'flush_rewrite_rules' );
+
+/** Lloc d'una activitat: el lloc extern o els noms dels espais. */
+function envelat_place( int $post_id ): string {
+	$external = (string) get_post_meta( $post_id, 'envelat_venue_text', true );
+	if ( $external ) {
+		return $external;
+	}
+	$spaces = get_the_terms( $post_id, 'envelat_space' );
+	return is_array( $spaces ) ? html_entity_decode( implode( ', ', wp_list_pluck( $spaces, 'name' ) ), ENT_QUOTES, 'UTF-8' ) : '';
+}
