@@ -1,0 +1,465 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Envelat package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Envelat 1.0.0\n"
+"Report-Msgid-Bugs-To: https://linuxbcn.com\n"
+"POT-Creation-Date: 2026-12-27 19:58+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/data.php:9
+msgctxt "URL slug"
+msgid "events"
+msgstr ""
+
+#: includes/data.php:15 includes/import-tec.php:290
+msgid "Events"
+msgstr ""
+
+#: includes/data.php:16
+msgid "Event"
+msgstr ""
+
+#: includes/data.php:17
+msgid "Add New Event"
+msgstr ""
+
+#: includes/data.php:18
+msgid "Edit Event"
+msgstr ""
+
+#: includes/data.php:19
+msgid "All Events"
+msgstr ""
+
+#: includes/data.php:20
+msgid "Search Events"
+msgstr ""
+
+#: includes/data.php:21
+msgid "No events found."
+msgstr ""
+
+#: includes/data.php:33
+msgid "Event types"
+msgstr ""
+
+#: includes/data.php:33 includes/editor.php:112
+msgid "Event type"
+msgstr ""
+
+#: includes/data.php:33
+msgctxt "URL slug"
+msgid "event-type"
+msgstr ""
+
+#: includes/data.php:34
+msgid "Spaces"
+msgstr ""
+
+#: includes/data.php:34
+msgid "Space"
+msgstr ""
+
+#: includes/data.php:34
+msgctxt "URL slug"
+msgid "space"
+msgstr ""
+
+#: includes/editor.php:110
+msgid "Date and time"
+msgstr ""
+
+#: includes/editor.php:111
+msgid "Space or external venue"
+msgstr ""
+
+#: includes/editor.php:113
+msgid "Featured image"
+msgstr ""
+
+#: includes/editor.php:130
+msgid "When, where and price"
+msgstr ""
+
+#: includes/editor.php:162
+msgid "Starts"
+msgstr ""
+
+#: includes/editor.php:163
+msgid "Ends"
+msgstr ""
+
+#: includes/editor.php:165
+msgid "External venue (if it is not one of your spaces)"
+msgstr ""
+
+#: includes/editor.php:166
+msgid "Price (empty means free)"
+msgstr ""
+
+#: includes/editor.php:169
+msgid "Repeats"
+msgstr ""
+
+#: includes/editor.php:171
+msgid "Frequency"
+msgstr ""
+
+#: includes/editor.php:174
+msgid "Does not repeat"
+msgstr ""
+
+#: includes/editor.php:175
+msgid "Weekly"
+msgstr ""
+
+#: includes/editor.php:176
+msgid "Monthly"
+msgstr ""
+
+#: includes/editor.php:177
+msgid "Yearly"
+msgstr ""
+
+#: includes/editor.php:181
+msgid "Every (weeks, months or years)"
+msgstr ""
+
+#: includes/editor.php:182
+msgid "Until (included)"
+msgstr ""
+
+#: includes/editor.php:183
+msgid ""
+"Exceptions: give the original date. Leave the new time empty to cancel that "
+"date."
+msgstr ""
+
+#: includes/editor.php:193
+msgid "Original date"
+msgstr ""
+
+#: includes/editor.php:194
+msgid "New start"
+msgstr ""
+
+#: includes/editor.php:195
+msgid "New end"
+msgstr ""
+
+#: includes/editor.php:198
+msgid "Add exception"
+msgstr ""
+
+#: includes/editor.php:200
+msgid "Links"
+msgstr ""
+
+#: includes/editor.php:209
+msgid "Kind"
+msgstr ""
+
+#: includes/editor.php:210 includes/setup.php:116
+msgid "Address"
+msgstr ""
+
+#: includes/editor.php:213
+msgid "Add link"
+msgstr ""
+
+#: includes/editor.php:215
+msgid "Featured image: recommended size 1600 x 1000 px, landscape."
+msgstr ""
+
+#: includes/editor.php:219
+msgid "Still missing:"
+msgstr ""
+
+#: includes/editor.php:225
+msgid "Tickets"
+msgstr ""
+
+#: includes/editor.php:226
+msgid "Website"
+msgstr ""
+
+#: includes/editor.php:227
+msgid "Social media"
+msgstr ""
+
+#: includes/editor.php:242
+msgid "Before publishing, this is missing:"
+msgstr ""
+
+#: includes/editor.php:243
+msgid "I will complete it"
+msgstr ""
+
+#: includes/editor.php:244
+msgid "Publish anyway"
+msgstr ""
+
+#: includes/feeds.php:95
+msgid "Upcoming events"
+msgstr ""
+
+#. translators: %s: títol de l'activitat.
+#: includes/import-tec.php:107
+#, php-format
+msgid "\"%s\" has no valid date and was not imported."
+msgstr ""
+
+#: includes/import-tec.php:120
+msgid "Organiser"
+msgstr ""
+
+#: includes/import-tec.php:261 includes/setup.php:72
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/import-tec.php:271 includes/import-tec.php:312
+msgid "Import from The Events Calendar"
+msgstr ""
+
+#. translators: 1: importades, 2: pendents.
+#: includes/import-tec.php:277
+#, php-format
+msgid "Imported: %1$d. Still to import: %2$d."
+msgstr ""
+
+#: includes/import-tec.php:291
+msgid "Venues"
+msgstr ""
+
+#: includes/import-tec.php:292
+msgid "Organisers"
+msgstr ""
+
+#: includes/import-tec.php:293
+msgid "Categories"
+msgstr ""
+
+#: includes/import-tec.php:294
+msgid "Events already imported"
+msgstr ""
+
+#: includes/import-tec.php:301
+msgid ""
+"Nothing is deleted or changed in the original events. Make a backup of your "
+"site before importing. Each click imports up to 50 events."
+msgstr ""
+
+#: includes/import-tec.php:305 includes/import-tec.php:312
+msgid "Import"
+msgstr ""
+
+#: includes/setup.php:93 includes/setup.php:115
+msgid "Name"
+msgstr ""
+
+#: includes/setup.php:96
+msgid "Colour"
+msgstr ""
+
+#: includes/setup.php:104 includes/setup.php:169
+msgid "Envelat settings"
+msgstr ""
+
+#: includes/setup.php:104
+msgid "Set up Envelat"
+msgstr ""
+
+#: includes/setup.php:107
+msgid "Saved."
+msgstr ""
+
+#: includes/setup.php:109
+msgid "Everything here is optional and can be changed later."
+msgstr ""
+
+#: includes/setup.php:113
+msgid "1. Your organisation"
+msgstr ""
+
+#: includes/setup.php:117
+msgid "Latitude (only for the weather)"
+msgstr ""
+
+#: includes/setup.php:118
+msgid "Longitude (only for the weather)"
+msgstr ""
+
+#: includes/setup.php:130
+msgid "2. Event types"
+msgstr ""
+
+#: includes/setup.php:145
+msgid "3. Spaces"
+msgstr ""
+
+#: includes/setup.php:145
+msgid "One per line."
+msgstr ""
+
+#: includes/setup.php:155
+msgid "4. Optional"
+msgstr ""
+
+#: includes/setup.php:156
+msgid ""
+"Show the weather forecast. The coordinates are sent to Open-Meteo, whose "
+"free service is only for non-commercial use."
+msgstr ""
+
+#: includes/setup.php:157
+msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
+msgstr ""
+
+#: includes/setup.php:158
+msgid "We are a for-profit organisation."
+msgstr ""
+
+#: includes/setup.php:159
+msgid "Delete all Envelat data when the plugin is deleted."
+msgstr ""
+
+#: includes/setup.php:161
+msgid ""
+"Envelat is free software. If you make a profit, please consider a yearly "
+"contribution:"
+msgstr ""
+
+#: includes/setup.php:164
+msgid "Save"
+msgstr ""
+
+#: includes/setup.php:169
+msgid "Settings"
+msgstr ""
+
+#: includes/views.php:14
+msgid "Free"
+msgstr ""
+
+#: includes/views.php:63
+msgid "No events scheduled"
+msgstr ""
+
+#: includes/views.php:219
+msgid "Repeats weekly"
+msgstr ""
+
+#: includes/views.php:220
+msgid "Repeats monthly"
+msgstr ""
+
+#: includes/views.php:221
+msgid "Repeats yearly"
+msgstr ""
+
+#: includes/views.php:240
+msgid "When"
+msgstr ""
+
+#: includes/views.php:245
+msgid "Where"
+msgstr ""
+
+#: includes/views.php:247
+msgid "Price"
+msgstr ""
+
+#. translators: %s: nom del web extern.
+#: includes/views.php:274
+#, php-format
+msgid "Load video from %s"
+msgstr ""
+
+#: includes/views.php:320
+msgid "Events calendar"
+msgstr ""
+
+#: includes/views.php:321
+msgid "Events list"
+msgstr ""
+
+#: includes/views.php:322
+msgid "Weather forecast"
+msgstr ""
+
+#: includes/views.php:323
+msgid "First month (YYYY-MM, empty for the current one)"
+msgstr ""
+
+#: includes/views.php:324
+msgid "Which events"
+msgstr ""
+
+#: includes/views.php:325
+msgid "Upcoming"
+msgstr ""
+
+#: includes/views.php:326
+msgid "Past"
+msgstr ""
+
+#: includes/views.php:327
+msgid "Event type (slug)"
+msgstr ""
+
+#: includes/views.php:328
+msgid "Space (slug)"
+msgstr ""
+
+#: includes/views.php:329
+msgid "How many"
+msgstr ""
+
+#: includes/weather.php:53
+msgid "Clear"
+msgstr ""
+
+#: includes/weather.php:54
+msgid "Partly cloudy"
+msgstr ""
+
+#: includes/weather.php:55
+msgid "Cloudy"
+msgstr ""
+
+#: includes/weather.php:56
+msgid "Fog"
+msgstr ""
+
+#: includes/weather.php:57
+msgid "Thunderstorm"
+msgstr ""
+
+#: includes/weather.php:58
+msgid "Snow"
+msgstr ""
+
+#: includes/weather.php:59
+msgid "Rain"
+msgstr ""
+
+#. translators: 1: dia, 2: cel, 3: mínima, 4: màxima, 5: probabilitat de pluja.
+#: includes/weather.php:71
+#, php-format
+msgid "%1$s: %2$s, %3$d° / %4$d°, rain %5$d%%"
+msgstr ""
+
+#: includes/weather.php:73
+msgid "Weather data by Open-Meteo.com"
+msgstr ""

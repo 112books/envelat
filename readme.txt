@@ -1,0 +1,43 @@
+=== Envelat – Events and Venue Management ===
+Contributors: linuxbcn
+Tags: events, calendar, agenda, venue, ical
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A light events calendar for venues and cultural organisations: repeating events, RSS, iCal and a guided setup.
+
+== Description ==
+
+Envelat publishes the agenda of an organisation that runs activities in its own space or spaces. It is an alternative to The Events Calendar, with an importer for your existing events.
+
+* Events with date, space or external venue, type with colour, price and links.
+* Weekly, monthly and yearly repetition, with exceptions.
+* Monthly calendar, upcoming and past lists, as blocks or shortcodes: `[envelat_calendar]`, `[envelat_list]`, `[envelat_weather]`.
+* RSS feed (`?feed=envelat-rss`) and subscribable iCal calendar (`?feed=envelat-ical`), also by `type` or `space`.
+* External videos only load when the visitor clicks.
+* No ads, no locked features, no tracking, no public credit unless you turn it on.
+
+== Installation ==
+
+1. Upload the plugin and activate it.
+2. Fill in the setup form (everything is optional).
+3. Add your first event and put the calendar block or `[envelat_calendar]` on a page.
+
+== External services ==
+
+The weather forecast is off by default. Only if you turn it on and give coordinates, your server asks Open-Meteo (api.open-meteo.com) for the forecast, sending the latitude and longitude of your venue. No visitor data is sent. The free Open-Meteo service is only for non-commercial use: [terms](https://open-meteo.com/en/terms) and [privacy policy](https://open-meteo.com/en/terms#privacy).
+
+== Frequently Asked Questions ==
+
+= Is data deleted when I remove the plugin? =
+
+Only if you tick "Delete all Envelat data" in the settings.
+
+== Changelog ==
+
+= 1.0.0 =
+* First version.

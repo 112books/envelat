@@ -24,3 +24,11 @@ foreach ( array( 'data', 'recurrence', 'query', 'editor', 'feeds', 'views', 'set
 }
 
 do_action( 'envelat_loaded' );
+
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'envelat', false, dirname( plugin_basename( ENVELAT_FILE ) ) . '/languages' );
+	},
+	1
+);

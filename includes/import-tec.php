@@ -15,13 +15,11 @@ function envelat_import_units(): array {
 	$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'tribe_events' AND post_status IN ('publish','future','draft','pending','private') ORDER BY ID" );
 	$table = $wpdb->prefix . 'tec_occurrences';
 	$dates = array();
-	// phpcs:disable WordPress.DB.PreparedSQL -- el nom de la taula ve del prefix.
 	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) {
-		foreach ( $wpdb->get_results( "SELECT post_id, start_date, end_date FROM $table ORDER BY start_date" ) as $row ) {
+		foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT post_id, start_date, end_date FROM %i ORDER BY start_date', $table ) ) as $row ) {
 			$dates[ $row->post_id ][] = array( $row->start_date, $row->end_date );
 		}
 	}
-	// phpcs:enable
 
 	$units = array();
 	foreach ( $ids as $id ) {
