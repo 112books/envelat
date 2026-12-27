@@ -19,6 +19,12 @@ function envelat_status_of( int $post_id ): string {
 	return array_key_exists( $status, envelat_statuses() ) ? $status : '';
 }
 
+/** Etiqueta pública; '' si l'activitat se celebra com estava previst. */
+function envelat_status_label( int $post_id ): string {
+	$status = envelat_status_of( $post_id );
+	return $status ? ' <span class="envelat-status envelat-status-' . esc_attr( $status ) . '">' . esc_html( envelat_statuses()[ $status ] ) . '</span>' : '';
+}
+
 /** L'hora d'una aparició tal com s'ensenya. */
 function envelat_time_label( int $post_id, string $local ): string {
 	return get_post_meta( $post_id, 'envelat_all_day', true ) ? __( 'All day', 'envelat' ) : envelat_date( get_option( 'time_format' ), $local );

@@ -46,6 +46,12 @@ function envelat_code_send( int $person, string $email = '' ): bool {
 	if ( ! $email || (int) get_post_meta( $person, 'envelat_code_sent', true ) > time() - MINUTE_IN_SECONDS ) {
 		return false;
 	}
+	// Deu codis al dia: sense límit es podrien provar milers de combinacions.
+	$day   = (array) ( get_post_meta( $person, 'envelat_code_day', true ) ?: array() );
+	$count = ( $day['date'] ?? '' ) === gmdate( 'Y-m-d' ) ? (int) $day['count'] : 0;
+	if ( $count >= 10 ) {
+		return false;
+	}
 	$code = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
 	/* translators: %s: codi de sis xifres. */
 	$message = sprintf( __( "Your code is %s\n\nIt is valid for 10 minutes. If you did not ask for it, ignore this message.", 'envelat' ), $code );
@@ -57,6 +63,14 @@ function envelat_code_send( int $person, string $email = '' ): bool {
 	update_post_meta( $person, 'envelat_code_expires', time() + 10 * MINUTE_IN_SECONDS );
 	update_post_meta( $person, 'envelat_code_tries', 0 );
 	update_post_meta( $person, 'envelat_code_sent', time() );
+	update_post_meta(
+		$person,
+		'envelat_code_day',
+		array(
+			'date'  => gmdate( 'Y-m-d' ),
+			'count' => $count + 1,
+		)
+	);
 	return true;
 }
 

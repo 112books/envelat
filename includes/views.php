@@ -58,7 +58,7 @@ function envelat_items( array $events, array $anchors = array() ): string {
 		if ( $type ) {
 			$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 		}
-		$out .= '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_post_field( 'post_title', $id ) ) . '</a></h3>';
+		$out .= '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_post_field( 'post_title', $id ) ) . '</a>' . envelat_status_label( $id ) . '</h3>';
 		$out .= '<p>' . esc_html( implode( ' · ', $meta ) ) . '</p></div></li>';
 	}
 	return $out;
@@ -255,6 +255,7 @@ function envelat_single_data( int $post_id ): string {
 	if ( $type ) {
 		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 	}
+	$out  .= envelat_status_label( $post_id );
 	$out  .= '<dl><dt>' . esc_html__( 'When', 'envelat' ) . '</dt><dd>' . esc_html( $when );
 	$out  .= $note ? '<br>' . esc_html( $note ) : '';
 	$out  .= '</dd>';
@@ -266,12 +267,17 @@ function envelat_single_data( int $post_id ): string {
 	$out  .= $price ? '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( $price ) . '</dd>' : '';
 	$out  .= '</dl>';
 	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
-	if ( $links ) {
+	// El botó del calendari només té sentit si encara s'ha de fer.
+	$upcoming = 'cancelled' !== envelat_status_of( $post_id ) && (string) get_post_meta( $post_id, 'envelat_until', true ) >= current_datetime()->format( 'Y-m-d H:i' );
+	if ( $links || $upcoming ) {
 		$kinds = envelat_link_kinds();
 		$out  .= '<p class="envelat-links">';
 		foreach ( $links as $link ) {
 			$class = 'tickets' === $link['kind'] ? ' class="envelat-btn wp-element-button"' : '';
 			$out  .= '<a' . $class . ' href="' . esc_url( $link['url'] ) . '" rel="noopener">' . esc_html( $kinds[ $link['kind'] ] ?? $kinds['web'] ) . '</a> ';
+		}
+		if ( $upcoming ) {
+			$out .= '<a class="envelat-cal" href="' . esc_url( home_url( "/?feed=envelat-ical&event=$post_id" ) ) . '">' . esc_html__( 'Add to my calendar', 'envelat' ) . '</a>';
 		}
 		$out .= '</p>';
 	}
