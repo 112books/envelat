@@ -119,14 +119,14 @@ class ReviewTest extends Envelat_TestCase {
 	}
 
 	public function test_translated_old_addresses_redirect(): void {
-		$venue = wp_insert_post( array( 'post_type' => 'tribe_venue', 'post_status' => 'publish', 'post_title' => 'La Nau Gran', 'post_name' => 'nau-gran' ) );
+		$venue = wp_insert_post( array( 'post_type' => 'tribe_venue', 'post_status' => 'publish', 'post_title' => 'Sala Major', 'post_name' => 'sala-vella-2' ) );
 		$this->tec( 'Acte', array( '_EventStartDate' => '2027-01-09 19:00:00', '_EventVenueID' => $venue ), array( 'post_name' => 'acte' ) );
 		envelat_import_run();
 		$url = get_permalink( $this->copies()[0] );
 		foreach ( array( '/esdeveniment/acte/', '/evento/acte/', '/event/acte/' ) as $old ) {
 			$this->assertSame( $url, envelat_old_address_target( $old ), $old );
 		}
-		$this->assertSame( get_term_link( 'la-nau-gran', 'envelat_space' ), envelat_old_address_target( '/lloc/nau-gran/' ) );
+		$this->assertSame( get_term_link( 'sala-major', 'envelat_space' ), envelat_old_address_target( '/lloc/sala-vella-2/' ) );
 		$this->assertSame( '', envelat_old_address_target( '/noticies/acte/' ) );
 	}
 }
