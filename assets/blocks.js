@@ -1,0 +1,35 @@
+/* Blocs del calendari i la llista a l'editor. La vista la genera el servidor. */
+(function (wp, t) {
+	var el = wp.element.createElement;
+	var C = wp.components;
+
+	function register(name, title, controls) {
+		wp.blocks.registerBlockType('envelat/' + name, {
+			apiVersion: 3,
+			title: title,
+			icon: 'calendar-alt',
+			category: 'widgets',
+			edit: function (props) {
+				return el('div', wp.blockEditor.useBlockProps(),
+					el(wp.blockEditor.InspectorControls, {},
+						el(C.PanelBody, {}, controls(props.attributes, props.setAttributes))),
+					el(C.Disabled, {}, el(wp.serverSideRender, { block: 'envelat/' + name, attributes: props.attributes })));
+			},
+			save: function () { return null; }
+		});
+	}
+
+	function text(key, attributes, set) {
+		return el(C.TextControl, { key: key, label: t[key], value: attributes[key] || '', onChange: function (v) { var o = {}; o[key] = v; set(o); } });
+	}
+
+	register('calendar', t.calendar, function (a, set) { return [text('month', a, set)]; });
+	register('list', t.list, function (a, set) {
+		return [
+			el(C.SelectControl, { key: 'when', label: t.when, value: a.when, options: [{ value: 'upcoming', label: t.upcoming }, { value: 'past', label: t.past }], onChange: function (v) { set({ when: v }); } }),
+			text('type', a, set),
+			text('space', a, set),
+			el(C.RangeControl, { key: 'limit', label: t.limit, min: 1, max: 50, value: a.limit, onChange: function (v) { set({ limit: v }); } })
+		];
+	});
+})(window.wp, window.envelatBlocks);

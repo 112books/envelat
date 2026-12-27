@@ -1,0 +1,372 @@
+<?php
+/**
+ * Llistats, calendari, fitxa, blocs i codis curts.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Format d'una hora local segons l'idioma del web. */
+function envelat_date( string $format, string $local ): string {
+	return (string) wp_date( $format, ( new DateTimeImmutable( $local, wp_timezone() ) )->getTimestamp() );
+}
+
+function envelat_price_label( int $post_id ): string {
+	return (string) get_post_meta( $post_id, 'envelat_price', true ) ?: __( 'Free', 'envelat' );
+}
+
+/** Primer tipus de l'activitat i el seu color. */
+function envelat_type_of( int $post_id ): array {
+	$types = get_the_terms( $post_id, 'envelat_type' );
+	if ( ! is_array( $types ) ) {
+		return array( '', '#555555' );
+	}
+	return array( $types[0]->name, sanitize_hex_color( get_term_meta( $types[0]->term_id, 'envelat_color', true ) ) ?: '#555555' );
+}
+
+function envelat_enqueue_assets(): void {
+	wp_enqueue_style( 'envelat' );
+	wp_enqueue_script( 'envelat' );
+}
+
+/** Els elements d'una llista d'activitats. */
+function envelat_items( array $events, array $anchors = array() ): string {
+	$out = '';
+	foreach ( $events as $event ) {
+		$id                   = $event['id'];
+		list( $type, $color ) = envelat_type_of( $id );
+		$day                  = substr( $event['start'], 0, 10 );
+		$anchor               = '';
+		if ( isset( $anchors[ $day ] ) ) {
+			$anchor = ' id="envelat-' . esc_attr( $day ) . '" tabindex="-1"';
+			unset( $anchors[ $day ] );
+		}
+		$meta = array_filter(
+			array(
+				envelat_date( 'D ' . get_option( 'time_format' ), $event['start'] ),
+				envelat_place( $id ),
+				envelat_price_label( $id ),
+			)
+		);
+		$out .= '<li class="envelat-item"' . $anchor . ' style="--envelat-c:' . esc_attr( $color ) . '">';
+		$out .= '<time class="envelat-day" datetime="' . esc_attr( str_replace( ' ', 'T', $event['start'] ) ) . '"><strong>' . esc_html( envelat_date( 'j', $event['start'] ) ) . '</strong>' . esc_html( envelat_date( 'M', $event['start'] ) ) . '</time>';
+		$out .= '<div class="envelat-thumb">' . get_the_post_thumbnail( $id, 'medium', array( 'alt' => '' ) ) . '</div><div>';
+		if ( $type ) {
+			$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
+		}
+		$out .= '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_post_field( 'post_title', $id ) ) . '</a></h3>';
+		$out .= '<p>' . esc_html( implode( ' · ', $meta ) ) . '</p></div></li>';
+	}
+	return $out;
+}
+
+function envelat_empty(): string {
+	return '<p class="envelat-empty">' . esc_html__( 'No events scheduled', 'envelat' ) . '</p>';
+}
+
+function envelat_list_view( $atts ): string {
+	$atts = shortcode_atts(
+		array(
+			'when'  => 'upcoming',
+			'type'  => '',
+			'space' => '',
+			'limit' => 12,
+		),
+		$atts,
+		'envelat_list'
+	);
+	envelat_enqueue_assets();
+	$past  = 'past' === $atts['when'];
+	$now   = current_datetime()->format( 'Y-m-d H:i' );
+	$today = substr( $now, 0, 10 );
+	$limit = min( 200, max( 1, (int) $atts['limit'] ) );
+	$args  = array(
+		'type'  => $atts['type'],
+		'space' => $atts['space'],
+		// Marge per a les d'avui, que després es reparteixen entre properes i passades.
+		'limit' => $limit + 50,
+		'order' => $past ? 'DESC' : 'ASC',
+	) + ( $past ? array( 'to' => $today ) : array( 'from' => $today ) );
+
+	$events = array_filter( envelat_events( $args ), static fn( $event ) => ( $event['end'] < $now ) === $past );
+	$events = array_slice( $events, 0, $limit );
+	return '<div class="envelat">' . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . '</div>';
+}
+
+function envelat_month_of( string $value ): string {
+	return preg_match( '/^(19|20|21)\d\d-(0[1-9]|1[0-2])$/', $value ) ? $value : '';
+}
+
+function envelat_calendar_view( $atts ): string {
+	global $wp_locale;
+	$atts = shortcode_atts( array( 'month' => '' ), $atts, 'envelat_calendar' );
+	envelat_enqueue_assets();
+
+	// phpcs:ignore WordPress.Security -- navegació pública, validada amb envelat_month_of.
+	$asked = isset( $_GET['envelat_month'] ) && is_string( $_GET['envelat_month'] ) ? envelat_month_of( $_GET['envelat_month'] ) : '';
+	$month = $asked ?: ( envelat_month_of( (string) $atts['month'] ) ?: current_datetime()->format( 'Y-m' ) );
+	$first = new DateTimeImmutable( "$month-01 00:00", new DateTimeZone( 'UTC' ) );
+	$last  = $first->format( 'Y-m-t' );
+
+	$events = envelat_events(
+		array(
+			'from'  => "$month-01",
+			'to'    => $last,
+			'limit' => 1000,
+		)
+	);
+	$days   = array();
+	foreach ( $events as $event ) {
+		// Una activitat de diversos dies surt a tots els dies que dura, dins del mes.
+		$day = new DateTimeImmutable( max( substr( $event['start'], 0, 10 ), "$month-01" ), new DateTimeZone( 'UTC' ) );
+		$end = min( substr( $event['end'], 0, 10 ), $last );
+		for ( ; $day->format( 'Y-m-d' ) <= $end; $day = $day->modify( '+1 day' ) ) {
+			$days[ $day->format( 'Y-m-d' ) ][] = $event;
+		}
+	}
+	ksort( $days );
+
+	$title = envelat_date( 'F Y', "$month-01 12:00" );
+	$link  = static function ( DateTimeImmutable $to, string $class, string $format ) {
+		$name = envelat_date( 'F', $to->format( 'Y-m-d' ) . ' 12:00' );
+		return '<a class="' . $class . '" href="' . esc_url( add_query_arg( 'envelat_month', $to->format( 'Y-m' ) ) ) . '">' . esc_html( sprintf( $format, $name ) ) . '</a>';
+	};
+
+	$out  = '<div class="envelat envelat-calendar"><div class="envelat-nav">' . $link( $first->modify( '-1 month' ), 'envelat-prev', '‹ %s' );
+	$out .= '<span class="envelat-title" aria-hidden="true">' . esc_html( $title ) . '</span>';
+	$out .= $link( $first->modify( '+1 month' ), 'envelat-next', '%s ›' ) . '</div>';
+
+	$terms = get_terms( array( 'taxonomy' => 'envelat_type' ) );
+	if ( is_array( $terms ) && $terms ) {
+		$out .= '<ul class="envelat-legend">';
+		foreach ( $terms as $term ) {
+			$color = sanitize_hex_color( get_term_meta( $term->term_id, 'envelat_color', true ) ) ?: '#555555';
+			$out  .= '<li style="--envelat-c:' . esc_attr( $color ) . '">' . esc_html( $term->name ) . '</li>';
+		}
+		$out .= '</ul>';
+	}
+
+	$week_start = (int) get_option( 'start_of_week' );
+	$out       .= '<table><caption class="envelat-sr">' . esc_html( $title ) . '</caption><thead><tr>';
+	for ( $i = 0; $i < 7; $i++ ) {
+		$name = $wp_locale->get_weekday( ( $week_start + $i ) % 7 );
+		$out .= '<th scope="col" abbr="' . esc_attr( $name ) . '">' . esc_html( $wp_locale->get_weekday_abbrev( $name ) ) . '</th>';
+	}
+	$out   .= '</tr></thead><tbody><tr>';
+	$blank  = ( (int) $first->format( 'w' ) - $week_start + 7 ) % 7;
+	$out   .= str_repeat( '<td></td>', $blank );
+	$length = (int) $first->format( 't' );
+	for ( $n = 1; $n <= $length; $n++ ) {
+		if ( $n > 1 && 0 === ( $blank + $n - 1 ) % 7 ) {
+			$out .= '</tr><tr>';
+		}
+		$date = sprintf( '%s-%02d', $month, $n );
+		if ( empty( $days[ $date ] ) ) {
+			$out .= "<td><span class=\"envelat-num\">$n</span></td>";
+			continue;
+		}
+		$out .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $date ) . '">' . $n . '</a>';
+		foreach ( $days[ $date ] as $event ) {
+			list( , $color ) = envelat_type_of( $event['id'] );
+			$out            .= '<a class="envelat-event" style="--envelat-c:' . esc_attr( $color ) . '" href="' . esc_url( get_permalink( $event['id'] ) ) . '"><b>';
+			$out            .= esc_html( envelat_date( get_option( 'time_format' ), $event['start'] ) ) . '</b> <span>' . esc_html( get_post_field( 'post_title', $event['id'] ) ) . '</span></a>';
+		}
+		$out .= '</td>';
+	}
+	$out .= str_repeat( '<td></td>', ( 7 - ( $blank + $length ) % 7 ) % 7 ) . '</tr></tbody></table>';
+
+	if ( ! $events ) {
+		return $out . envelat_empty() . '</div>';
+	}
+	// La llista de sota és on porten els dies al mòbil.
+	$items = '';
+	foreach ( $days as $date => $of_day ) {
+		foreach ( $of_day as $i => $event ) {
+			$shown = max( substr( $event['start'], 0, 10 ), "$month-01" );
+			if ( $shown === $date ) {
+				$items .= envelat_items( array( $event ), 0 === $i ? array( substr( $event['start'], 0, 10 ) => true ) : array() );
+			} elseif ( 0 === $i ) {
+				$items .= '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" class="envelat-still">' . esc_html( envelat_date( 'j F', "$date 12:00" ) . ': ' . get_post_field( 'post_title', $event['id'] ) ) . '</li>';
+			}
+		}
+	}
+	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul></div>';
+}
+
+/** Dades de la fitxa: tipus, quan, on, preu i enllaços. */
+function envelat_single_data( int $post_id ): string {
+	$start = (string) get_post_meta( $post_id, 'envelat_start', true );
+	if ( ! $start ) {
+		return '';
+	}
+	$end    = (string) get_post_meta( $post_id, 'envelat_end', true ) ?: $start;
+	$repeat = (array) ( get_post_meta( $post_id, 'envelat_repeat', true ) ?: array() );
+	$freq   = $repeat['freq'] ?? '';
+	$note   = '';
+	if ( $freq ) {
+		// D'una activitat que es repeteix s'ensenya la propera data.
+		$today = current_datetime()->format( 'Y-m-d' );
+		$next  = envelat_occurrences( $start, $end, $repeat, $today, '9999-12-31', 1 );
+		if ( $next ) {
+			$start = $next[0]['start'];
+			$end   = $next[0]['end'];
+		}
+		$notes = array(
+			'weekly'  => __( 'Repeats weekly', 'envelat' ),
+			'monthly' => __( 'Repeats monthly', 'envelat' ),
+			'yearly'  => __( 'Repeats yearly', 'envelat' ),
+		);
+		$note  = $notes[ $freq ] ?? '';
+	}
+
+	$date_format = 'l, ' . get_option( 'date_format' );
+	$time_format = get_option( 'time_format' );
+	$when        = envelat_date( $date_format, $start ) . ', ' . envelat_date( $time_format, $start );
+	if ( substr( $start, 0, 10 ) !== substr( $end, 0, 10 ) ) {
+		$when .= ' – ' . envelat_date( $date_format, $end ) . ', ' . envelat_date( $time_format, $end );
+	} elseif ( $end !== $start ) {
+		$when .= ' – ' . envelat_date( $time_format, $end );
+	}
+
+	list( $type, $color ) = envelat_type_of( $post_id );
+	$out                  = '<div class="envelat envelat-single" style="--envelat-c:' . esc_attr( $color ) . '">';
+	if ( $type ) {
+		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
+	}
+	$out  .= '<dl><dt>' . esc_html__( 'When', 'envelat' ) . '</dt><dd>' . esc_html( $when );
+	$out  .= $note ? '<br>' . esc_html( $note ) : '';
+	$out  .= '</dd>';
+	$place = envelat_place( $post_id );
+	if ( $place ) {
+		$out .= '<dt>' . esc_html__( 'Where', 'envelat' ) . '</dt><dd>' . esc_html( $place ) . '</dd>';
+	}
+	$out  .= '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( envelat_price_label( $post_id ) ) . '</dd></dl>';
+	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
+	if ( $links ) {
+		$kinds = envelat_link_kinds();
+		$out  .= '<p class="envelat-links">';
+		foreach ( $links as $link ) {
+			$class = 'tickets' === $link['kind'] ? ' class="envelat-btn wp-element-button"' : '';
+			$out  .= '<a' . $class . ' href="' . esc_url( $link['url'] ) . '" rel="noopener">' . esc_html( $kinds[ $link['kind'] ] ?? $kinds['web'] ) . '</a> ';
+		}
+		$out .= '</p>';
+	}
+	return $out . '</div>';
+}
+
+/** Canvia els marcs externs per un botó: no es carrega res fins que es clica. */
+function envelat_video_facade( string $html ): string {
+	return (string) preg_replace_callback(
+		'#<iframe\b[^>]*>.*?</iframe>#is',
+		static function ( array $match ) {
+			if ( ! preg_match( '#\ssrc\s*=\s*(["\'])(.*?)\1#is', $match[0], $src ) ) {
+				return $match[0];
+			}
+			$host = wp_parse_url( html_entity_decode( $src[2] ), PHP_URL_HOST );
+			if ( ! $host || wp_parse_url( home_url(), PHP_URL_HOST ) === $host ) {
+				return $match[0];
+			}
+			/* translators: %s: nom del web extern. */
+			$label = sprintf( __( 'Load video from %s', 'envelat' ), preg_replace( '/^www\./', '', $host ) );
+			// Codificat: cap atribut del botó ha de semblar una adreça que el navegador carregui.
+			return '<button type="button" class="envelat-video" data-envelat-embed="' . esc_attr( rawurlencode( $match[0] ) ) . '">' . esc_html( $label ) . '</button>';
+		},
+		$html
+	);
+}
+
+function envelat_content( string $content ): string {
+	if ( 'envelat_event' !== get_post_type() || ! is_singular( 'envelat_event' ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
+		return $content;
+	}
+	envelat_enqueue_assets();
+	return envelat_single_data( get_the_ID() ) . envelat_video_facade( $content );
+}
+add_filter( 'the_content', 'envelat_content', 20 );
+
+/** L'arxiu d'activitats mostra les que encara no han passat, per data. */
+function envelat_archive_order( WP_Query $query ): void {
+	if ( is_admin() || ! $query->is_main_query() || $query->is_feed() || ! ( $query->is_post_type_archive( 'envelat_event' ) || $query->is_tax( array( 'envelat_type', 'envelat_space' ) ) ) ) {
+		return;
+	}
+	$query->set( 'meta_key', 'envelat_start' );
+	$query->set( 'orderby', 'meta_value' );
+	$query->set( 'order', 'ASC' );
+	$query->set(
+		'meta_query',
+		array(
+			array(
+				'key'     => 'envelat_until',
+				'value'   => current_datetime()->format( 'Y-m-d' ) . ' 00:00',
+				'compare' => '>=',
+			),
+		)
+	);
+}
+add_action( 'pre_get_posts', 'envelat_archive_order' );
+
+function envelat_register_views(): void {
+	wp_register_style( 'envelat', plugins_url( 'assets/public.css', ENVELAT_FILE ), array(), ENVELAT_VERSION );
+	wp_register_script( 'envelat', plugins_url( 'assets/public.js', ENVELAT_FILE ), array(), ENVELAT_VERSION, true );
+	wp_register_script( 'envelat-blocks', plugins_url( 'assets/blocks.js', ENVELAT_FILE ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render' ), ENVELAT_VERSION, true );
+	wp_localize_script(
+		'envelat-blocks',
+		'envelatBlocks',
+		array(
+			'calendar' => __( 'Events calendar', 'envelat' ),
+			'list'     => __( 'Events list', 'envelat' ),
+			'month'    => __( 'First month (YYYY-MM, empty for the current one)', 'envelat' ),
+			'when'     => __( 'Which events', 'envelat' ),
+			'upcoming' => __( 'Upcoming', 'envelat' ),
+			'past'     => __( 'Past', 'envelat' ),
+			'type'     => __( 'Event type (slug)', 'envelat' ),
+			'space'    => __( 'Space (slug)', 'envelat' ),
+			'limit'    => __( 'How many', 'envelat' ),
+		)
+	);
+
+	add_shortcode( 'envelat_calendar', 'envelat_calendar_view' );
+	add_shortcode( 'envelat_list', 'envelat_list_view' );
+
+	$string = static fn( $default ) => array(
+		'type'    => 'string',
+		'default' => $default,
+	);
+	$blocks = array(
+		'calendar' => array( 'envelat_calendar_view', array( 'month' => $string( '' ) ) ),
+		'list'     => array(
+			'envelat_list_view',
+			array(
+				'when'  => $string( 'upcoming' ),
+				'type'  => $string( '' ),
+				'space' => $string( '' ),
+				'limit' => array(
+					'type'    => 'number',
+					'default' => 12,
+				),
+			),
+		),
+	);
+	foreach ( $blocks as $name => list( $render, $attributes ) ) {
+		if ( ! WP_Block_Type_Registry::get_instance()->is_registered( "envelat/$name" ) ) {
+			register_block_type(
+				"envelat/$name",
+				array(
+					'attributes'            => $attributes,
+					'render_callback'       => $render,
+					'editor_script_handles' => array( 'envelat-blocks' ),
+					'editor_style_handles'  => array( 'envelat' ),
+				)
+			);
+		}
+	}
+}
+add_action( 'init', 'envelat_register_views' );
+
+/** Carrega l'estil a la capçalera quan ja se sap que la pàgina té una vista. */
+function envelat_early_assets(): void {
+	$post = is_singular() ? get_post() : null;
+	if ( $post && ( 'envelat_event' === $post->post_type || has_shortcode( $post->post_content, 'envelat_calendar' ) || has_shortcode( $post->post_content, 'envelat_list' ) || has_block( 'envelat/calendar', $post ) || has_block( 'envelat/list', $post ) ) ) {
+		envelat_enqueue_assets();
+	}
+}
+add_action( 'wp_enqueue_scripts', 'envelat_early_assets' );

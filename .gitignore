@@ -3,3 +3,4 @@ tests/phpunit.phar
 
 # tgb — estat local, no es versiona
 .tgb/
+tests/.phpunit.result.cache
