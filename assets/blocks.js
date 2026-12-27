@@ -23,6 +23,7 @@
 		return el(C.TextControl, { key: key, label: t[key], value: attributes[key] || '', onChange: function (v) { var o = {}; o[key] = v; set(o); } });
 	}
 
+	register('weather', t.weather, function () { return []; });
 	register('calendar', t.calendar, function (a, set) { return [text('month', a, set)]; });
 	register('list', t.list, function (a, set) {
 		return [

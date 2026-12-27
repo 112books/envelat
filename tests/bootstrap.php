@@ -12,6 +12,7 @@ if ( ! did_action( 'envelat_loaded' ) ) {
 envelat_register_data();
 envelat_register_feeds();
 envelat_register_views();
+envelat_register_weather();
 
 abstract class Envelat_TestCase extends PHPUnit\Framework\TestCase {
 

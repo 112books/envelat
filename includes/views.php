@@ -319,6 +319,7 @@ function envelat_register_views(): void {
 		array(
 			'calendar' => __( 'Events calendar', 'envelat' ),
 			'list'     => __( 'Events list', 'envelat' ),
+			'weather'  => __( 'Weather forecast', 'envelat' ),
 			'month'    => __( 'First month (YYYY-MM, empty for the current one)', 'envelat' ),
 			'when'     => __( 'Which events', 'envelat' ),
 			'upcoming' => __( 'Upcoming', 'envelat' ),
