@@ -109,6 +109,8 @@ function envelat_register_data(): void {
 	$fields = array(
 		'envelat_start'      => 'string',
 		'envelat_from'       => 'string',
+		'envelat_status'     => 'string',
+		'envelat_all_day'    => 'string',
 		'envelat_price_unknown' => 'boolean',
 		'envelat_end'        => 'string',
 		'envelat_until'      => 'string',

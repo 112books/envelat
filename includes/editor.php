@@ -75,12 +75,22 @@ function envelat_save_fields( int $post_id, array $input ): void {
 		delete_post_meta( $post_id, 'envelat_price_unknown' );
 	}
 
+	$status = (string) ( $input['status'] ?? '' );
+	$set( 'envelat_status', array_key_exists( $status, envelat_statuses() ) ? $status : '' );
+	$all_day = ! empty( $input['all_day'] );
+	$set( 'envelat_all_day', $all_day ? '1' : '' );
+
 	$raw   = trim( (string) ( $input['start'] ?? '' ) );
 	$start = envelat_clean_datetime( $raw );
 	if ( $start ) {
 		$end = envelat_clean_datetime( $input['end'] ?? '' );
+		$end = $end > $start ? $end : $start;
+		if ( $all_day ) {
+			$start = substr( $start, 0, 10 ) . ' 00:00';
+			$end   = substr( $end, 0, 10 ) . ' 23:59';
+		}
 		$set( 'envelat_start', $start );
-		$set( 'envelat_end', $end > $start ? $end : $start );
+		$set( 'envelat_end', $end );
 	} elseif ( '' === $raw ) {
 		$set( 'envelat_start', '' );
 		$set( 'envelat_end', '' );
@@ -166,6 +176,8 @@ function envelat_meta_box( WP_Post $post ): void {
 	echo '<p>';
 	envelat_field( __( 'Starts', 'envelat' ), 'envelat[start]', $local( $get( 'envelat_start' ) ), 'datetime-local', 'id="envelat-start"' );
 	envelat_field( __( 'Ends', 'envelat' ), 'envelat[end]', $local( $get( 'envelat_end' ) ), 'datetime-local' );
+	echo '<label style="display:inline-block;margin:0 1em .5em 0"><input type="checkbox" name="envelat[all_day]" value="1"' . checked( (bool) $get( 'envelat_all_day' ), true, false ) . '> ' . esc_html__( 'All day (the times are ignored)', 'envelat' ) . '</label>';
+	envelat_select( __( 'Status', 'envelat' ), 'envelat[status]', envelat_statuses(), envelat_status_of( $post->ID ) );
 	echo '</p><p>';
 	envelat_field( __( 'External venue (if it is not one of your spaces)', 'envelat' ), 'envelat[venue_text]', $get( 'envelat_venue_text' ), 'text', 'id="envelat-venue" class="regular-text"' );
 	envelat_field( __( 'Price (empty means free)', 'envelat' ), 'envelat[price]', $get( 'envelat_price' ) );

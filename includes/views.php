@@ -47,7 +47,7 @@ function envelat_items( array $events, array $anchors = array() ): string {
 		}
 		$meta = array_filter(
 			array(
-				envelat_date( 'D ' . get_option( 'time_format' ), $event['start'] ),
+				envelat_date( 'D', $event['start'] ) . ' ' . envelat_time_label( $id, $event['start'] ),
 				envelat_place( $id ),
 				envelat_price_label( $id ),
 			)
@@ -188,7 +188,7 @@ function envelat_calendar_view( $atts ): string {
 		foreach ( $days[ $date ] as $event ) {
 			list( , $color ) = envelat_type_of( $event['id'] );
 			$out            .= '<a class="envelat-event" style="--envelat-c:' . esc_attr( $color ) . '" href="' . esc_url( get_permalink( $event['id'] ) ) . '"><b>';
-			$out            .= esc_html( envelat_date( get_option( 'time_format' ), $event['start'] ) ) . '</b> <span>' . esc_html( get_post_field( 'post_title', $event['id'] ) ) . '</span></a>';
+			$out            .= esc_html( envelat_time_label( $event['id'], $event['start'] ) ) . '</b> <span>' . esc_html( get_post_field( 'post_title', $event['id'] ) ) . '</span></a>';
 		}
 		$out .= '</td>';
 	}
@@ -240,8 +240,11 @@ function envelat_single_data( int $post_id ): string {
 
 	$date_format = 'l, ' . get_option( 'date_format' );
 	$time_format = get_option( 'time_format' );
-	$when        = envelat_date( $date_format, $start ) . ', ' . envelat_date( $time_format, $start );
-	if ( substr( $start, 0, 10 ) !== substr( $end, 0, 10 ) ) {
+	$all_day     = (bool) get_post_meta( $post_id, 'envelat_all_day', true );
+	$when        = envelat_date( $date_format, $start ) . ', ' . envelat_time_label( $post_id, $start );
+	if ( $all_day ) {
+		$when .= substr( $start, 0, 10 ) !== substr( $end, 0, 10 ) ? ' – ' . envelat_date( $date_format, $end ) : '';
+	} elseif ( substr( $start, 0, 10 ) !== substr( $end, 0, 10 ) ) {
 		$when .= ' – ' . envelat_date( $date_format, $end ) . ', ' . envelat_date( $time_format, $end );
 	} elseif ( $end !== $start ) {
 		$when .= ' – ' . envelat_date( $time_format, $end );

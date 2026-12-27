@@ -67,8 +67,17 @@ function envelat_ical( array $args ): string {
 		$out .= "BEGIN:VEVENT\r\n";
 		$out .= envelat_ical_line( 'UID', envelat_uid( $event ) );
 		$out .= envelat_ical_line( 'DTSTAMP', gmdate( 'Ymd\THis\Z', (int) get_post_modified_time( 'U', true, $post ) ) );
-		$out .= envelat_ical_line( 'DTSTART', envelat_ical_time( $event['start'] ) );
-		$out .= envelat_ical_line( 'DTEND', envelat_ical_time( $event['end'] ) );
+		if ( get_post_meta( $post->ID, 'envelat_all_day', true ) ) {
+			$out .= envelat_ical_line( 'DTSTART;VALUE=DATE', str_replace( '-', '', substr( $event['start'], 0, 10 ) ) );
+			// El final d'un dia sencer és l'endemà.
+			$out .= envelat_ical_line( 'DTEND;VALUE=DATE', ( new DateTimeImmutable( substr( $event['end'], 0, 10 ), new DateTimeZone( 'UTC' ) ) )->modify( '+1 day' )->format( 'Ymd' ) );
+		} else {
+			$out .= envelat_ical_line( 'DTSTART', envelat_ical_time( $event['start'] ) );
+			$out .= envelat_ical_line( 'DTEND', envelat_ical_time( $event['end'] ) );
+		}
+		if ( 'cancelled' === envelat_status_of( $post->ID ) ) {
+			$out .= envelat_ical_line( 'STATUS', 'CANCELLED' );
+		}
 		$out .= envelat_ical_line( 'SUMMARY', envelat_ical_text( $post->post_title ) );
 		$place = envelat_place( $post->ID );
 		if ( $place ) {
@@ -117,6 +126,9 @@ function envelat_serve_feed( string $type, callable $build ): void {
 		if ( isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
 			$args[ $key ] = sanitize_title( wp_unslash( $_GET[ $key ] ) ); // phpcs:ignore WordPress.Security
 		}
+	}
+	if ( isset( $_GET['event'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- lectura pública.
+		$args['event'] = absint( $_GET['event'] ); // phpcs:ignore WordPress.Security
 	}
 	header( "Content-Type: $type; charset=UTF-8" );
 	echo $build( $args ); // phpcs:ignore WordPress.Security.EscapeOutput -- cada camp ja s'escapa.

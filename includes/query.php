@@ -45,6 +45,10 @@ function envelat_events( array $args ): array {
 		}
 	}
 
+	if ( ! empty( $args['event'] ) ) {
+		$query['post__in'] = array( (int) $args['event'] );
+	}
+
 	$found = array();
 	$ids   = get_posts( $query );
 	// Sense això es fa una consulta per cada activitat.
