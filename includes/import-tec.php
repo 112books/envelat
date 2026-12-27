@@ -253,11 +253,15 @@ function envelat_old_address_target( string $request ): string {
 	}
 	$options = (array) get_option( 'tribe_events_calendar_options', array() );
 	$path    = (string) wp_parse_url( $request, PHP_URL_PATH );
-	$archive = preg_quote( $options['eventsSlug'] ?? 'events', '#' );
+	// The Events Calendar tradueix les seves adreces segons l'idioma del web.
+	$words    = static fn( array $known ) => implode( '|', array_map( static fn( $word ) => preg_quote( $word, '#' ), array_filter( $known ) ) );
+	$archive  = $words( array( $options['eventsSlug'] ?? '', 'events', 'esdeveniments', 'eventos' ) );
+	$category = $words( array( 'category', 'categoria', 'categoría' ) );
+	$venue    = $words( array( 'venue', 'lloc', 'lugar' ) );
 
 	$terms = array(
-		'envelat_type'  => "#/$archive/category/(?:[^/]+/)*?([^/]+)/?$#",
-		'envelat_space' => '#/venue/([^/]+)/?$#',
+		'envelat_type'  => "#/(?:$archive)/(?:$category)/(?:[^/]+/)*?([^/]+)/?$#",
+		'envelat_space' => "#/(?:$venue)/([^/]+)/?$#",
 	);
 	foreach ( $terms as $taxonomy => $pattern ) {
 		if ( preg_match( $pattern, $path, $match ) ) {
@@ -273,8 +277,8 @@ function envelat_old_address_target( string $request ): string {
 		}
 	}
 
-	$base = preg_quote( $options['singleEventsSlug'] ?? 'event', '#' );
-	if ( ! preg_match( "#/$base/([^/]+)(?:/(\\d{4}-\\d{2}-\\d{2})(?:/\\d+)?)?/?$#", $path, $match ) ) {
+	$base = $words( array( $options['singleEventsSlug'] ?? '', 'event', 'esdeveniment', 'evento' ) );
+	if ( ! preg_match( "#/(?:$base)/([^/]+)(?:/(\\d{4}-\\d{2}-\\d{2})(?:/\\d+)?)?/?$#", $path, $match ) ) {
 		return '';
 	}
 	$found = get_posts(
