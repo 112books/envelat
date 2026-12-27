@@ -191,7 +191,7 @@ function envelat_portal_render( string $token, string $session, array $result = 
 	}
 
 	$texts = envelat_texts();
-	$body .= '<h2>' . esc_html__( '3. What we do with your data', 'envelat' ) . '</h2><div class="box">' . nl2br( esc_html( $texts['privacy'] ) ) . '</div>';
+	$body .= '<h2>' . esc_html__( '3. What we do with your data', 'envelat' ) . '</h2><div class="box" tabindex="0" role="region" aria-label="' . esc_attr__( 'Privacy information', 'envelat' ) . '">' . nl2br( esc_html( $texts['privacy'] ) ) . '</div>';
 
 	$conditions = '';
 	foreach ( $events as $event ) {
@@ -200,7 +200,7 @@ function envelat_portal_render( string $token, string $session, array $result = 
 			$title = (string) get_post_field( 'post_title', $event );
 			/* translators: %s: nom de l'activitat. */
 			$accept      = sprintf( __( 'I have read and accept the conditions of "%s"', 'envelat' ), $title );
-			$conditions .= '<div class="box">' . nl2br( esc_html( $terms ) ) . '</div><label class="ck"><input type="checkbox" name="terms[]" value="' . (int) $event . '" required><span>' . esc_html( $accept ) . '</span></label>';
+			$conditions .= '<div class="box" tabindex="0" role="region" aria-label="' . esc_attr( $title ) . '">' . nl2br( esc_html( $terms ) ) . '</div><label class="ck"><input type="checkbox" name="terms[]" value="' . (int) $event . '" required><span>' . esc_html( $accept ) . '</span></label>';
 		}
 	}
 	if ( $conditions ) {

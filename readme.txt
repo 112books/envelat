@@ -21,6 +21,10 @@ Envelat publishes the agenda of an organisation that runs activities in its own 
 * External videos only load when the visitor clicks.
 * No ads, no locked features, no tracking, no public credit unless you turn it on.
 
+== Personal data ==
+
+Envelat can store the contact details of suppliers, clients, collaborators and team members, and the record of what each one accepted. That data stays on your site, is not public and is deleted 12 months and 1 day after their last project unless they consent to be contacted again. The texts it ships with are templates: have them reviewed by your legal adviser.
+
 == Installation ==
 
 1. Upload the plugin and activate it.
@@ -38,6 +42,10 @@ The weather forecast is off by default. Only if you turn it on and give coordina
 Only if you tick "Delete all Envelat data" in the settings.
 
 == Changelog ==
+
+= 1.1.0 =
+* People you work with: personal link, email code, acceptance records, rights and automatic deletion.
+* Event status (cancelled, postponed, sold out), all-day events, structured data, duplicate and "Add to my calendar".
 
 = 1.0.0 =
 * First version.
