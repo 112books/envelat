@@ -28,7 +28,7 @@ class PortalTest extends Envelat_TestCase {
 	}
 
 	private function post( int $p, array $data ): array {
-		return $data + array( 'envelat_nonce' => wp_create_nonce( "envelat_portal_$p" ) );
+		return $data + array( 'envelat_nonce' => wp_create_nonce( "envelat_portal_$p" ), 'texts' => envelat_portal_texts_hash( $p ) );
 	}
 
 	private function code(): string {

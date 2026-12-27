@@ -11,7 +11,8 @@ function envelat_feed_events( array $args ): array {
 	return envelat_events(
 		$args + array(
 			'from'  => $today->format( 'Y-m-d' ),
-			'to'    => $today->modify( '+12 months' )->format( 'Y-m-d' ),
+			// Una sola activitat es baixa encara que sigui d'aquí a més d'un any.
+			'to'    => $today->modify( empty( $args['event'] ) ? '+12 months' : '+10 years' )->format( 'Y-m-d' ),
 			'limit' => 1000,
 		)
 	);

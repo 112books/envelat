@@ -121,7 +121,7 @@ function envelat_duplicate( int $post_id ): int {
 		return 0;
 	}
 	// Les marques d'importació no es copien: la còpia és una activitat nova.
-	$skip = array( 'envelat_imported_from', 'envelat_old_slug' );
+	$skip = array( 'envelat_imported_from', 'envelat_old_slug', 'envelat_people' );
 	foreach ( get_post_meta( $post_id ) as $key => $values ) {
 		if ( ( str_starts_with( $key, 'envelat_' ) && ! in_array( $key, $skip, true ) ) || '_thumbnail_id' === $key ) {
 			update_post_meta( $copy, $key, wp_slash( maybe_unserialize( $values[0] ) ) );

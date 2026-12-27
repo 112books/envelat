@@ -16,10 +16,17 @@ function envelat_send_link( int $person ): bool {
 		return false;
 	}
 	$name = (string) envelat_setting( 'org_name' ) ?: get_bloginfo( 'name' );
+	$previous = array( get_post_meta( $person, 'envelat_token_hash', true ), get_post_meta( $person, 'envelat_token_expires', true ) );
 	/* translators: 1: nom de la persona, 2: entitat, 3: enllaç. */
 	$message = sprintf( __( "Hello %1\$s,\n\n%2\$s asks you to check your details and read how they are used:\n%3\$s\n\nThe link is personal and works for 30 days. Do not forward it.", 'envelat' ), $data['name'], $name, envelat_access_url( envelat_token_create( $person ) ) );
 	/* translators: %s: entitat. */
-	return (bool) wp_mail( $data['email'], sprintf( __( 'Your details at %s', 'envelat' ), $name ), $message );
+	if ( wp_mail( $data['email'], sprintf( __( 'Your details at %s', 'envelat' ), $name ), $message ) ) {
+		return true;
+	}
+	// No ha sortit: l'enllaç que ja tenia continua valent.
+	update_post_meta( $person, 'envelat_token_hash', $previous[0] );
+	update_post_meta( $person, 'envelat_token_expires', $previous[1] );
+	return false;
 }
 
 /** Tot el que se'n guarda, sense claus ni codis. */
@@ -73,6 +80,11 @@ function envelat_person_column( string $column, int $id ): void {
 		'withdrawn' => __( 'Consent withdrawn', 'envelat' ),
 	);
 	echo esc_html( $labels[ envelat_status( $id ) ] );
+	$proposed = (string) get_post_meta( $id, 'envelat_email_proposed', true );
+	if ( $proposed && envelat_person( $id )['email'] !== $proposed ) {
+		/* translators: %s: adreça proposada. */
+		echo '<br>' . esc_html( sprintf( __( 'Proposes the email %s', 'envelat' ), $proposed ) );
+	}
 	if ( get_post_meta( $id, 'envelat_erase_requested', true ) ) {
 		echo '<br><strong>' . esc_html__( 'Deletion requested', 'envelat' ) . '</strong>';
 	}

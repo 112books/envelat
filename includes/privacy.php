@@ -19,6 +19,10 @@ function envelat_purge( DateTimeImmutable $now ): array {
 	);
 
 	foreach ( get_posts( $query + array( 'post_type' => 'envelat_person' ) ) as $person ) {
+		// L'equip és una relació que continua: s'esborra a mà.
+		if ( 'team' === get_post_meta( $person, 'envelat_kind', true ) ) {
+			continue;
+		}
 		$records = envelat_records( $person );
 		$last    = $records ? end( $records ) : null;
 		if ( $last && $last['contact'] ) {
@@ -28,10 +32,15 @@ function envelat_purge( DateTimeImmutable $now ): array {
 		foreach ( envelat_person_events( $person ) as $event ) {
 			$until[] = substr( (string) get_post_meta( $event, 'envelat_until', true ), 0, 10 );
 		}
-		$until = array_filter( $until );
-		$from  = $until ? max( $until ) : substr( (string) get_post_field( 'post_date', $person ), 0, 10 );
+		// Una activitat sense data és feina pendent.
+		$undated = in_array( '', $until, true );
+		$until[] = substr( (string) get_post_field( 'post_date', $person ), 0, 10 );
+		if ( $last ) {
+			$until[] = substr( $last['utc'], 0, 10 );
+		}
+		$from = max( $until );
 		// Una sèrie sense final no caduca mai.
-		if ( '9999-12-31' === $from ) {
+		if ( $undated || '9999-12-31' === $from ) {
 			continue;
 		}
 		if ( $today > ( new DateTimeImmutable( $from ) )->modify( '+12 months +1 day' )->format( 'Y-m-d' ) ) {
@@ -42,7 +51,10 @@ function envelat_purge( DateTimeImmutable $now ): array {
 	$limit = $now->setTimezone( new DateTimeZone( 'UTC' ) )->modify( '-3 years' )->format( 'Y-m-d\TH:i:s\Z' );
 	foreach ( get_posts( $query + array( 'post_type' => 'envelat_record' ) ) as $id ) {
 		$record = (array) get_post_meta( $id, 'envelat_record', true );
-		if ( ! empty( $record['utc'] ) && $record['utc'] < $limit ) {
+		$person = (int) get_post_meta( $id, 'envelat_person_id', true );
+		// L'últim registre d'algú que encara hi és és la prova del que val ara.
+		$current = envelat_person( $person ) && envelat_record_ids( $person ) && max( envelat_record_ids( $person ) ) === $id;
+		if ( ! $current && ! empty( $record['utc'] ) && $record['utc'] < $limit ) {
 			wp_delete_post( $id, true );
 			++$done['records'];
 		}
@@ -76,8 +88,35 @@ function envelat_people_by_email( string $email ): array {
 	) : array();
 }
 
+/** Registres conservats amb aquesta adreça, encara que la persona ja no hi sigui. */
+function envelat_records_by_email( string $email ): array {
+	return $email ? get_posts(
+		array(
+			'post_type'      => 'envelat_record',
+			'post_status'    => 'private',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => 'envelat_record_email',
+			'meta_value'     => $email,
+		)
+	) : array();
+}
+
 function envelat_privacy_export( string $email ): array {
 	$data = array();
+	foreach ( envelat_records_by_email( $email ) as $id ) {
+		$data[] = array(
+			'group_id'    => 'envelat-records',
+			'group_label' => 'Envelat',
+			'item_id'     => "envelat-record-$id",
+			'data'        => array(
+				array(
+					'name'  => 'record',
+					'value' => wp_json_encode( get_post_meta( $id, 'envelat_record', true ), JSON_UNESCAPED_UNICODE ),
+				),
+			),
+		);
+	}
 	foreach ( envelat_people_by_email( $email ) as $person ) {
 		$items = array();
 		foreach ( envelat_export_person( $person ) as $name => $value ) {
@@ -106,6 +145,7 @@ function envelat_privacy_erase( string $email ): array {
 		$retained = $retained || (bool) envelat_records( $person );
 		$removed += (int) envelat_delete_person( $person );
 	}
+	$retained = $retained || (bool) envelat_records_by_email( $email );
 	return array(
 		'items_removed'  => $removed,
 		'items_retained' => $retained,

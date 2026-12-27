@@ -75,6 +75,10 @@ function envelat_person_fields( int $id, array $input ): void {
 		'telegram' => sanitize_text_field( $input['telegram'] ?? '' ),
 		'kind'     => array_key_exists( $kind, envelat_person_kinds() ) ? $kind : 'partner',
 	);
+	// Si canvia el correu, l'enllaç enviat a l'anterior ja no ha de servir.
+	if ( metadata_exists( 'post', $id, 'envelat_email' ) && get_post_meta( $id, 'envelat_email', true ) !== $fields['email'] ) {
+		envelat_token_revoke( $id );
+	}
 	foreach ( $fields as $key => $value ) {
 		update_post_meta( $id, "envelat_$key", wp_slash( $value ) );
 	}

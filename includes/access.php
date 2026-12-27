@@ -40,10 +40,19 @@ function envelat_code_hash( int $person, string $code ): string {
 	return hash_hmac( 'sha256', "$person:$code", wp_salt( 'auth' ) );
 }
 
+/** Reserva l'enviament en un sol pas a la base de dades: un per minut encara que arribin peticions alhora. */
+function envelat_claim_send( int $person ): bool {
+	global $wpdb;
+	add_post_meta( $person, 'envelat_code_sent', 0, true );
+	$claimed = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = %d WHERE post_id = %d AND meta_key = 'envelat_code_sent' AND meta_value + 0 <= %d", time(), $person, time() - MINUTE_IN_SECONDS ) );
+	wp_cache_delete( $person, 'post_meta' );
+	return 1 === $claimed;
+}
+
 /** Envia un codi de 6 xifres a la persona (o a l'adreça nova que vol confirmar). */
 function envelat_code_send( int $person, string $email = '' ): bool {
 	$email = $email ? sanitize_email( $email ) : ( envelat_person( $person )['email'] ?? '' );
-	if ( ! $email || (int) get_post_meta( $person, 'envelat_code_sent', true ) > time() - MINUTE_IN_SECONDS ) {
+	if ( ! $email || ! envelat_claim_send( $person ) ) {
 		return false;
 	}
 	// Deu codis al dia: sense límit es podrien provar milers de combinacions.
@@ -56,13 +65,13 @@ function envelat_code_send( int $person, string $email = '' ): bool {
 	/* translators: %s: codi de sis xifres. */
 	$message = sprintf( __( "Your code is %s\n\nIt is valid for 10 minutes. If you did not ask for it, ignore this message.", 'envelat' ), $code );
 	if ( ! wp_mail( $email, __( 'Your access code', 'envelat' ), $message ) ) {
+		delete_post_meta( $person, 'envelat_code_sent' );
 		return false;
 	}
 	update_post_meta( $person, 'envelat_code', envelat_code_hash( $person, $code ) );
 	update_post_meta( $person, 'envelat_code_email', wp_slash( $email ) );
 	update_post_meta( $person, 'envelat_code_expires', time() + 10 * MINUTE_IN_SECONDS );
 	update_post_meta( $person, 'envelat_code_tries', 0 );
-	update_post_meta( $person, 'envelat_code_sent', time() );
 	update_post_meta(
 		$person,
 		'envelat_code_day',
@@ -76,16 +85,19 @@ function envelat_code_send( int $person, string $email = '' ): bool {
 
 /** Comprova el codi: un sol ús i cinc intents. */
 function envelat_code_check( int $person, string $code ): bool {
-	$hash  = (string) get_post_meta( $person, 'envelat_code', true );
-	$tries = (int) get_post_meta( $person, 'envelat_code_tries', true );
-	if ( ! $hash || $tries >= 5 || (int) get_post_meta( $person, 'envelat_code_expires', true ) < time() ) {
+	global $wpdb;
+	$hash = (string) get_post_meta( $person, 'envelat_code', true );
+	if ( ! $hash || (int) get_post_meta( $person, 'envelat_code_expires', true ) < time() ) {
 		return false;
 	}
-	update_post_meta( $person, 'envelat_code_tries', $tries + 1 );
-	if ( ! hash_equals( $hash, envelat_code_hash( $person, trim( $code ) ) ) ) {
+	// L'intent es gasta abans de comparar: peticions paral·leles no en poden fer més de cinc.
+	$claimed = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = meta_value + 1 WHERE post_id = %d AND meta_key = 'envelat_code_tries' AND meta_value + 0 < 5", $person ) );
+	wp_cache_delete( $person, 'post_meta' );
+	if ( 1 !== $claimed || ! hash_equals( $hash, envelat_code_hash( $person, trim( $code ) ) ) ) {
 		return false;
 	}
 	delete_post_meta( $person, 'envelat_code' );
+	delete_post_meta( $person, 'envelat_code_sent' );
 	return true;
 }
 

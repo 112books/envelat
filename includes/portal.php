@@ -10,6 +10,15 @@ function envelat_portal_allowed( int $person, string $session ): bool {
 	return ! envelat_person( $person )['email'] || envelat_session_person( $session ) === $person;
 }
 
+/** Empremta dels textos que la persona té a la pantalla. */
+function envelat_portal_texts_hash( int $person ): string {
+	$seen = envelat_texts()['hash'];
+	foreach ( envelat_pending_terms( $person ) as $event ) {
+		$seen .= "|$event:" . envelat_texts( $event )['terms'];
+	}
+	return hash( 'sha256', $seen );
+}
+
 /**
  * @return array{ok:bool,message:string,session?:string,download?:array,confirm?:bool}
  */
@@ -48,8 +57,13 @@ function envelat_portal_handle( string $token, array $post, string $session = ''
 
 	switch ( $do ) {
 		case 'save':
-			$events = envelat_person_events( $person );
-			$needed = array_values( array_filter( $events, static fn( $id ) => '' !== envelat_texts( $id )['terms'] ) );
+			if ( isset( $post['email'] ) && ! is_string( $post['email'] ) ) {
+				return $fail( __( 'This could not be done. Open your link again.', 'envelat' ) );
+			}
+			if ( ( $post['texts'] ?? '' ) !== envelat_portal_texts_hash( $person ) ) {
+				return $fail( __( 'The texts have changed while the page was open. Read them again.', 'envelat' ) );
+			}
+			$needed = envelat_pending_terms( $person );
 			$ticked = array_map( 'intval', (array) ( $post['terms'] ?? array() ) );
 			if ( array_diff( $needed, $ticked ) ) {
 				return $fail( __( 'To continue you have to accept the conditions.', 'envelat' ) );
@@ -74,7 +88,7 @@ function envelat_portal_handle( string $token, array $post, string $session = ''
 					'kind'  => $data['kind'],
 				) + $post
 			);
-			envelat_record_add(
+			$record = envelat_record_add(
 				$person,
 				array(
 					'terms'   => $needed,
@@ -82,9 +96,16 @@ function envelat_portal_handle( string $token, array $post, string $session = ''
 				),
 				$verified
 			);
+			if ( ! $record ) {
+				return $fail( __( 'It could not be saved. Try again.', 'envelat' ) );
+			}
 			envelat_portal_copy( $person );
+			// Sense correu previ no hi ha manera de saber qui és: l'adreça nova la revisa l'entitat.
+			if ( $email && ! $data['email'] ) {
+				update_post_meta( $person, 'envelat_email_proposed', wp_slash( $email ) );
+				return $done( __( 'Saved. The organisation will check your email address before using it.', 'envelat' ) );
+			}
 			if ( $email && $email !== $data['email'] ) {
-				delete_post_meta( $person, 'envelat_code_sent' );
 				return envelat_code_send( $person, $email )
 					? $done( __( 'Saved. To change your email, type the code we have sent to the new address.', 'envelat' ), array( 'confirm' => true ) )
 					: $fail( $later );
@@ -109,12 +130,19 @@ function envelat_portal_handle( string $token, array $post, string $session = ''
 			return $done( __( 'Your consent has been withdrawn.', 'envelat' ) );
 
 		case 'erase_request':
+			if ( get_post_meta( $person, 'envelat_erase_requested', true ) ) {
+				return $done( __( 'Your request has been sent. You will get an answer within one month.', 'envelat' ) );
+			}
 			update_post_meta( $person, 'envelat_erase_requested', time() );
 			/* translators: %s: nom de la persona. */
 			wp_mail( get_option( 'admin_email' ), __( 'Request to delete personal data', 'envelat' ), sprintf( __( '%s asks you to delete their data. You have one month to answer.', 'envelat' ), $data['name'] ) . "\n" . admin_url( 'edit.php?post_type=envelat_person' ) );
 			return $done( __( 'Your request has been sent. You will get an answer within one month.', 'envelat' ) );
 
 		case 'download':
+			// Sense correu, qui té l'enllaç no està identificat.
+			if ( ! $data['email'] ) {
+				return $fail( __( 'Ask the organisation for a copy of your data.', 'envelat' ) );
+			}
 			return $done( '', array( 'download' => envelat_export_person( $person ) ) );
 	}
 	return $fail( __( 'This could not be done. Open your link again.', 'envelat' ) );
@@ -170,7 +198,9 @@ function envelat_portal_render( string $token, string $session, array $result = 
 
 	/* translators: %s: nom de la persona. */
 	$out = $head . '<h1>' . esc_html( sprintf( __( 'Hello, %s', 'envelat' ), $data['name'] ) ) . '</h1>' . $notice;
-	if ( ! empty( $result['confirm'] ) ) {
+	// Mentre hi hagi un codi pendent per a una adreça nova, el formulari hi és encara que es recarregui.
+	$pending = get_post_meta( $person, 'envelat_code', true ) && get_post_meta( $person, 'envelat_code_email', true ) !== $data['email'] && (int) get_post_meta( $person, 'envelat_code_expires', true ) > time();
+	if ( ! empty( $result['confirm'] ) || $pending ) {
 		$out .= envelat_portal_form( $person, 'confirm_email', $code . $button( __( 'Confirm the new email', 'envelat' ) ) );
 	}
 
@@ -194,7 +224,7 @@ function envelat_portal_render( string $token, string $session, array $result = 
 	$body .= '<h2>' . esc_html__( '3. What we do with your data', 'envelat' ) . '</h2><div class="box" tabindex="0" role="region" aria-label="' . esc_attr__( 'Privacy information', 'envelat' ) . '">' . nl2br( esc_html( $texts['privacy'] ) ) . '</div>';
 
 	$conditions = '';
-	foreach ( $events as $event ) {
+	foreach ( envelat_pending_terms( $person ) as $event ) {
 		$terms = envelat_texts( $event )['terms'];
 		if ( $terms ) {
 			$title = (string) get_post_field( 'post_title', $event );
@@ -206,11 +236,14 @@ function envelat_portal_render( string $token, string $session, array $result = 
 	if ( $conditions ) {
 		$body .= '<h2>' . esc_html__( '4. Conditions', 'envelat' ) . '</h2>' . $conditions;
 	}
-	$body .= '<h2>' . esc_html__( '5. Later (optional)', 'envelat' ) . '</h2><label class="ck"><input type="checkbox" name="contact" value="1"><span>' . esc_html( $texts['contact'] ) . '</span></label>';
+	// Mai marcada per defecte: només si ja ho havia consentit.
+	$records   = envelat_records( $person );
+	$consented = $records && end( $records )['contact'];
+	$body     .= '<h2>' . esc_html__( '5. Later (optional)', 'envelat' ) . '</h2><label class="ck"><input type="checkbox" name="contact" value="1"' . ( $consented ? ' checked' : '' ) . '><span>' . esc_html( $texts['contact'] ) . '</span></label><input type="hidden" name="texts" value="' . esc_attr( envelat_portal_texts_hash( $person ) ) . '">';
 	$out  .= envelat_portal_form( $person, 'save', $body . $button( __( 'Save and confirm', 'envelat' ) ) );
 
 	$out .= '<h2>' . esc_html__( '6. Your rights', 'envelat' ) . '</h2>';
-	$out .= envelat_portal_form( $person, 'download', $button( __( 'Download my data', 'envelat' ), 'link' ) );
+	$out .= $data['email'] ? envelat_portal_form( $person, 'download', $button( __( 'Download my data', 'envelat' ), 'link' ) ) : '';
 	$out .= envelat_portal_form( $person, 'withdraw', $button( __( 'Withdraw consent', 'envelat' ), 'link' ) );
 	$out .= envelat_portal_form( $person, 'erase_request', $button( __( 'Ask for my data to be deleted', 'envelat' ), 'link' ) );
 	return $out . $foot;
@@ -241,6 +274,8 @@ function envelat_portal_route(): void {
 			);
 		}
 	}
+	// Perquè cap extensió de memòria cau desi la pàgina d'una persona.
+	defined( 'DONOTCACHEPAGE' ) || define( 'DONOTCACHEPAGE', true );
 	nocache_headers();
 	header( 'Cache-Control: no-store, private' );
 	header( 'X-Robots-Tag: noindex, nofollow' );

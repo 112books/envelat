@@ -40,6 +40,7 @@ class PrivacyTest extends Envelat_TestCase {
 	public function test_records_older_than_three_years_go(): void {
 		$p = $this->person();
 		envelat_record_add( $p, array( 'contact' => true ), true );
+		envelat_delete_person( $p );
 		$this->assertSame( 0, envelat_purge( current_datetime()->modify( '+2 years' ) )['records'] );
 		$this->assertSame( 1, envelat_purge( current_datetime()->modify( '+3 years +2 days' ) )['records'] );
 	}
