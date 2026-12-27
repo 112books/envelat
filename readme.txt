@@ -4,7 +4,7 @@ Tags: events, calendar, agenda, venue, ical
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,9 @@ The weather forecast is off by default. Only if you turn it on and give coordina
 Only if you tick "Delete all Envelat data" in the settings.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed the address of the space pages, which could change with the language of the logged-in user.
 
 = 1.0.0 =
 * First version.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Envelat – Events and Venue Management
  * Description:       Events calendar for venues and cultural organisations, with repeating events, RSS and iCal.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            LinuxBCN.com
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ENVELAT_VERSION', '1.0.0' );
+define( 'ENVELAT_VERSION', '1.0.1' );
 define( 'ENVELAT_FILE', __FILE__ );
 define( 'ENVELAT_DIR', plugin_dir_path( __FILE__ ) );
 

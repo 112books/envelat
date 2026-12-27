@@ -24,7 +24,7 @@ function envelat_slugs(): array {
 	$words = array(
 		'events' => array( 'events', _x( 'events', 'URL slug', 'envelat' ) ),
 		'type'   => array( 'event-type', _x( 'event-type', 'URL slug', 'envelat' ) ),
-		'space'  => array( 'space', $slugs['space'] ),
+		'space'  => array( 'space', _x( 'space', 'URL slug', 'envelat' ) ),
 	);
 	$slugs = array();
 	foreach ( $words as $key => list( $original ) ) {
@@ -75,7 +75,7 @@ function envelat_register_data(): void {
 
 	$taxonomies = array(
 		'envelat_type'  => array( __( 'Event types', 'envelat' ), __( 'Event type', 'envelat' ), $slugs['type'] ),
-		'envelat_space' => array( __( 'Spaces', 'envelat' ), __( 'Space', 'envelat' ), _x( 'space', 'URL slug', 'envelat' ) ),
+		'envelat_space' => array( __( 'Spaces', 'envelat' ), __( 'Space', 'envelat' ), $slugs['space'] ),
 	);
 	foreach ( $taxonomies as $name => list( $plural, $singular, $url ) ) {
 		register_taxonomy(
