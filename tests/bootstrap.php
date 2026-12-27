@@ -13,6 +13,7 @@ envelat_register_data();
 envelat_register_feeds();
 envelat_register_views();
 envelat_register_weather();
+envelat_register_people();
 
 abstract class Envelat_TestCase extends PHPUnit\Framework\TestCase {
 
