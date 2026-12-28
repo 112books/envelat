@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 16:38+0100\n"
+"POT-Creation-Date: 2026-12-28 17:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -264,7 +264,7 @@ msgstr ""
 msgid "Event types"
 msgstr ""
 
-#: includes/data.php:77 includes/editor.php:152 includes/reach.php:134
+#: includes/data.php:77 includes/editor.php:152 includes/reach.php:118
 #: includes/visitor.php:33
 msgid "Event type"
 msgstr ""
@@ -293,11 +293,11 @@ msgstr ""
 msgid "When, where and price"
 msgstr ""
 
-#: includes/editor.php:209 includes/reach.php:134
+#: includes/editor.php:209 includes/reach.php:118
 msgid "Starts"
 msgstr ""
 
-#: includes/editor.php:210 includes/reach.php:134
+#: includes/editor.php:210 includes/reach.php:118
 msgid "Ends"
 msgstr ""
 
@@ -321,7 +321,7 @@ msgstr ""
 msgid "Conditions for the people in this event (empty uses the general ones)"
 msgstr ""
 
-#: includes/editor.php:220 includes/reach.php:134
+#: includes/editor.php:220 includes/reach.php:118
 msgid "Repeats"
 msgstr ""
 
@@ -442,7 +442,7 @@ msgstr ""
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:298 includes/reach.php:134 includes/setup.php:170
+#: includes/editor.php:298 includes/reach.php:118 includes/setup.php:170
 #: includes/setup.php:229 includes/venues.php:34
 msgid "Address"
 msgstr ""
@@ -504,7 +504,7 @@ msgid "Duplicate"
 msgstr ""
 
 #: includes/extras.php:234 includes/ics.php:192 includes/import-tec.php:352
-#: includes/reach.php:175 includes/setup.php:123
+#: includes/reach.php:159 includes/setup.php:123
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -664,43 +664,35 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: includes/reach.php:99
+#: includes/reach.php:107
 msgid "Follow the agenda"
 msgstr ""
 
-#: includes/reach.php:100
+#: includes/reach.php:108
 msgid "Subscribe in your calendar"
 msgstr ""
 
-#: includes/reach.php:102 includes/reach.php:170
+#: includes/reach.php:110 includes/reach.php:154
 msgid "Download events (.ics)"
 msgstr ""
 
-#: includes/reach.php:103 includes/reach.php:170
-msgid "Holidays and marked days (.ics)"
-msgstr ""
-
-#: includes/reach.php:111
-msgid "Marked days"
-msgstr ""
-
-#: includes/reach.php:134
+#: includes/reach.php:118
 msgid "Title"
 msgstr ""
 
-#: includes/reach.php:134 includes/views.php:418
+#: includes/reach.php:118 includes/views.php:418
 msgid "Where"
 msgstr ""
 
-#: includes/reach.php:134 includes/views.php:421
+#: includes/reach.php:118 includes/views.php:421
 msgid "Price"
 msgstr ""
 
-#: includes/reach.php:164 includes/reach.php:170
+#: includes/reach.php:148 includes/reach.php:154
 msgid "Export"
 msgstr ""
 
-#: includes/reach.php:170
+#: includes/reach.php:154
 msgid "All events (CSV)"
 msgstr ""
 

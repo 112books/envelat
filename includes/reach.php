@@ -108,32 +108,8 @@ function envelat_subscribe_html(): string {
 		. $link( (string) preg_replace( '#^https?://#', 'webcal://', $ical ), 'calendar', __( 'Subscribe in your calendar', 'envelat' ) )
 		. $link( home_url( '/?feed=envelat-rss' ), 'rss', 'RSS' )
 		. $link( $ical, 'download', __( 'Download events (.ics)', 'envelat' ) )
-		. $link( home_url( '/?feed=envelat-days' ), 'download', __( 'Holidays and marked days (.ics)', 'envelat' ) )
 		. '</div>';
 }
-
-/** Els dies assenyalats actius d'aquest any i el vinent, com a calendari .ics. */
-function envelat_days_ical(): string {
-	$year = (int) current_datetime()->format( 'Y' );
-	$out  = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LinuxBCN//Envelat//CA\r\nCALSCALE:GREGORIAN\r\n";
-	$out .= envelat_ical_line( 'X-WR-CALNAME', envelat_ical_text( get_bloginfo( 'name' ) . ' - ' . __( 'Marked days', 'envelat' ) ) );
-	foreach ( envelat_observances( "$year-01-01", ( $year + 1 ) . '-12-31' ) as $day ) {
-		$date = new DateTimeImmutable( $day['date'], new DateTimeZone( 'UTC' ) );
-		$out .= "BEGIN:VEVENT\r\n";
-		$out .= envelat_ical_line( 'UID', md5( $day['date'] . $day['name'] ) . '@' . wp_parse_url( home_url(), PHP_URL_HOST ) );
-		$out .= envelat_ical_line( 'DTSTAMP', gmdate( 'Ymd\THis\Z' ) );
-		$out .= envelat_ical_line( 'DTSTART;VALUE=DATE', $date->format( 'Ymd' ) );
-		$out .= envelat_ical_line( 'DTEND;VALUE=DATE', $date->modify( '+1 day' )->format( 'Ymd' ) );
-		$out .= envelat_ical_line( 'SUMMARY', envelat_ical_text( $day['name'] ) );
-		$out .= "END:VEVENT\r\n";
-	}
-	return $out . "END:VCALENDAR\r\n";
-}
-
-function envelat_register_days_feed(): void {
-	add_feed( 'envelat-days', static fn() => envelat_serve_feed( 'text/calendar', static fn() => envelat_days_ical() ) );
-}
-add_action( 'init', 'envelat_register_days_feed' );
 
 /** Totes les activitats publicades, per a un full de càlcul. */
 function envelat_events_csv(): string {
@@ -175,7 +151,7 @@ add_action( 'admin_menu', 'envelat_export_menu' );
 
 function envelat_export_page(): void {
 	$url = wp_nonce_url( admin_url( 'admin-post.php?action=envelat_csv' ), 'envelat_csv' );
-	echo '<div class="wrap"><h1>' . esc_html__( 'Export', 'envelat' ) . '</h1><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'All events (CSV)', 'envelat' ) . '</a> <a class="button" href="' . esc_url( home_url( '/?feed=envelat-ical' ) ) . '">' . esc_html__( 'Download events (.ics)', 'envelat' ) . '</a> <a class="button" href="' . esc_url( home_url( '/?feed=envelat-days' ) ) . '">' . esc_html__( 'Holidays and marked days (.ics)', 'envelat' ) . '</a></p></div>';
+	echo '<div class="wrap"><h1>' . esc_html__( 'Export', 'envelat' ) . '</h1><p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'All events (CSV)', 'envelat' ) . '</a> <a class="button" href="' . esc_url( home_url( '/?feed=envelat-ical' ) ) . '">' . esc_html__( 'Download events (.ics)', 'envelat' ) . '</a></p></div>';
 }
 
 function envelat_handle_csv(): void {

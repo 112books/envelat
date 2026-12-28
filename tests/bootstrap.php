@@ -12,7 +12,6 @@ if ( ! did_action( 'envelat_loaded' ) ) {
 envelat_register_data();
 envelat_register_venues();
 envelat_register_feeds();
-envelat_register_days_feed();
 envelat_register_views();
 envelat_register_weather();
 

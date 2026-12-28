@@ -75,17 +75,13 @@ class ReachTest extends Envelat_TestCase {
 		$this->assertStringContainsString( 'OfflineEventAttendanceMode', $schema );
 	}
 
-	public function test_visitors_can_subscribe_and_download_marked_days(): void {
+	public function test_visitors_can_subscribe_to_events_only(): void {
 		$this->at( '+2 days' );
 		$html = envelat_list_view( array() );
-		foreach ( array( 'webcal://', 'feed=envelat-rss', 'feed=envelat-ical', 'feed=envelat-days' ) as $piece ) {
+		foreach ( array( 'webcal://', 'feed=envelat-rss', 'feed=envelat-ical' ) as $piece ) {
 			$this->assertStringContainsString( $piece, $html, $piece );
 		}
-		envelat_apply_setup( array( 'custom_days' => '09-24 | La Mercè; festa' ) );
-		$ics = envelat_days_ical();
-		$this->assertStringContainsString( 'DTSTART;VALUE=DATE:' . current_time( 'Y' ) . '0924', $ics );
-		$this->assertStringContainsString( 'SUMMARY:La Mercè\; festa', $ics );
-		$this->assertNotEmpty( envelat_ics_parse( $ics ) );
+		$this->assertStringNotContainsString( 'envelat-days', $html );
 	}
 
 	public function test_events_export_to_a_safe_spreadsheet(): void {
