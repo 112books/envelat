@@ -139,4 +139,12 @@ class VisitorTest extends Envelat_TestCase {
 		wp_reset_postdata();
 		$this->assertSame( 'Text.', $excerpt );
 	}
+
+	public function test_month_list_names_a_long_event_once_and_days_point_to_it(): void {
+		$this->at( '2027-01-09 10:00', '2027-01-12 20:00', array( 'post_title' => 'Fira' ) );
+		$html = do_shortcode( '[envelat_calendar month="2027-01"]' );
+		$this->assertSame( 1, substr_count( $html, 'class="envelat-item"' ) );
+		$this->assertStringNotContainsString( 'envelat-still', $html );
+		$this->assertSame( 4, substr_count( $html, 'href="#envelat-2027-01-09"' ) );
+	}
 }

@@ -195,7 +195,10 @@ function envelat_calendar_view( $atts ): string {
 			$out .= "<td><span class=\"envelat-num\">$n</span></td>";
 			continue;
 		}
-		$out .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $date ) . '">' . $n . '</a>';
+		// El dia porta a la primera activitat que comença avui o, si només en continuen, on comença la primera.
+		$shown  = array_map( static fn( $event ) => max( substr( $event['start'], 0, 10 ), "$month-01" ), $days[ $date ] );
+		$target = in_array( $date, $shown, true ) ? $date : $shown[0];
+		$out   .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $target ) . '">' . $n . '</a>';
 		foreach ( $days[ $date ] as $event ) {
 			list( , $color ) = envelat_type_of( $event['id'] );
 			// Els dies següents d'una activitat llarga només en recorden el nom.
@@ -213,17 +216,13 @@ function envelat_calendar_view( $atts ): string {
 	}
 	// La llista de sota és on porten els dies al mòbil.
 	$items = '';
-	foreach ( $days as $date => $of_day ) {
-		foreach ( $of_day as $i => $event ) {
-			$shown = max( substr( $event['start'], 0, 10 ), "$month-01" );
-			if ( $shown === $date ) {
-				// L'ancla és la del dia del calendari, encara que l'activitat comencés el mes anterior.
-				$entry  = envelat_items( array( $event ) );
-				$items .= 0 === $i ? preg_replace( '/<li /', '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" ', $entry, 1 ) : $entry;
-			} elseif ( 0 === $i ) {
-				$items .= '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" class="envelat-still">' . esc_html( envelat_date( 'j F', "$date 12:00" ) . ': ' . get_post_field( 'post_title', $event['id'] ) ) . '</li>';
-			}
-		}
+	$seen = array();
+	foreach ( $events as $event ) {
+		// Cada activitat surt un sol cop, al primer dia que toca d'aquest mes.
+		$date   = max( substr( $event['start'], 0, 10 ), "$month-01" );
+		$entry  = envelat_items( array( $event ) );
+		$items .= isset( $seen[ $date ] ) ? $entry : preg_replace( '/<li /', '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" ', $entry, 1 );
+		$seen[ $date ] = true;
 	}
 	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_credit() . '</div>';
 }

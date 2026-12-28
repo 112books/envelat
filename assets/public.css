@@ -15,7 +15,6 @@
 .envelat-item { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 .envelat-item h3 { margin: 4px 0 0; font-size: 1.15em; }
 .envelat-item p { margin: 2px 0; }
-.envelat-still { padding: 8px 0; }
 .envelat-day { width: 48px; flex: none; text-align: center; font-size: .8em; }
 .envelat-day strong { display: block; font-size: 2em; line-height: 1.2; }
 .envelat-thumb { width: 120px; height: 75px; flex: none; background: color-mix(in srgb, currentColor 10%, transparent); }
