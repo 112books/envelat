@@ -58,6 +58,8 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Add .ics calendars by address or file, painted apart from the events.
 * Choose the first day of the week in the calendar.
 * Wheelchair access level per venue, which each event can override.
+* Public transport, bike and car parking details per venue, and directions to each space.
+* Recommended age per event and an "accompanied minors" notice.
 * A compact, single-row search and filter bar.
 * A one-line weather strip for the footer: `[envelat_weather view="bar"]`.
 * The list block lets you choose the view and whether visitors can change it.

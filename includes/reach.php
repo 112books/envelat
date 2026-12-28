@@ -18,6 +18,12 @@ function envelat_track( string $action, int $post_id ): string {
 /** Icones pròpies, dibuixades aquí: cap logotip de tercers. */
 function envelat_icon( string $name ): string {
 	$paths = array(
+		'info'     => '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01"/>',
+		'metro'    => '<path d="M6 3h12v14H6zM6 11h12M9 14h.01M15 14h.01M9 17l-3 4M15 17l3 4"/>',
+		'bus'      => '<path d="M4 5h16v12H4zM4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>',
+		'train'    => '<path d="M7 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 10h14M12 3v7M8 17l-2 4M16 17l2 4M8 19h8"/>',
+		'bike'     => '<path d="M5.5 20a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18.5 20a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.5 16.500L9 9h7l2.5 7.5M9 9l4 7.500L16 9M8 6h3M15 6h2"/>',
+		'car'      => '<path d="M3 16v-4l2-5h14l2 5v4zM3 12h18M7 16v3M17 16v3"/>',
 		'access'   => '<path d="M11 4.5h.01M10 8v7h6l3 5M10 11h5M8 12.5a5 5 0 1 0 6.5 6.5"/>',
 		'search'   => '<path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21"/>',
 		'calendar' => '<path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/>',

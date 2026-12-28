@@ -101,4 +101,16 @@ document.addEventListener('click', function (e) {
 			document.dispatchEvent(new CustomEvent('envelat:track', { detail: { action: tracked.dataset.envelatTrack, id: tracked.dataset.envelatId || '', name: tracked.getAttribute('data-goatcounter-click') } }));
 		}
 	});
+	// L'explicació d'una sala es pot tancar amb Esc sense moure el ratolí ni el focus.
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') {
+			document.querySelectorAll('.envelat-tip').forEach(function (tip) { tip.classList.add('envelat-tip-off'); });
+		}
+	});
+	['mouseover', 'focusin'].forEach(function (type) {
+		document.addEventListener(type, function (e) {
+			var tip = e.target.closest && e.target.closest('.envelat-tip');
+			if (tip && !tip.contains(e.relatedTarget)) { tip.classList.remove('envelat-tip-off'); }
+		});
+	});
 })();

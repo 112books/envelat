@@ -324,6 +324,72 @@ function envelat_artists_html( int $post_id ): string {
 	return implode( ' · ', $names );
 }
 
+/** El lloc per a la pàgina: les sales amb explicació l'ensenyen en apuntar-hi, tocar-les o amb el tabulador. */
+function envelat_place_html( int $post_id ): string {
+	$spaces = get_post_meta( $post_id, 'envelat_venue_text', true ) ? false : get_the_terms( $post_id, 'envelat_space' );
+	if ( ! is_array( $spaces ) ) {
+		return esc_html( envelat_place( $post_id ) );
+	}
+	$out = array();
+	foreach ( $spaces as $space ) {
+		$name = esc_html( html_entity_decode( $space->name, ENT_QUOTES, 'UTF-8' ) );
+		$note = trim( (string) get_term_meta( $space->term_id, 'envelat_note', true ) );
+		if ( '' !== $note ) {
+			$id   = 'envelat-tip-' . $post_id . '-' . $space->term_id;
+			$name = '<span class="envelat-tip" tabindex="0" aria-describedby="' . esc_attr( $id ) . '">' . $name . envelat_icon( 'info' ) . '<span role="tooltip" id="' . esc_attr( $id ) . '">' . esc_html( $note ) . '</span></span>';
+		}
+		$out[] = $name;
+	}
+	return implode( ', ', $out );
+}
+
+/** «L1, L5: Plaça Major» per línia: les línies en etiquetes i la parada al costat. */
+function envelat_lines_html( string $text ): string {
+	$out = '';
+	foreach ( preg_split( '/\R/', $text ) as $row ) {
+		$row = trim( $row );
+		if ( '' === $row ) {
+			continue;
+		}
+		list( $lines, $stop ) = str_contains( $row, ':' ) ? array_map( 'trim', explode( ':', $row, 2 ) ) : array( '', $row );
+		$chips = '';
+		foreach ( preg_split( '/[\s,]+/', $lines, -1, PREG_SPLIT_NO_EMPTY ) as $line ) {
+			$chips .= '<li>' . esc_html( $line ) . '</li>';
+		}
+		$out .= '<div class="envelat-line">' . ( $chips ? '<ul>' . $chips . '</ul>' : '' ) . '<span>' . esc_html( $stop ) . '</span></div>';
+	}
+	return $out;
+}
+
+/** Com venir: transport, bicis, cotxe i la recomanació de l'entitat. Només el que s'ha omplert. */
+function envelat_transport_html( int $venue ): string {
+	$get     = static fn( $key ) => trim( (string) get_post_meta( $venue, "envelat_$key", true ) );
+	$labels  = envelat_venue_fields();
+	$choices = envelat_venue_choices();
+	$rows    = '';
+	$row     = static fn( string $icon, string $label, string $content ) => '<dt>' . envelat_icon( $icon ) . esc_html( $label ) . '</dt><dd>' . $content . '</dd>';
+	foreach ( array( 'metro' => 'metro', 'bus' => 'bus', 'train' => 'train' ) as $key => $icon ) {
+		if ( '' !== $get( $key ) ) {
+			$rows .= $row( $icon, $labels[ $key ], envelat_lines_html( $get( $key ) ) );
+		}
+	}
+	if ( '' !== $get( 'bikeshare' ) ) {
+		$rows .= $row( 'bike', $labels['bikeshare'], esc_html( $get( 'bikeshare' ) ) );
+	}
+	$public = '' !== $rows;
+	foreach ( array( 'bike_parking' => 'bike', 'car_parking' => 'car' ) as $key => $icon ) {
+		$text = array_filter( array( $choices[ $key ][ $get( $key ) ] ?? '', $get( $key . '_note' ) ) );
+		if ( $text ) {
+			$rows .= $row( $icon, $labels[ $key ], implode( '<br>', array_map( 'esc_html', $text ) ) );
+		}
+	}
+	$note = $get( 'transit_note' );
+	if ( '' === $note && $public ) {
+		$note = __( 'We recommend coming by public transport or by bike.', 'envelat' );
+	}
+	return ( $note ? '<p class="envelat-transit-note">' . esc_html( $note ) . '</p>' : '' ) . ( $rows ? '<dl class="envelat-transport">' . $rows . '</dl>' : '' );
+}
+
 /** Caixa "Com arribar-hi" de la seu de l'activitat. El mapa no es carrega fins que es demana. */
 function envelat_venue_box( int $post_id ): string {
 	$venue = envelat_event_venue( $post_id );
@@ -337,11 +403,13 @@ function envelat_venue_box( int $post_id ): string {
 	$coords     = '' !== $lat && '' !== $lon;
 	$directions = $get( 'directions' );
 	$access     = $get( 'access' );
-	if ( ! $coords && ! $address && ! $directions && ! $access ) {
+	$transport  = envelat_transport_html( $venue );
+	if ( ! $coords && ! $address && ! $directions && ! $access && ! $transport ) {
 		return '';
 	}
 	$out  = '<div class="envelat-venue"><h2>' . esc_html__( 'How to get there', 'envelat' ) . '</h2>';
 	$out .= '<p><strong>' . esc_html( get_the_title( $venue ) ) . '</strong>' . ( $address ? ', ' . esc_html( $address ) : '' ) . '</p>';
+	$out .= $transport;
 	$out .= $directions ? '<p>' . nl2br( esc_html( $directions ) ) . '</p>' : '';
 	$out .= $access ? '<p>' . esc_html__( 'Accessibility', 'envelat' ) . ': ' . nl2br( esc_html( $access ) ) . '</p>' : '';
 	if ( $coords ) {
@@ -415,11 +483,16 @@ function envelat_single_data( int $post_id ): string {
 	$out  .= '</dd>';
 	$place = envelat_place( $post_id );
 	if ( $place ) {
-		$out .= '<dt>' . esc_html__( 'Where', 'envelat' ) . '</dt><dd>' . esc_html( $place ) . '</dd>';
+		$out .= '<dt>' . esc_html__( 'Where', 'envelat' ) . '</dt><dd>' . envelat_place_html( $post_id ) . '</dd>';
 	}
 	$access = envelat_access_level( $post_id );
 	if ( $access ) {
 		$out .= '<dt>' . esc_html__( 'Accessibility', 'envelat' ) . '</dt><dd class="envelat-access envelat-access-' . esc_attr( $access ) . '">' . envelat_icon( 'access' ) . ' ' . esc_html( envelat_access_levels()[ $access ] ) . '</dd>';
+	}
+	$age  = envelat_ages()[ (string) get_post_meta( $post_id, 'envelat_age', true ) ] ?? '';
+	$with = get_post_meta( $post_id, 'envelat_accompanied', true ) ? __( 'Minors must be accompanied by an adult', 'envelat' ) : '';
+	if ( '' !== $age . $with ) {
+		$out .= '<dt>' . esc_html__( 'Age', 'envelat' ) . '</dt><dd>' . implode( '<br>', array_map( 'esc_html', array_filter( array( $age, $with ) ) ) ) . '</dd>';
 	}
 	$price = envelat_price_label( $post_id );
 	$out  .= $price ? '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( $price ) . '</dd>' : '';

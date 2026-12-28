@@ -116,6 +116,8 @@ function envelat_register_data(): void {
 		'envelat_until'      => 'string',
 		'envelat_venue_text' => 'string',
 		'envelat_access_level' => 'string',
+		'envelat_age'        => 'string',
+		'envelat_accompanied' => 'string',
 		'envelat_price'      => 'string',
 		'envelat_links'      => 'array',
 		'envelat_artists'    => 'array',
@@ -151,6 +153,16 @@ register_activation_hook( ENVELAT_FILE, 'envelat_activate' );
 register_deactivation_hook( ENVELAT_FILE, 'flush_rewrite_rules' );
 
 /** Lloc d'una activitat: el lloc extern o els noms dels espais. */
+/** @return array<int|string,string> edat recomanada => com es diu. */
+function envelat_ages(): array {
+	$ages = array( '0' => __( 'All ages', 'envelat' ) );
+	foreach ( array( 3, 6, 12, 14, 16 ) as $age ) {
+		/* translators: %d: edat. */
+		$ages[ (string) $age ] = sprintf( __( 'Recommended from age %d', 'envelat' ), $age );
+	}
+	return $ages + array( '18' => __( 'Adults only (18 and over)', 'envelat' ) );
+}
+
 function envelat_place( int $post_id ): string {
 	$external = (string) get_post_meta( $post_id, 'envelat_venue_text', true );
 	if ( $external ) {

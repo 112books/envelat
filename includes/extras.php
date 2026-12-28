@@ -92,6 +92,10 @@ function envelat_schema_script( int $post_id ): string {
 			);
 		}
 	}
+	$age = (string) get_post_meta( $post_id, 'envelat_age', true );
+	if ( isset( envelat_ages()[ $age ] ) ) {
+		$data['typicalAgeRange'] = "$age-";
+	}
 	// Només s'afirma quan és clar: accessible o no.
 	$access = envelat_access_level( $post_id );
 	if ( isset( $data['location'] ) && ( 'full' === $access || 'none' === $access ) ) {

@@ -34,13 +34,52 @@ function envelat_venue_fields(): array {
 		'address'    => __( 'Address', 'envelat' ),
 		'lat'        => __( 'Latitude', 'envelat' ),
 		'lon'        => __( 'Longitude', 'envelat' ),
-		'directions' => __( 'How to get there', 'envelat' ),
+		'metro'      => __( 'Metro', 'envelat' ),
+		'bus'        => __( 'Bus', 'envelat' ),
+		'train'      => __( 'Train', 'envelat' ),
+		'bikeshare'  => __( 'Shared public bikes', 'envelat' ),
+		'bike_parking' => __( 'Bike parking', 'envelat' ),
+		'bike_parking_note' => __( 'About bike parking', 'envelat' ),
+		'car_parking' => __( 'Car parking', 'envelat' ),
+		'car_parking_note' => __( 'About car parking', 'envelat' ),
+		'transit_note' => __( 'Message about public transport', 'envelat' ),
+		'directions' => __( 'Other directions', 'envelat' ),
 		'access_level' => __( 'Wheelchair access', 'envelat' ),
 		'access'     => __( 'Accessibility details', 'envelat' ),
 		'capacity'   => __( 'Capacity', 'envelat' ),
 		'town'       => __( 'Town, as in the official list', 'envelat' ),
 		'region'     => __( 'Region code (Catalonia: ES-CT)', 'envelat' ),
 		'country'    => __( 'Country (two letters)', 'envelat' ),
+	);
+}
+
+/** @return array<string,array<string,string>> camps del lloc que es trien d'una llista. */
+function envelat_venue_choices(): array {
+	return array(
+		'access_level' => envelat_access_levels(),
+		'bike_parking' => array(
+			'inside'  => __( 'Bike parking inside', 'envelat' ),
+			'outside' => __( 'Bike parking outside', 'envelat' ),
+			'both'    => __( 'Bike parking inside and outside', 'envelat' ),
+			'none'    => __( 'No bike parking', 'envelat' ),
+		),
+		'car_parking'  => array(
+			'no'      => __( 'No car parking inside', 'envelat' ),
+			'yes'     => __( 'Car parking available', 'envelat' ),
+			'limited' => __( 'Limited car parking', 'envelat' ),
+		),
+	);
+}
+
+/** Camps amb una explicació a sota, a l'administració. */
+function envelat_venue_help(): array {
+	$lines = __( 'One per line: lines, a colon and the stop. Example: L1, L5: Main Square', 'envelat' );
+	return array(
+		'metro'        => $lines,
+		'bus'          => $lines,
+		'train'        => $lines,
+		'bikeshare'    => __( 'Example: station 120 m away, on High Street', 'envelat' ),
+		'transit_note' => __( 'Empty shows: We recommend coming by public transport or by bike.', 'envelat' ),
 	);
 }
 
@@ -71,10 +110,10 @@ function envelat_save_venue( int $id, array $input ): void {
 	foreach ( array_intersect_key( $input, envelat_venue_fields() ) as $key => $value ) {
 		if ( 'lat' === $key || 'lon' === $key ) {
 			$value = envelat_clean_coordinate( $value, 'lat' === $key ? 90 : 180 );
-		} elseif ( 'directions' === $key || 'access' === $key ) {
+		} elseif ( in_array( $key, array( 'directions', 'access', 'metro', 'bus', 'train' ), true ) ) {
 			$value = sanitize_textarea_field( (string) $value );
-		} elseif ( 'access_level' === $key ) {
-			$value = array_key_exists( (string) $value, envelat_access_levels() ) ? (string) $value : '';
+		} elseif ( isset( envelat_venue_choices()[ $key ] ) ) {
+			$value = array_key_exists( (string) $value, envelat_venue_choices()[ $key ] ) ? (string) $value : '';
 		} else {
 			$value = sanitize_text_field( (string) $value );
 		}
@@ -145,20 +184,25 @@ function envelat_event_venue( int $post_id ): int {
 
 function envelat_venue_meta_box( WP_Post $post ): void {
 	wp_nonce_field( 'envelat_venue', 'envelat_venue_nonce' );
+	$choices = envelat_venue_choices();
+	$help    = envelat_venue_help();
 	foreach ( envelat_venue_fields() as $key => $label ) {
 		$value = (string) get_post_meta( $post->ID, "envelat_$key", true );
-		echo '<p><label for="envelat-venue-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label><br>';
-		if ( 'access_level' === $key ) {
-			echo '<select id="envelat-venue-access_level" name="envelat_venue[access_level]">';
-			foreach ( array( '' => __( 'Not stated', 'envelat' ) ) + envelat_access_levels() as $option => $text ) {
+		$id    = 'envelat-venue-' . $key;
+		$name  = 'envelat_venue[' . $key . ']';
+		echo '<p><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label><br>';
+		if ( isset( $choices[ $key ] ) ) {
+			echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
+			foreach ( array( '' => __( 'Not stated', 'envelat' ) ) + $choices[ $key ] as $option => $text ) {
 				echo '<option value="' . esc_attr( $option ) . '"' . selected( $value, $option, false ) . '>' . esc_html( $text ) . '</option>';
 			}
-			echo '</select></p>';
-		} elseif ( 'directions' === $key || 'access' === $key ) {
-			echo '<textarea id="envelat-venue-' . esc_attr( $key ) . '" name="envelat_venue[' . esc_attr( $key ) . ']" rows="3" class="large-text">' . esc_textarea( $value ) . '</textarea></p>';
+			echo '</select>';
+		} elseif ( in_array( $key, array( 'directions', 'access', 'metro', 'bus', 'train' ), true ) ) {
+			echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" class="large-text">' . esc_textarea( $value ) . '</textarea>';
 		} else {
-			echo '<input type="text" id="envelat-venue-' . esc_attr( $key ) . '" name="envelat_venue[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '" class="regular-text"></p>';
+			echo '<input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" class="large-text">';
 		}
+		echo isset( $help[ $key ] ) ? '<br><span class="description">' . esc_html( $help[ $key ] ) . '</span></p>' : '</p>';
 	}
 }
 
@@ -199,6 +243,25 @@ function envelat_space_venue_field( $term = null ): void {
 }
 add_action( 'envelat_space_add_form_fields', 'envelat_space_venue_field' );
 add_action( 'envelat_space_edit_form_fields', 'envelat_space_venue_field' );
+
+/** Com s'arriba a la sala: surt en posar-se sobre el nom, a la pàgina de l'activitat. */
+function envelat_space_note_field( $term = null ): void {
+	$value = $term instanceof WP_Term ? (string) get_term_meta( $term->term_id, 'envelat_note', true ) : '';
+	$field = '<textarea id="envelat-space-note" name="envelat_space_note" rows="3">' . esc_textarea( $value ) . '</textarea><p class="description">' . esc_html__( 'Shown when someone points at or touches the name of the space. Example: enter through the main building, on the right.', 'envelat' ) . '</p>';
+	$label = '<label for="envelat-space-note">' . esc_html__( 'How to find this space', 'envelat' ) . '</label>';
+	echo $term instanceof WP_Term ? '<tr class="form-field"><th>' . $label . '</th><td>' . $field . '</td></tr>' : '<div class="form-field">' . $label . $field . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escapat en construir.
+}
+add_action( 'envelat_space_add_form_fields', 'envelat_space_note_field' );
+add_action( 'envelat_space_edit_form_fields', 'envelat_space_note_field' );
+
+function envelat_save_space_note( int $term_id ): void {
+	// WordPress ja ha comprovat el nonce del formulari de termes.
+	if ( isset( $_POST['envelat_space_note'] ) && is_string( $_POST['envelat_space_note'] ) && current_user_can( 'manage_categories' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		update_term_meta( $term_id, 'envelat_note', wp_slash( sanitize_textarea_field( wp_unslash( $_POST['envelat_space_note'] ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	}
+}
+add_action( 'created_envelat_space', 'envelat_save_space_note' );
+add_action( 'edited_envelat_space', 'envelat_save_space_note' );
 
 function envelat_save_space_venue( int $term_id ): void {
 	// WordPress ja ha comprovat el nonce del formulari de termes.
