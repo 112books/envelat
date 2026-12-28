@@ -361,6 +361,21 @@ function envelat_lines_html( string $text ): string {
 	return $out;
 }
 
+/** Correu, telèfon o adreça web convertits en un enllaç «Demaneu-ho»; '' si no és cap de les tres coses. */
+function envelat_request_link( string $value ): string {
+	$value = trim( $value );
+	if ( is_email( $value ) ) {
+		$href = 'mailto:' . $value;
+	} elseif ( preg_match( '/^\+?[0-9][0-9 .\-]{7,}$/', $value ) ) {
+		$href = 'tel:' . preg_replace( '/[^0-9+]/', '', $value );
+	} elseif ( preg_match( '#^https?://#i', $value ) ) {
+		$href = $value;
+	} else {
+		return '';
+	}
+	return '<a href="' . esc_url( $href, array( 'http', 'https', 'mailto', 'tel' ) ) . '" rel="noopener">' . esc_html__( 'Request it', 'envelat' ) . '</a>';
+}
+
 /** Com venir: transport, bicis, cotxe i la recomanació de l'entitat. Només el que s'ha omplert. */
 function envelat_transport_html( int $venue ): string {
 	$get     = static fn( $key ) => trim( (string) get_post_meta( $venue, "envelat_$key", true ) );
@@ -378,9 +393,12 @@ function envelat_transport_html( int $venue ): string {
 	}
 	$public = '' !== $rows;
 	foreach ( array( 'bike_parking' => 'bike', 'car_parking' => 'car' ) as $key => $icon ) {
-		$text = array_filter( array( $choices[ $key ][ $get( $key ) ] ?? '', $get( $key . '_note' ) ) );
+		$text = array_map( 'esc_html', array_filter( array( $choices[ $key ][ $get( $key ) ] ?? '', $get( $key . '_note' ) ) ) );
+		if ( 'car_parking' === $key && envelat_request_link( $get( 'car_parking_contact' ) ) ) {
+			$text[] = envelat_request_link( $get( 'car_parking_contact' ) );
+		}
 		if ( $text ) {
-			$rows .= $row( $icon, $labels[ $key ], implode( '<br>', array_map( 'esc_html', $text ) ) );
+			$rows .= $row( $icon, $labels[ $key ], implode( '<br>', $text ) );
 		}
 	}
 	$note = $get( 'transit_note' );

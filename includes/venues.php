@@ -42,6 +42,7 @@ function envelat_venue_fields(): array {
 		'bike_parking_note' => __( 'About bike parking', 'envelat' ),
 		'car_parking' => __( 'Car parking', 'envelat' ),
 		'car_parking_note' => __( 'About car parking', 'envelat' ),
+		'car_parking_contact' => __( 'Where to request parking or loading', 'envelat' ),
 		'transit_note' => __( 'Message about public transport', 'envelat' ),
 		'directions' => __( 'Other directions', 'envelat' ),
 		'access_level' => __( 'Wheelchair access', 'envelat' ),
@@ -79,6 +80,7 @@ function envelat_venue_help(): array {
 		'bus'          => $lines,
 		'train'        => $lines,
 		'bikeshare'    => __( 'Example: station 120 m away, on High Street', 'envelat' ),
+		'car_parking_contact' => __( 'An email, a phone number or the address of your form. It is shown to the public as a link.', 'envelat' ),
 		'transit_note' => __( 'Empty shows: We recommend coming by public transport or by bike.', 'envelat' ),
 	);
 }
