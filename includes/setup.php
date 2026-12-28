@@ -45,6 +45,18 @@ function envelat_apply_setup( array $input ): void {
 			$settings[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
 	}
+	if ( isset( $input['brand_color'] ) ) {
+		$settings['brand_color'] = (string) sanitize_hex_color( $input['brand_color'] );
+	}
+	if ( isset( $input['brand_theme'] ) ) {
+		$settings['brand_theme'] = 'light' === $input['brand_theme'] ? 'light' : 'dark';
+	}
+	if ( isset( $input['contact_email'] ) ) {
+		$settings['contact_email'] = sanitize_email( $input['contact_email'] );
+	}
+	if ( isset( $input['brand_logo'] ) ) {
+		$settings['brand_logo'] = absint( $input['brand_logo'] );
+	}
 	$settings['setup_done'] = true;
 	update_option( 'envelat_settings', $settings );
 
@@ -72,12 +84,47 @@ function envelat_ensure_term( string $name, string $taxonomy ): int {
 	return is_wp_error( $term ) ? 0 : (int) $term['term_id'];
 }
 
+/** El logotip pujat (id), 0 si s'ha demanat treure'l, o null si no canvia. Només imatges; SVG no. */
+function envelat_upload_logo(): ?int {
+	// phpcs:disable WordPress.Security.NonceVerification -- ja comprovat per qui la crida.
+	if ( ! empty( $_POST['envelat_remove_logo'] ) ) {
+		return 0;
+	}
+	if ( empty( $_FILES['envelat_logo']['name'] ) || ! current_user_can( 'upload_files' ) ) {
+		return null;
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$id = media_handle_upload(
+		'envelat_logo',
+		0,
+		array(),
+		array(
+			'test_form' => false,
+			'mimes'     => array(
+				'png'      => 'image/png',
+				'jpg|jpeg' => 'image/jpeg',
+				'gif'      => 'image/gif',
+				'webp'     => 'image/webp',
+			),
+		)
+	);
+	// phpcs:enable
+	return is_wp_error( $id ) ? null : (int) $id;
+}
+
 function envelat_handle_setup(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( esc_html__( 'You are not allowed to do this.', 'envelat' ), 403 );
 	}
 	check_admin_referer( 'envelat_setup' );
-	envelat_apply_setup( (array) wp_unslash( $_POST['envelat'] ?? array() ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$input = (array) wp_unslash( $_POST['envelat'] ?? array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$logo  = envelat_upload_logo();
+	if ( null !== $logo ) {
+		$input['brand_logo'] = $logo;
+	}
+	envelat_apply_setup( $input );
 	wp_safe_redirect( admin_url( 'edit.php?post_type=envelat_event&page=envelat-settings&saved=1' ) );
 	exit;
 }
@@ -112,7 +159,7 @@ function envelat_setup_page(): void {
 		echo '<div class="notice notice-success"><p>' . esc_html__( 'Saved.', 'envelat' ) . '</p></div>';
 	}
 	echo '<p>' . esc_html__( 'Everything here is optional and can be changed later.', 'envelat' ) . '</p>';
-	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="envelat_setup">';
+	echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="envelat_setup">';
 	wp_nonce_field( 'envelat_setup' );
 
 	echo '<h2>' . esc_html__( '1. Your organisation', 'envelat' ) . '</h2><table class="form-table" role="presentation">';
@@ -175,6 +222,25 @@ function envelat_setup_page(): void {
 	foreach ( $texts as $key => $label ) {
 		printf( '<p><label for="envelat-%1$s">%2$s</label><br><textarea id="envelat-%1$s" name="envelat[%1$s]" rows="%3$d" class="large-text">%4$s</textarea></p>', esc_attr( $key ), esc_html( $label ), 'text_contact' === $key ? 2 : 6, esc_textarea( (string) envelat_setting( $key ) ) );
 	}
+
+	$brand = envelat_brand();
+	echo '<h2>' . esc_html__( '6. Look of emails and personal page', 'envelat' ) . '</h2>';
+	echo '<p><label for="envelat-logo">' . esc_html__( 'Logo (PNG, JPG or WebP)', 'envelat' ) . '</label><br><input type="file" id="envelat-logo" name="envelat_logo" accept="image/png,image/jpeg,image/gif,image/webp"></p>';
+	if ( $brand['logo'] ) {
+		echo '<p><img src="' . esc_url( $brand['logo'] ) . '" alt="" style="max-height:60px;background:#ddd;padding:4px"><br><label><input type="checkbox" name="envelat_remove_logo" value="1"> ' . esc_html__( 'Remove the logo', 'envelat' ) . '</label></p>';
+	}
+	echo '<p><label for="envelat-brand_color">' . esc_html__( 'Brand colour', 'envelat' ) . '</label><br><input type="color" id="envelat-brand_color" name="envelat[brand_color]" value="' . esc_attr( $brand['color'] ) . '"></p>';
+	echo '<p>';
+	envelat_select(
+		__( 'Profile', 'envelat' ),
+		'envelat[brand_theme]',
+		array(
+			'dark'  => __( 'Dark header', 'envelat' ),
+			'light' => __( 'Light header', 'envelat' ),
+		),
+		$brand['theme']
+	);
+	echo '</p><p><label for="envelat-contact_email">' . esc_html__( 'Contact email shown to people', 'envelat' ) . '</label><br><input type="email" id="envelat-contact_email" class="regular-text" name="envelat[contact_email]" value="' . esc_attr( (string) envelat_setting( 'contact_email' ) ) . '"></p>';
 
 	submit_button( __( 'Save', 'envelat' ) );
 	echo '</form></div>';

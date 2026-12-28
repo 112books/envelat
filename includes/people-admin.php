@@ -15,12 +15,22 @@ function envelat_send_link( int $person ): bool {
 	if ( empty( $data['email'] ) ) {
 		return false;
 	}
-	$name = (string) envelat_setting( 'org_name' ) ?: get_bloginfo( 'name' );
+	$name     = envelat_brand()['name'];
 	$previous = array( get_post_meta( $person, 'envelat_token_hash', true ), get_post_meta( $person, 'envelat_token_expires', true ) );
-	/* translators: 1: nom de la persona, 2: entitat, 3: enllaç. */
-	$message = sprintf( __( "Hello %1\$s,\n\n%2\$s asks you to check your details and read how they are used:\n%3\$s\n\nThe link is personal and works for 30 days. Do not forward it.", 'envelat' ), $data['name'], $name, envelat_access_url( envelat_token_create( $person ) ) );
+	$url      = envelat_access_url( envelat_token_create( $person ) );
+	/* translators: %s: nom de la persona. */
+	$hello = sprintf( __( 'Hello, %s', 'envelat' ), $data['name'] );
+	$intro = __( 'Check your details and see how we use them. It takes two minutes.', 'envelat' );
+	$steps = array(
+		__( 'Press the button below.', 'envelat' ),
+		__( 'On the page, ask for the code. It will arrive in a second email.', 'envelat' ),
+		__( 'Type the code and you are in.', 'envelat' ),
+	);
+	$note  = __( 'The link is only yours and works for 30 days. Do not forward it.', 'envelat' );
+	$body  = '<p>' . esc_html( $intro ) . '</p>' . envelat_steps( $steps ) . envelat_email_button( $url, __( 'Check my details', 'envelat' ) ) . '<p style="font-size:13px;color:#555">' . esc_html( $note ) . '</p>';
+	$plain = "$hello\n\n$intro\n\n1. {$steps[0]}\n2. {$steps[1]}\n3. {$steps[2]}\n\n$url\n\n$note";
 	/* translators: %s: entitat. */
-	if ( wp_mail( $data['email'], sprintf( __( 'Your details at %s', 'envelat' ), $name ), $message ) ) {
+	if ( envelat_mail( $data['email'], sprintf( __( '%s: check your details', 'envelat' ), $name ), $hello, $body, $plain ) ) {
 		return true;
 	}
 	// No ha sortit: l'enllaç que ja tenia continua valent.

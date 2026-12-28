@@ -62,9 +62,13 @@ function envelat_code_send( int $person, string $email = '' ): bool {
 		return false;
 	}
 	$code = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
-	/* translators: %s: codi de sis xifres. */
-	$message = sprintf( __( "Your code is %s\n\nIt is valid for 10 minutes. If you did not ask for it, ignore this message.", 'envelat' ), $code );
-	if ( ! wp_mail( $email, __( 'Your access code', 'envelat' ), $message ) ) {
+	$name = envelat_brand()['name'];
+	/* translators: 1: codi de sis xifres, 2: entitat. */
+	$subject = sprintf( __( '%1$s is your code for %2$s', 'envelat' ), $code, $name );
+	$intro   = __( 'Type it in the page you have open.', 'envelat' );
+	$note    = __( 'It is valid for 10 minutes. If you did not ask for it, do nothing: without your email nobody can get in.', 'envelat' );
+	$body    = '<p>' . esc_html( $intro ) . '</p><p style="margin:16px 0;padding:18px 0;text-align:center;background:#ecebe7;font:bold 40px monospace;letter-spacing:8px">' . esc_html( $code ) . '</p><p style="font-size:13px;color:#555">' . esc_html( $note ) . '</p>';
+	if ( ! envelat_mail( $email, $subject, __( 'Your code', 'envelat' ), $body, "$intro\n\n$code\n\n$note" ) ) {
 		delete_post_meta( $person, 'envelat_code_sent' );
 		return false;
 	}

@@ -121,7 +121,8 @@ function envelat_portal_handle( string $token, array $post, string $session = ''
 			}
 			update_post_meta( $person, 'envelat_email', wp_slash( $new ) );
 			if ( $data['email'] ) {
-				wp_mail( $data['email'], __( 'Your email address was changed', 'envelat' ), __( 'The email address of your details has been changed. If it was not you, contact the organisation.', 'envelat' ) );
+				$warning = __( 'The email address of your details has been changed. If it was not you, contact the organisation.', 'envelat' );
+				envelat_mail( $data['email'], __( 'Your email address was changed', 'envelat' ), __( 'Your email address was changed', 'envelat' ), '<p>' . esc_html( $warning ) . '</p>', $warning );
 			}
 			return $done( __( 'Email changed.', 'envelat' ) );
 
@@ -161,7 +162,8 @@ function envelat_portal_copy( int $person ): void {
 		$text .= get_post_field( 'post_title', $event ) . ":\n" . $terms . "\n\n";
 	}
 	$text .= $record['contact_text'] . ' ' . ( $record['contact'] ? __( 'Yes', 'envelat' ) : __( 'No', 'envelat' ) );
-	wp_mail( $data['email'], __( 'Copy of what you accepted', 'envelat' ), $text );
+	$body = '<p>' . nl2br( esc_html( $text ) ) . '</p>';
+	envelat_mail( $data['email'], __( 'Copy of what you accepted', 'envelat' ), __( 'Copy of what you accepted', 'envelat' ), $body, $text );
 }
 
 /** a•••@domini: prou per reconèixer-la sense mostrar-la. */
@@ -175,9 +177,10 @@ function envelat_portal_form( int $person, string $action, string $body ): strin
 }
 
 function envelat_portal_render( string $token, string $session, array $result = array() ): string {
-	$org    = (string) envelat_setting( 'org_name' ) ?: get_bloginfo( 'name' );
-	$head   = '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>' . esc_html( $org ) . '</title><link rel="stylesheet" href="' . esc_url( plugins_url( 'assets/portal.css', ENVELAT_FILE ) . '?ver=' . ENVELAT_VERSION ) . '"></head><body><main>';
-	$foot   = '</main></body></html>';
+	$brand  = envelat_brand();
+	$org    = $brand['name'];
+	$head   = '<!doctype html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>' . esc_html( $org ) . '</title><link rel="stylesheet" href="' . esc_url( plugins_url( 'assets/portal.css', ENVELAT_FILE ) . '?ver=' . ENVELAT_VERSION ) . '"></head><body class="' . $brand['theme'] . '" style="--brand:' . $brand['color'] . ';--on-brand:' . $brand['on_color'] . '"><main>' . envelat_brand_header( __( 'Your details', 'envelat' ) ) . '<div class="page">';
+	$foot   = '</div>' . envelat_brand_footer() . '</main></body></html>';
 	$person = envelat_token_person( $token );
 	if ( ! $person ) {
 		return $head . '<h1>' . esc_html( $org ) . '</h1><p>' . esc_html__( 'This link is not valid or has expired. Ask the organisation for a new one.', 'envelat' ) . '</p>' . $foot;
@@ -190,10 +193,11 @@ function envelat_portal_render( string $token, string $session, array $result = 
 
 	if ( ! envelat_portal_allowed( $person, $session ) ) {
 		/* translators: %s: adreça amagada. */
-		$intro = sprintf( __( 'To see your details we will send a code to %s', 'envelat' ), envelat_mask_email( $data['email'] ) );
-		return $head . '<h1>' . esc_html( $org ) . '</h1>' . $notice . '<p>' . esc_html( $intro ) . '</p>'
-			. envelat_portal_form( $person, 'send', $button( __( 'Send me the code', 'envelat' ) ) )
-			. envelat_portal_form( $person, 'code', $code . $button( __( 'Enter', 'envelat' ) ) ) . $foot;
+		$intro = sprintf( __( 'We will send it to %s', 'envelat' ), envelat_mask_email( $data['email'] ) );
+		return $head . '<h1>' . esc_html__( 'Hello', 'envelat' ) . '</h1>' . $notice
+			. '<ol class="steps"><li><strong>' . esc_html__( 'Ask for the code', 'envelat' ) . '</strong><br>' . esc_html( $intro )
+			. envelat_portal_form( $person, 'send', $button( __( 'Send me the code', 'envelat' ) ) ) . '</li><li><strong>' . esc_html__( 'Type it here', 'envelat' ) . '</strong>'
+			. envelat_portal_form( $person, 'code', $code . $button( __( 'Enter', 'envelat' ), 'btn dark' ) ) . '</li></ol>' . $foot;
 	}
 
 	/* translators: %s: nom de la persona. */
