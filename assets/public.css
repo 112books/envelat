@@ -212,3 +212,6 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 	.envelat .envelat-view-columns .envelat-thumb { width: 56px; height: 42px; }
 	.envelat .envelat-view-columns .envelat-item > div:last-child { min-width: 0; }
 }
+/* L'ajuda d'un espai, al mòbil, surt a baix de la pantalla: si no, eixampla la pàgina. */
+@media (max-width: 500px) { .envelat-tip [role="tooltip"] { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-width: none; } }
+.envelat-transport dd a { display: inline-block; min-height: 24px; }
