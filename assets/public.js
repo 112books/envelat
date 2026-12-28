@@ -30,3 +30,71 @@ document.addEventListener('click', function (e) {
 	button.replaceWith(frame);
 	frame.focus();
 });
+/* Vistes de les llistes, carrusel, copiar l'enllaç i avís per a les estadístiques. */
+(function () {
+	var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	function centre(track, item, smooth) {
+		if (!item) { return; }
+		track.scrollTo({ left: item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2, behavior: smooth && !calm ? 'smooth' : 'auto' });
+	}
+	function animate(box) {
+		if (calm || !('IntersectionObserver' in window) || !box.classList.contains('envelat-view-cards')) { return; }
+		var seen = new IntersectionObserver(function (entries) {
+			var n = 0;
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) { return; }
+				setTimeout(function () { entry.target.classList.remove('envelat-waiting'); }, 80 * n++);
+				seen.unobserve(entry.target);
+			});
+		}, { threshold: 0.1 });
+		box.querySelectorAll('.envelat-only-list > li, :scope > .envelat-list:not(.envelat-only-list) > li').forEach(function (li) {
+			li.classList.add('envelat-waiting');
+			seen.observe(li);
+		});
+	}
+	function show(box, view) {
+		box.className = 'envelat-items envelat-view-' + view;
+		box.querySelectorAll('li').forEach(function (li) { li.classList.remove('envelat-waiting'); });
+		if (view === 'slider') {
+			var track = box.querySelector('.envelat-track');
+			if (track) { centre(track, track.querySelector('[data-envelat-next]'), false); }
+		}
+		animate(box);
+	}
+	document.querySelectorAll('.envelat-items').forEach(function (box) {
+		var group = box.parentNode.querySelector('.envelat-switch'), view = (box.className.match(/envelat-view-(\w+)/) || [])[1];
+		if (group) {
+			var saved = null;
+			try { saved = window.localStorage.getItem('envelat-view'); } catch (e) {}
+			if (saved && group.querySelector('[data-envelat-view="' + saved.replace(/\W/g, '') + '"]')) { view = saved; }
+			group.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.envelatView === view)); });
+		}
+		show(box, view);
+	});
+	document.addEventListener('click', function (e) {
+		var button = e.target.closest('[data-envelat-view]');
+		if (button) {
+			var group = button.parentNode, box = group.parentNode.querySelector('.envelat-items');
+			group.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+			try { window.localStorage.setItem('envelat-view', button.dataset.envelatView); } catch (err) {}
+			show(box, button.dataset.envelatView);
+		}
+		var arrow = e.target.closest('[data-envelat-slide]');
+		if (arrow) {
+			var track = arrow.parentNode.querySelector('.envelat-track'), item = track.querySelector('li');
+			track.scrollBy({ left: Number(arrow.dataset.envelatSlide) * (item ? item.offsetWidth + 16 : 300), behavior: calm ? 'auto' : 'smooth' });
+		}
+		var copy = e.target.closest('[data-envelat-copy]');
+		if (copy && navigator.clipboard) {
+			navigator.clipboard.writeText(copy.dataset.envelatCopy).then(function () {
+				var label = copy.querySelector('span');
+				label.textContent = copy.dataset.done;
+				label.setAttribute('role', 'status');
+			});
+		}
+		var tracked = e.target.closest('[data-envelat-track]');
+		if (tracked) {
+			document.dispatchEvent(new CustomEvent('envelat:track', { detail: { action: tracked.dataset.envelatTrack, id: tracked.dataset.envelatId || '', name: tracked.getAttribute('data-goatcounter-click') } }));
+		}
+	});
+})();

@@ -52,6 +52,9 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Artists and a video for each event, loaded only on click.
 * Quarterly repetition and moving dates: weekday of the month, nearest weekday and Easter.
 * Start a new series from a date without rewriting past sessions.
+* Four ways to show event lists (list, two columns, animated cards, carousel); visitors can switch.
+* Add to Google, Outlook or Apple calendars, share buttons without third party scripts, iCal subscription, RSS and CSV export.
+* Click hooks for your analytics software (GoatCounter or any other).
 * Add .ics calendars by address or file, painted apart from the events.
 * Holiday and celebration calendars, your own local holidays and, if you turn it on, the official public holidays downloaded by town.
 * Organisation details in the setup form; white or dark look.

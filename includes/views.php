@@ -59,7 +59,7 @@ function envelat_items( array $events, array $anchors = array() ): string {
 		);
 		$out .= '<li class="envelat-item"' . $anchor . ' style="--envelat-c:' . esc_attr( $color ) . '">';
 		$out .= '<time class="envelat-day" datetime="' . esc_attr( str_replace( ' ', 'T', $event['start'] ) ) . '"><strong>' . esc_html( envelat_date( 'j', $event['start'] ) ) . '</strong>' . esc_html( envelat_date( 'M', $event['start'] ) ) . '</time>';
-		$out .= '<div class="envelat-thumb">' . get_the_post_thumbnail( $id, 'medium', array( 'alt' => '' ) ) . '</div><div>';
+		$out .= '<div class="envelat-thumb">' . get_the_post_thumbnail( $id, 'medium_large', array( 'alt' => '' ) ) . '</div><div>';
 		if ( $type ) {
 			$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 		}
@@ -86,6 +86,8 @@ function envelat_list_view( $atts ): string {
 			'space'   => '',
 			'limit'   => 12,
 			'filters' => '',
+			'view'    => '',
+			'switch'  => '',
 		),
 		$atts,
 		'envelat_list'
@@ -106,8 +108,67 @@ function envelat_list_view( $atts ): string {
 	) + ( $past ? array( 'to' => $today ) : array( 'from' => $today ) );
 
 	$events = array_filter( envelat_events( $args ), static fn( $event ) => ( $event['end'] < $now ) === $past );
-	$events = array_slice( $events, 0, $limit );
-	return '<div class="' . esc_attr( envelat_wrap_class() ) . '">' . ( $filters ? envelat_filters_form() : '' ) . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . envelat_credit() . '</div>';
+	$events = array_values( array_slice( $events, 0, $limit ) );
+	$view   = array_key_exists( $atts['view'], envelat_views() ) ? $atts['view'] : (string) envelat_setting( 'list_view' );
+	$switch = 'yes' === $atts['switch'] && $events;
+	$body   = envelat_empty();
+	if ( $events ) {
+		// El carrusel posa abans les dues últimes passades; les passades ja no en necessiten.
+		$slides = $events;
+		$next   = '';
+		if ( ! $past && ( $switch || 'slider' === $view ) ) {
+			$before = array_filter( envelat_events( array( 'to' => $today, 'from' => current_datetime()->modify( '-1 year' )->format( 'Y-m-d' ), 'order' => 'DESC', 'limit' => 60 ) + $asked + array( 'type' => $atts['type'], 'space' => $atts['space'] ) ), static fn( $event ) => $event['end'] < $now );
+			$slides = array_merge( array_reverse( array_slice( array_values( $before ), 0, 2 ) ), $events );
+			$next   = $events[0]['id'] . '|' . $events[0]['start'];
+		}
+		$body = $switch || 'slider' === $view
+			? '<div class="envelat-items envelat-view-' . esc_attr( $view ) . '">' . envelat_slider_html( $slides, $next, $events ) . '</div>'
+			: '<div class="envelat-items envelat-view-' . esc_attr( $view ) . '"><ul class="envelat-list">' . envelat_items( $events ) . '</ul></div>';
+		if ( $switch ) {
+			$body = envelat_switch_html( $view ) . $body;
+		}
+	}
+	return '<div class="' . esc_attr( envelat_wrap_class() ) . '">' . ( $filters ? envelat_filters_form() : '' ) . $body . envelat_subscribe_html() . envelat_credit() . '</div>';
+}
+
+/** @return array<string,string> les maneres de veure una llista. */
+function envelat_views(): array {
+	return array(
+		'list'    => __( 'List', 'envelat' ),
+		'columns' => __( 'Two columns', 'envelat' ),
+		'cards'   => __( 'Cards', 'envelat' ),
+		'slider'  => __( 'Carousel', 'envelat' ),
+	);
+}
+
+function envelat_switch_html( string $view ): string {
+	$out = '<div class="envelat-switch" role="group" aria-label="' . esc_attr__( 'View', 'envelat' ) . '">';
+	foreach ( envelat_views() as $key => $label ) {
+		$out .= '<button type="button" data-envelat-view="' . esc_attr( $key ) . '" aria-pressed="' . ( $key === $view ? 'true' : 'false' ) . '">' . esc_html( $label ) . '</button>';
+	}
+	return $out . '</div>';
+}
+
+/**
+ * La llista i, a més, el carrusel: les passades davant i la propera marcada.
+ * Sense JavaScript el carrusel es pot desplaçar igualment.
+ */
+function envelat_slider_html( array $slides, string $next, array $events ): string {
+	$track = '';
+	foreach ( $slides as $event ) {
+		$entry = envelat_items( array( $event ) );
+		$key   = $event['id'] . '|' . $event['start'];
+		if ( $key === $next ) {
+			$entry = preg_replace( '/<li /', '<li data-envelat-next ', $entry, 1 );
+		} elseif ( $next && $event['start'] < $events[0]['start'] ) {
+			$entry = preg_replace( '/<li class="envelat-item"/', '<li class="envelat-item envelat-past"', $entry, 1 );
+		}
+		$track .= $entry;
+	}
+	return '<ul class="envelat-list envelat-only-list">' . envelat_items( $events ) . '</ul>'
+		. '<div class="envelat-slider"><button type="button" data-envelat-slide="-1" aria-label="' . esc_attr__( 'Previous', 'envelat' ) . '">‹</button>'
+		. '<ul class="envelat-track" tabindex="0" aria-label="' . esc_attr__( 'Events, from past to future', 'envelat' ) . '">' . $track . '</ul>'
+		. '<button type="button" data-envelat-slide="1" aria-label="' . esc_attr__( 'Next', 'envelat' ) . '">›</button></div>';
 }
 
 function envelat_month_of( string $value ): string {
@@ -234,7 +295,7 @@ function envelat_calendar_view( $atts ): string {
 	$out .= $credit;
 
 	if ( ! $events ) {
-		return $out . envelat_empty() . envelat_credit() . '</div>';
+		return $out . envelat_empty() . envelat_subscribe_html() . envelat_credit() . '</div>';
 	}
 	// La llista de sota és on porten els dies al mòbil.
 	$items = '';
@@ -246,7 +307,7 @@ function envelat_calendar_view( $atts ): string {
 		$items .= isset( $seen[ $date ] ) ? $entry : preg_replace( '/<li /', '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" ', $entry, 1 );
 		$seen[ $date ] = true;
 	}
-	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_credit() . '</div>';
+	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_subscribe_html() . envelat_credit() . '</div>';
 }
 
 /** Classes del contenidor: l'aspecte triat als ajustos, o el del tema. */
@@ -299,7 +360,7 @@ function envelat_venue_box( int $post_id ): string {
 	}
 	if ( $coords || $address ) {
 		$url  = $coords ? 'https://www.openstreetmap.org/directions?to=' . rawurlencode( "$lat,$lon" ) : 'https://www.openstreetmap.org/search?query=' . rawurlencode( $address );
-		$out .= '<p><a href="' . esc_url( $url ) . '" rel="noopener">' . esc_html__( 'Directions on openstreetmap.org', 'envelat' ) . '</a></p>';
+		$out .= '<p><a href="' . esc_url( $url ) . '" rel="noopener"' . envelat_track( 'directions', $post_id ) . '>' . esc_html__( 'Directions on openstreetmap.org', 'envelat' ) . '</a></p>';
 	}
 	return $out . '</div>';
 }
@@ -344,7 +405,7 @@ function envelat_single_data( int $post_id ): string {
 	}
 
 	list( $type, $color ) = envelat_type_of( $post_id );
-	$out                  = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-single' ) ) . '" style="--envelat-c:' . esc_attr( $color ) . '">';
+	$out                  = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-single' ) ) . '" data-envelat-event="' . (int) $post_id . '" style="--envelat-c:' . esc_attr( $color ) . '">';
 	if ( $type ) {
 		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 	}
@@ -362,20 +423,18 @@ function envelat_single_data( int $post_id ): string {
 	$out    .= $artists ? '<dt>' . esc_html__( 'Artists', 'envelat' ) . '</dt><dd>' . $artists . '</dd>' : '';
 	$out    .= '</dl>';
 	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
-	// El botó del calendari només té sentit si encara s'ha de fer.
+	// Afegir al calendari només té sentit si encara s'ha de fer.
 	$upcoming = 'cancelled' !== envelat_status_of( $post_id ) && (string) get_post_meta( $post_id, 'envelat_until', true ) >= current_datetime()->format( 'Y-m-d H:i' );
-	if ( $links || $upcoming ) {
+	if ( $links ) {
 		$kinds = envelat_link_kinds();
 		$out  .= '<p class="envelat-links">';
 		foreach ( $links as $link ) {
 			$class = 'tickets' === $link['kind'] ? ' class="envelat-btn wp-element-button"' : '';
-			$out  .= '<a' . $class . ' href="' . esc_url( $link['url'] ) . '" rel="noopener">' . esc_html( $kinds[ $link['kind'] ] ?? $kinds['web'] ) . '</a> ';
-		}
-		if ( $upcoming ) {
-			$out .= '<a class="envelat-cal" href="' . esc_url( home_url( "/?feed=envelat-ical&event=$post_id" ) ) . '">' . esc_html__( 'Add to my calendar', 'envelat' ) . '</a>';
+			$out  .= '<a' . $class . ' href="' . esc_url( $link['url'] ) . '" rel="noopener"' . envelat_track( (string) $link['kind'], $post_id ) . '>' . esc_html( $kinds[ $link['kind'] ] ?? $kinds['web'] ) . '</a> ';
 		}
 		$out .= '</p>';
 	}
+	$out .= envelat_reach_html( $post_id, $upcoming );
 	return $out . envelat_video_html( $post_id ) . envelat_venue_box( $post_id ) . '</div>';
 }
 
@@ -551,6 +610,8 @@ function envelat_register_views(): void {
 				'type'  => $string( '' ),
 				'space' => $string( '' ),
 				'filters' => $string( '' ),
+				'view'    => $string( '' ),
+				'switch'  => $string( '' ),
 				'limit'   => array(
 					'type'    => 'number',
 					'default' => 12,

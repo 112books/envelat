@@ -60,6 +60,12 @@ function envelat_schema_script( int $post_id ): string {
 		'endDate'     => $time( $end ),
 		'eventStatus' => 'https://schema.org/' . ( $status[ envelat_status_of( $post_id ) ] ?? 'EventScheduled' ),
 		'url'         => get_permalink( $post ),
+		'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+		'organizer'   => array(
+			'@type' => 'Organization',
+			'name'  => (string) envelat_setting( 'org_name' ) ?: envelat_plain( get_bloginfo( 'name' ) ),
+			'url'   => home_url( '/' ),
+		),
 	);
 	$place  = envelat_place( $post_id );
 	if ( $place ) {

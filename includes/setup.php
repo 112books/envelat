@@ -18,6 +18,7 @@ function envelat_setting( string $key ): mixed {
 		'holiday_region'  => 'ES-CT',
 		'holiday_town'    => '',
 		'look'        => '',
+		'list_view'   => 'list',
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -61,6 +62,9 @@ function envelat_apply_setup( array $input ): void {
 	$settings['custom_days'] = sanitize_textarea_field( $input['custom_days'] ?? envelat_setting( 'custom_days' ) );
 	if ( isset( $input['look'] ) ) {
 		$settings['look'] = in_array( $input['look'], array( 'light', 'dark' ), true ) ? $input['look'] : '';
+	}
+	if ( isset( $input['list_view'] ) ) {
+		$settings['list_view'] = array_key_exists( $input['list_view'], envelat_views() ) ? $input['list_view'] : 'list';
 	}
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
@@ -245,6 +249,8 @@ function envelat_setup_page(): void {
 
 	echo '<h2>' . esc_html__( '6. Optional', 'envelat' ) . '</h2>';
 	echo '<p>';
+	envelat_select( __( 'How event lists are shown by default', 'envelat' ), 'envelat[list_view]', envelat_views(), (string) envelat_setting( 'list_view' ) );
+	echo '</p><p>';
 	envelat_select(
 		__( 'Look of the agenda', 'envelat' ),
 		'envelat[look]',
