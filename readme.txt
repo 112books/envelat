@@ -59,6 +59,7 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Choose the first day of the week in the calendar.
 * Wheelchair access level per venue, which each event can override.
 * Public transport, bike and car parking details per venue, and directions to each space.
+* Your own accent colour, and fields you can make required before publishing.
 * A clearer event page: facts, synopsis, video, sharing, then age, access and directions.
 * Wheelchair access, concrete access features and description per space, plus sign language, subtitles,
   audio description or relaxed session per event, and a contact to ask about access.

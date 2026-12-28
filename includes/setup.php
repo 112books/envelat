@@ -21,6 +21,8 @@ function envelat_setting( string $key ): mixed {
 		'list_view'   => 'columns',
 		'week_start'  => '',
 		'accompanied_always' => false,
+		'required'    => array(),
+		'accent'      => '',
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -76,6 +78,13 @@ function envelat_apply_setup( array $input ): void {
 	}
 	if ( isset( $input['week_start'] ) ) {
 		$settings['week_start'] = preg_match( '/^[0-6]$/', (string) $input['week_start'] ) ? (string) $input['week_start'] : '';
+	}
+	// El formulari envia sempre una entrada buida: així es poden desmarcar tots.
+	if ( isset( $input['required'] ) ) {
+		$settings['required'] = array_values( array_intersect( array_keys( envelat_missing_labels() ), (array) $input['required'] ) );
+	}
+	if ( isset( $input['accent'] ) ) {
+		$settings['accent'] = empty( $input['own_accent'] ) ? '' : (string) sanitize_hex_color( (string) $input['accent'] );
 	}
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data', 'accompanied_always' ) as $key ) {
@@ -276,6 +285,13 @@ function envelat_setup_page(): void {
 		(string) envelat_setting( 'look' )
 	);
 	echo '</p>';
+	$accent = (string) envelat_setting( 'accent' );
+	echo '<p><label><input type="checkbox" name="envelat[own_accent]" value="1"' . checked( '' !== $accent, true, false ) . '> ' . esc_html__( 'Use our own accent colour for buttons and bands', 'envelat' ) . '</label> <input type="color" name="envelat[accent]" value="' . esc_attr( $accent ?: '#ff7a00' ) . '" aria-label="' . esc_attr__( 'Accent colour', 'envelat' ) . '"></p>';
+	echo '<fieldset><legend><strong>' . esc_html__( 'Required fields: without them an event cannot be published', 'envelat' ) . '</strong></legend><input type="hidden" name="envelat[required][]" value="">';
+	foreach ( envelat_missing_labels() as $key => $label ) {
+		echo '<label style="display:inline-block;margin:0 1.2em .5em 0"><input type="checkbox" name="envelat[required][]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, envelat_required(), true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
+	}
+	echo '</fieldset>';
 	envelat_check( 'accompanied_always', __( 'Say on every event that minors must come with their legal guardians (not on adults-only events).', 'envelat' ) );
 	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );

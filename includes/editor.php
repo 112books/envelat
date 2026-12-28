@@ -140,25 +140,69 @@ function envelat_save_fields( int $post_id, array $input ): void {
 	$set( 'envelat_until', $start ? envelat_last_end( $start, (string) get_post_meta( $post_id, 'envelat_end', true ), $repeat ) : '' );
 }
 
-/** @return string[] claus del que falta: date, space, type, image. */
-function envelat_missing( int $post_id ): array {
-	$missing = array(
-		'date'  => ! get_post_meta( $post_id, 'envelat_start', true ),
-		'space' => ! get_post_meta( $post_id, 'envelat_venue_text', true ) && ! has_term( '', 'envelat_space', $post_id ),
-		'type'  => ! has_term( '', 'envelat_type', $post_id ),
-		'image' => ! has_post_thumbnail( $post_id ),
+/** @return string[] camps que l'entitat ha marcat com a obligatoris. */
+function envelat_required(): array {
+	return array_values( array_intersect( array_keys( envelat_missing_labels() ), (array) envelat_setting( 'required' ) ) );
+}
+
+/**
+ * @param string[]|null $keys quins camps es miren; per defecte, els que convé no oblidar.
+ * @return string[] claus del que falta.
+ */
+function envelat_missing( int $post_id, ?array $keys = null ): array {
+	$meta   = static fn( $key ) => (string) get_post_meta( $post_id, "envelat_$key", true );
+	$checks = array(
+		'title'       => static fn() => '' === trim( (string) get_post_field( 'post_title', $post_id ) ),
+		'date'        => static fn() => '' === $meta( 'start' ),
+		'space'       => static fn() => '' === $meta( 'venue_text' ) && ! has_term( '', 'envelat_space', $post_id ),
+		'type'        => static fn() => ! has_term( '', 'envelat_type', $post_id ),
+		'image'       => static fn() => ! has_post_thumbnail( $post_id ),
+		'description' => static fn() => '' === trim( wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ) ) ),
+		// Zero és un preu: vol dir gratuït i dit expressament.
+		'price'       => static fn() => '' === $meta( 'price' ),
+		'artists'     => static fn() => ! get_post_meta( $post_id, 'envelat_artists', true ),
+		'age'         => static fn() => '' === $meta( 'age' ),
 	);
-	return array_keys( array_filter( $missing ) );
+	$keys = $keys ?? array( 'date', 'space', 'type', 'image' );
+	return array_values( array_filter( $keys, static fn( $key ) => isset( $checks[ $key ] ) && $checks[ $key ]() ) );
 }
 
 function envelat_missing_labels(): array {
 	return array(
-		'date'  => __( 'Date and time', 'envelat' ),
-		'space' => __( 'Space or external venue', 'envelat' ),
-		'type'  => __( 'Event type', 'envelat' ),
-		'image' => __( 'Featured image', 'envelat' ),
+		'title'       => __( 'Title', 'envelat' ),
+		'date'        => __( 'Date and time', 'envelat' ),
+		'space'       => __( 'Space or external venue', 'envelat' ),
+		'type'        => __( 'Event type', 'envelat' ),
+		'image'       => __( 'Featured image', 'envelat' ),
+		'description' => __( 'Description', 'envelat' ),
+		'price'       => __( 'Price (0 if free)', 'envelat' ),
+		'artists'     => __( 'Artists or companies', 'envelat' ),
+		'age'         => __( 'Recommended age', 'envelat' ),
 	);
 }
+
+/** Sense els obligatoris, l'activitat es desa com a esborrany i es diu per què. */
+function envelat_enforce_required( int $post_id ): void {
+	$missing = envelat_missing( $post_id, envelat_required() );
+	if ( ! $missing || ! in_array( get_post_status( $post_id ), array( 'publish', 'future' ), true ) ) {
+		return;
+	}
+	remove_action( 'save_post_envelat_event', 'envelat_save_post' );
+	wp_update_post( array( 'ID' => $post_id, 'post_status' => 'draft' ) );
+	add_action( 'save_post_envelat_event', 'envelat_save_post' );
+	set_transient( 'envelat_required_' . get_current_user_id(), $missing, MINUTE_IN_SECONDS * 5 );
+}
+
+function envelat_required_notice(): void {
+	$key     = 'envelat_required_' . get_current_user_id();
+	$missing = get_transient( $key );
+	if ( ! $missing ) {
+		return;
+	}
+	delete_transient( $key );
+	echo '<div class="notice notice-error"><p>' . esc_html__( 'Saved as a draft. To publish, fill in:', 'envelat' ) . ' ' . esc_html( implode( ', ', array_intersect_key( envelat_missing_labels(), array_flip( (array) $missing ) ) ) ) . '.</p></div>';
+}
+add_action( 'admin_notices', 'envelat_required_notice' );
 
 function envelat_save_post( int $post_id ): void {
 	if ( ! isset( $_POST['envelat_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['envelat_nonce'] ), 'envelat_save' ) ) {
@@ -176,6 +220,7 @@ function envelat_save_post( int $post_id ): void {
 		unset( $_POST['envelat_nonce'] );
 		envelat_split_series( $post_id, $split );
 	}
+	envelat_enforce_required( $post_id );
 }
 add_action( 'save_post_envelat_event', 'envelat_save_post' );
 
@@ -315,7 +360,7 @@ function envelat_meta_box( WP_Post $post ): void {
 
 	echo '<p class="description">' . esc_html__( 'Featured image: recommended size 1600 x 1000 px, landscape.', 'envelat' ) . '</p>';
 
-	$missing = 'publish' === $post->post_status ? envelat_missing( $post->ID ) : array();
+	$missing = 'publish' === $post->post_status ? envelat_missing( $post->ID, array_values( array_unique( array_merge( array( 'date', 'space', 'type', 'image' ), envelat_required() ) ) ) ) : array();
 	if ( $missing ) {
 		echo '<p><strong>' . esc_html__( 'Still missing:', 'envelat' ) . '</strong> ' . esc_html( implode( ', ', array_intersect_key( envelat_missing_labels(), array_flip( $missing ) ) ) ) . '</p>';
 	}
@@ -339,7 +384,9 @@ function envelat_editor_assets( string $hook ): void {
 		'envelat-editor',
 		'envelatEditor',
 		array(
-			'labels'  => envelat_missing_labels(),
+			'labels'   => envelat_missing_labels(),
+			'required' => envelat_required(),
+			'must'     => __( 'These fields are required. Fill them in to publish:', 'envelat' ),
 			'title'   => __( 'Before publishing, this is missing:', 'envelat' ),
 			'back'    => __( 'I will complete it', 'envelat' ),
 			'publish' => __( 'Publish anyway', 'envelat' ),

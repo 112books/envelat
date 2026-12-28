@@ -722,9 +722,29 @@ function envelat_archive_order( WP_Query $query ): void {
 }
 add_action( 'pre_get_posts', 'envelat_archive_order' );
 
+/** L'accent triat per l'entitat, amb el text que s'hi llegeix millor (negre o blanc); '' si mana el tema. */
+function envelat_accent_css(): string {
+	$accent = (string) envelat_setting( 'accent' );
+	if ( ! preg_match( '/^#[0-9a-f]{6}$/i', $accent ) ) {
+		return '';
+	}
+	$light = static function ( int $value ): float {
+		$value /= 255;
+		return $value <= 0.03928 ? $value / 12.92 : ( ( $value + 0.055 ) / 1.055 ) ** 2.4;
+	};
+	$lum  = 0.2126 * $light( hexdec( substr( $accent, 1, 2 ) ) ) + 0.7152 * $light( hexdec( substr( $accent, 3, 2 ) ) ) + 0.0722 * $light( hexdec( substr( $accent, 5, 2 ) ) );
+	$ink  = ( $lum + 0.05 ) / 0.0556 >= 1.05 / ( $lum + 0.05 ) ? '#111110' : '#ffffff';
+	return "html .envelat{--envelat-band:color-mix(in srgb,$accent 10%,transparent)}"
+		. "html .envelat .envelat-btn,html .envelat form.envelat-filters button{background:$accent;border-color:$accent;color:$ink}"
+		. "html .envelat .envelat-transit-note{border-left-color:$accent}";
+}
+
 function envelat_register_views(): void {
 	wp_register_style( 'envelat', plugins_url( 'assets/public.css', ENVELAT_FILE ), array(), ENVELAT_VERSION );
 	wp_register_script( 'envelat', plugins_url( 'assets/public.js', ENVELAT_FILE ), array(), ENVELAT_VERSION, true );
+	if ( envelat_accent_css() ) {
+		wp_add_inline_style( 'envelat', envelat_accent_css() );
+	}
 	wp_register_script( 'envelat-blocks', plugins_url( 'assets/blocks.js', ENVELAT_FILE ), array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render' ), ENVELAT_VERSION, true );
 	wp_localize_script(
 		'envelat-blocks',
