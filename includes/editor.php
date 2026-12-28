@@ -412,3 +412,10 @@ function envelat_editor_assets( string $hook ): void {
 	);
 }
 add_action( 'admin_enqueue_scripts', 'envelat_editor_assets' );
+
+/** Al mòbil els camps s'encongeixen en lloc d'eixamplar la pantalla. */
+function envelat_admin_narrow(): void {
+	echo '<style>@media (max-width:600px){body[class*="envelat"] #wpbody-content fieldset{min-width:0;max-width:100%}body[class*="envelat"] #wpbody-content label{max-width:100%}body[class*="envelat"] #wpbody-content input:not([type=checkbox]):not([type=radio]),body[class*="envelat"] #wpbody-content select,body[class*="envelat"] #wpbody-content textarea{max-width:100%;box-sizing:border-box}}</style>';
+}
+add_action( 'admin_head', 'envelat_admin_narrow' );
+
