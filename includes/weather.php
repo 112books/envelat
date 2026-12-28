@@ -177,7 +177,7 @@ function envelat_weather_footer(): void {
 		}
 	}
 	envelat_enqueue_assets();
-	echo '<div class="envelat-weather-footer">' . $out . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escapat en construir.
+	echo '<aside class="envelat-weather-footer" aria-label="' . esc_attr__( 'Weather', 'envelat' ) . '">' . $out . '</aside>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escapat en construir.
 }
 add_action( 'wp_footer', 'envelat_weather_footer', 3 );
 

@@ -204,3 +204,11 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 .envelat-weather-footer .envelat-weather-alert { margin: 0; text-align: center; }
 @media print { .envelat-weather-footer { display: none !important; } }
 .envelat-weather-day { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+
+/* Enllaços de mes anterior i següent: prou grans per tocar-los. */
+.envelat-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 28px; min-width: 28px; }
+@media (max-width: 380px) {
+	.envelat-item h3 { overflow-wrap: anywhere; font-size: 1em; }
+	.envelat .envelat-view-columns .envelat-thumb { width: 56px; height: 42px; }
+	.envelat .envelat-view-columns .envelat-item > div:last-child { min-width: 0; }
+}

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:34+0100\n"
+"POT-Creation-Date: 2026-12-29 00:04+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -253,7 +253,7 @@ msgctxt "URL slug"
 msgid "event-tag"
 msgstr "etiqueta"
 
-#: includes/data.php:66 includes/views.php:610
+#: includes/data.php:66 includes/views.php:612
 msgid "Tags"
 msgstr "Etiquetes"
 
@@ -266,6 +266,7 @@ msgid "Add New Tag"
 msgstr "Afegeix una etiqueta"
 
 #: includes/data.php:82 includes/import-tec.php:389 includes/import-tec.php:408
+#: includes/views.php:131 includes/views.php:312
 msgid "Events"
 msgstr "Esdeveniments"
 
@@ -399,7 +400,7 @@ msgstr "El de la seu"
 msgid "Not stated"
 msgstr "No consta"
 
-#: includes/editor.php:290 includes/views.php:555
+#: includes/editor.php:290 includes/views.php:557
 msgid "Minors must always be accompanied by their legal guardians"
 msgstr "Els menors sempre hauran d'anar acompanyats dels seus tutors legals"
 
@@ -612,7 +613,7 @@ msgstr "No teniu permís per fer això."
 msgid "Upcoming events"
 msgstr "Propers esdeveniments"
 
-#: includes/holidays.php:92 includes/views.php:688
+#: includes/holidays.php:92 includes/views.php:690
 msgid "Public holiday"
 msgstr "Festiu"
 
@@ -799,11 +800,11 @@ msgstr "Subscriu-t’hi al teu calendari"
 msgid "Download events (.ics)"
 msgstr "Baixals esdeveniments (.ics)"
 
-#: includes/reach.php:89 includes/views.php:604
+#: includes/reach.php:89 includes/views.php:606
 msgid "Where"
 msgstr "On"
 
-#: includes/reach.php:89 includes/views.php:601
+#: includes/reach.php:89 includes/views.php:603
 msgid "Price"
 msgstr "Preu"
 
@@ -883,7 +884,7 @@ msgstr ""
 msgid "Venue name"
 msgstr "Nom de la seu"
 
-#: includes/setup.php:273 includes/views.php:433
+#: includes/setup.php:273 includes/views.php:435
 msgid "How to get there"
 msgstr "Com arribar-hi"
 
@@ -1089,7 +1090,7 @@ msgstr "Serveis inclosos"
 msgid "What is allowed and what is not"
 msgstr "Què es permet i què no"
 
-#: includes/spaces.php:72 includes/views.php:518
+#: includes/spaces.php:72 includes/views.php:520
 msgid "Accessibility"
 msgstr "Accessibilitat"
 
@@ -1323,181 +1324,181 @@ msgstr "Fins al %s"
 msgid "No events scheduled"
 msgstr "No hi ha cap esdeveniment programat"
 
-#: includes/views.php:137
+#: includes/views.php:139
 msgid "List"
 msgstr "Llista"
 
-#: includes/views.php:138
+#: includes/views.php:140
 msgid "Two columns"
 msgstr "Dues columnes"
 
-#: includes/views.php:139
+#: includes/views.php:141
 msgid "Cards"
 msgstr "Targetes"
 
-#: includes/views.php:140
+#: includes/views.php:142
 msgid "Carousel"
 msgstr "Carrusel"
 
-#: includes/views.php:145 includes/views.php:809
+#: includes/views.php:147 includes/views.php:811
 msgid "View"
 msgstr "Vista"
 
-#: includes/views.php:169
+#: includes/views.php:171
 msgid "Previous"
 msgstr "Anterior"
 
-#: includes/views.php:170
+#: includes/views.php:172
 msgid "Events, from past to future"
 msgstr "Esdeveniments, dels passats als futurs"
 
-#: includes/views.php:171
+#: includes/views.php:173
 msgid "Next"
 msgstr "Següent"
 
-#: includes/views.php:228
+#: includes/views.php:230
 #, php-format
 msgid "Public holidays: %s"
 msgstr "Festius: %s"
 
-#: includes/views.php:382
+#: includes/views.php:384
 msgid "Request it"
 msgstr "Demaneu-ho"
 
-#: includes/views.php:412
+#: includes/views.php:414
 msgid "We recommend coming by public transport, by bike or on foot."
 msgstr "Us recomanem venir en transport públic, en bicicleta o a peu."
 
-#: includes/views.php:448
+#: includes/views.php:450
 #, php-format
 msgid "Map of %s"
 msgstr "Mapa de %s"
 
-#: includes/views.php:449
+#: includes/views.php:451
 msgid "Show the map"
 msgstr "Mostra el mapa"
 
-#: includes/views.php:449
+#: includes/views.php:451
 msgid "The map is from OpenStreetMap and is not loaded until you ask for it."
 msgstr "El mapa és d’OpenStreetMap i no es carrega fins que el demaneu."
 
-#: includes/views.php:453
+#: includes/views.php:455
 msgid "Directions on openstreetmap.org"
 msgstr "Indicacions a openstreetmap.org"
 
-#: includes/views.php:461
+#: includes/views.php:463
 msgctxt "short event date"
 msgid "D, j M y"
 msgstr "D, j-n-y"
 
-#: includes/views.php:477
+#: includes/views.php:479
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "%1$s a %2$s h"
 
-#: includes/views.php:511
+#: includes/views.php:513
 msgid "In this activity"
 msgstr "En aquest esdeveniment"
 
-#: includes/views.php:513
+#: includes/views.php:515
 msgid "Ask us about access"
 msgstr "Pregunteu-nos per l'accés"
 
-#: includes/views.php:539
+#: includes/views.php:541
 msgid "Frequently asked questions"
 msgstr "Preguntes freqüents"
 
-#: includes/views.php:582
+#: includes/views.php:584
 msgid "Repeats weekly"
 msgstr "Es repeteix cada setmana"
 
-#: includes/views.php:583
+#: includes/views.php:585
 msgid "Repeats monthly"
 msgstr "Es repeteix cada mes"
 
-#: includes/views.php:584
+#: includes/views.php:586
 msgid "Repeats quarterly"
 msgstr "Es repeteix cada trimestre"
 
-#: includes/views.php:585
+#: includes/views.php:587
 msgid "Repeats yearly"
 msgstr "Es repeteix cada any"
 
-#: includes/views.php:602
+#: includes/views.php:604
 msgid "When"
 msgstr "Quan"
 
-#: includes/views.php:606
+#: includes/views.php:608
 msgid "Artists"
 msgstr "Artistes"
 
-#: includes/views.php:673
+#: includes/views.php:675
 #, php-format
 msgid "Video: %s"
 msgstr "Vídeo: %s"
 
-#: includes/views.php:688
+#: includes/views.php:690
 msgid "Celebration"
 msgstr "Celebració"
 
-#: includes/views.php:714
+#: includes/views.php:716
 #, php-format
 msgid "Load video from %s"
 msgstr "Carrega el vídeo de %s"
 
-#: includes/views.php:798
+#: includes/views.php:800
 msgid "Events calendar"
 msgstr "Calendari d'esdeveniments"
 
-#: includes/views.php:799
+#: includes/views.php:801
 msgid "Events list"
 msgstr "Llista d'esdeveniments"
 
-#: includes/views.php:800 includes/weather.php:191
+#: includes/views.php:802 includes/weather.php:191
 msgid "Weather forecast"
 msgstr "Previsió del temps"
 
-#: includes/views.php:801
+#: includes/views.php:803
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr "Primer mes (AAAA-MM, buit per a l'actual)"
 
-#: includes/views.php:802
+#: includes/views.php:804
 msgid "Which events"
 msgstr "Quines esdeveniments"
 
-#: includes/views.php:803
+#: includes/views.php:805
 msgid "Upcoming"
 msgstr "Properes"
 
-#: includes/views.php:804
+#: includes/views.php:806
 msgid "Past"
 msgstr "Passades"
 
-#: includes/views.php:805
+#: includes/views.php:807
 msgid "Event type (slug)"
 msgstr "Tipus d'esdeveniment (identificador)"
 
-#: includes/views.php:806
+#: includes/views.php:808
 msgid "Space (slug)"
 msgstr "Espai (identificador)"
 
-#: includes/views.php:807
+#: includes/views.php:809
 msgid "How many"
 msgstr "Quantes"
 
-#: includes/views.php:808
+#: includes/views.php:810
 msgid "Search and filters for visitors"
 msgstr "Cercador i filtres per al visitant"
 
-#: includes/views.php:810
+#: includes/views.php:812
 msgid "The one in Settings"
 msgstr "La dels Ajustos"
 
-#: includes/views.php:812
+#: includes/views.php:814
 msgid "Visitors can change the view"
 msgstr "Qui visita pot canviar la vista"
 
-#: includes/views.php:813
+#: includes/views.php:815
 msgid "One-line strip"
 msgstr "Franja d'una sola línia"
 
@@ -1570,6 +1571,10 @@ msgstr "Previsió per a %1$s: %2$s. No és un avís oficial."
 #, php-format
 msgid "Weather at %1$s on %2$s: %3$s, %4$d° / %5$d°, rain %6$d%%"
 msgstr "El temps a %1$s %2$s: %3$s, %4$d° / %5$d°, pluja %6$d%%"
+
+#: includes/weather.php:180
+msgid "Weather"
+msgstr "El temps"
 
 #: includes/weather.php:193
 msgid "min."

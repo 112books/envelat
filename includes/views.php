@@ -127,6 +127,8 @@ function envelat_list_view( $atts ): string {
 		if ( $switch ) {
 			$body = envelat_switch_html( $view ) . $body;
 		}
+		// Els títols de la llista són h3: han de penjar d'un h2 encara que no es vegi.
+		$body = '<h2 class="envelat-sr">' . esc_html__( 'Events', 'envelat' ) . '</h2>' . $body;
 	}
 	return '<div class="' . esc_attr( envelat_wrap_class() ) . '">' . ( $filters ? envelat_filters_form() : '' ) . $body . envelat_subscribe_html() . envelat_credit() . '</div>';
 }
@@ -307,7 +309,7 @@ function envelat_calendar_view( $atts ): string {
 		$items .= isset( $seen[ $date ] ) ? $entry : preg_replace( '/<li /', '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" ', $entry, 1 );
 		$seen[ $date ] = true;
 	}
-	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_subscribe_html() . envelat_credit() . '</div>';
+	return $out . '<h2 class="envelat-sr">' . esc_html__( 'Events', 'envelat' ) . '</h2><ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_subscribe_html() . envelat_credit() . '</div>';
 }
 
 /** Classes del contenidor: l'aspecte triat als ajustos, o el del tema. */
