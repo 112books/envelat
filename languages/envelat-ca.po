@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 21:08+0100\n"
+"POT-Creation-Date: 2026-12-28 22:21+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -208,6 +208,30 @@ msgstr "Castanyada"
 #: includes/calendars.php:79
 msgid "Saint Lucy's Day"
 msgstr "Santa Llúcia"
+
+#: includes/dashboard.php:12
+msgid "Add an event"
+msgstr "Afegeix un esdeveniment"
+
+#: includes/dashboard.php:13
+msgid "All events"
+msgstr "Tots els esdeveniments"
+
+#: includes/dashboard.php:16 includes/ics.php:159 includes/ics.php:164
+msgid "Calendars"
+msgstr "Calendaris"
+
+#: includes/dashboard.php:17 includes/setup.php:343
+msgid "Settings"
+msgstr "Ajustos"
+
+#: includes/dashboard.php:26
+msgid "Agenda"
+msgstr "Agenda"
+
+#: includes/dashboard.php:27
+msgid "No upcoming events."
+msgstr "No hi ha cap esdeveniment a la vista."
 
 #: includes/data.php:25
 msgctxt "URL slug"
@@ -596,10 +620,6 @@ msgstr "Festiu"
 #, php-format
 msgid "Local holiday (%s)"
 msgstr "Festa local (%s)"
-
-#: includes/ics.php:159 includes/ics.php:164
-msgid "Calendars"
-msgstr "Calendaris"
 
 #: includes/ics.php:164
 msgid ""
@@ -1028,10 +1048,6 @@ msgstr ""
 #: includes/setup.php:338
 msgid "Save"
 msgstr "Desa"
-
-#: includes/setup.php:343
-msgid "Settings"
-msgstr "Ajustos"
 
 #: includes/spaces.php:11
 msgid "Photograph"

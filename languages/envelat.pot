@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 21:08+0100\n"
+"POT-Creation-Date: 2026-12-28 22:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -215,6 +215,30 @@ msgstr ""
 
 #: includes/calendars.php:79
 msgid "Saint Lucy's Day"
+msgstr ""
+
+#: includes/dashboard.php:12
+msgid "Add an event"
+msgstr ""
+
+#: includes/dashboard.php:13
+msgid "All events"
+msgstr ""
+
+#: includes/dashboard.php:16 includes/ics.php:159 includes/ics.php:164
+msgid "Calendars"
+msgstr ""
+
+#: includes/dashboard.php:17 includes/setup.php:343
+msgid "Settings"
+msgstr ""
+
+#: includes/dashboard.php:26
+msgid "Agenda"
+msgstr ""
+
+#: includes/dashboard.php:27
+msgid "No upcoming events."
 msgstr ""
 
 #: includes/data.php:25
@@ -595,10 +619,6 @@ msgstr ""
 #: includes/holidays.php:114
 #, php-format
 msgid "Local holiday (%s)"
-msgstr ""
-
-#: includes/ics.php:159 includes/ics.php:164
-msgid "Calendars"
 msgstr ""
 
 #: includes/ics.php:164
@@ -999,10 +1019,6 @@ msgstr ""
 
 #: includes/setup.php:338
 msgid "Save"
-msgstr ""
-
-#: includes/setup.php:343
-msgid "Settings"
 msgstr ""
 
 #: includes/spaces.php:11
