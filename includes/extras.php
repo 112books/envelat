@@ -112,6 +112,7 @@ function envelat_schema_script( int $post_id ): string {
 			'price'         => $free ? '0' : str_replace( ',', '.', $match[1] ),
 			'priceCurrency' => 'EUR',
 			'availability'  => 'https://schema.org/' . ( 'soldout' === envelat_status_of( $post_id ) ? 'SoldOut' : 'InStock' ),
+			'validFrom'     => get_post_time( 'c', false, $post ),
 			'url'           => get_permalink( $post ),
 		);
 	}
