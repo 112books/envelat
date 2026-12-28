@@ -71,3 +71,5 @@ function envelat_archive_text( string $text ): string {
 }
 add_filter( 'the_excerpt', 'envelat_archive_text', 20 );
 add_filter( 'the_content', 'envelat_archive_text', 21 );
+// Els temes de blocs pinten el resum sense passar pel filtre the_excerpt.
+add_filter( 'render_block_core/post-excerpt', 'envelat_archive_text', 20 );
