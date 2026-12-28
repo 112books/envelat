@@ -12,9 +12,7 @@ if ( empty( $envelat_settings['delete_data'] ) ) {
 
 global $wpdb;
 
-wp_clear_scheduled_hook( 'envelat_daily' );
-
-foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('envelat_event','envelat_person','envelat_record')" ) as $envelat_id ) {
+foreach ( $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('envelat_event')" ) as $envelat_id ) {
 	wp_delete_post( (int) $envelat_id, true );
 }
 
