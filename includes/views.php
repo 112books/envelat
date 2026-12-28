@@ -434,7 +434,7 @@ function envelat_venue_box( int $post_id ): string {
 }
 
 /** Dades de la fitxa: tipus, quan, on, preu i enllaços. */
-function envelat_single_data( int $post_id ): string {
+function envelat_single_data( int $post_id, string $content = '' ): string {
 	$start = (string) get_post_meta( $post_id, 'envelat_start', true );
 	if ( ! $start ) {
 		return '';
@@ -512,7 +512,13 @@ function envelat_single_data( int $post_id ): string {
 		$out .= '</p>';
 	}
 	$out .= envelat_reach_html( $post_id, $upcoming );
-	return $out . envelat_video_html( $post_id ) . envelat_venue_box( $post_id ) . '</div>';
+	$after = envelat_video_html( $post_id ) . envelat_venue_box( $post_id );
+	// El text de l'activitat va després de les dades i abans del vídeo i de com arribar-hi, fora de la caixa
+	// perquè els estils de l'agenda no toquin el que hi ha escrit l'entitat.
+	if ( '' !== trim( $content ) ) {
+		$out .= '</div><div class="envelat-description">' . $content . '</div><div class="' . esc_attr( envelat_wrap_class( 'envelat-after' ) ) . '" style="--envelat-c:' . esc_attr( $color ) . '">';
+	}
+	return $out . $after . '</div>';
 }
 
 /** L'adreça del reproductor d'un vídeo de YouTube o Vimeo, sense galetes de seguiment; '' si no ho és. */
@@ -598,7 +604,7 @@ function envelat_content( string $content ): string {
 		return $content;
 	}
 	envelat_enqueue_assets();
-	return envelat_single_data( get_the_ID() ) . envelat_video_facade( $content );
+	return envelat_single_data( get_the_ID(), envelat_video_facade( $content ) );
 }
 add_filter( 'the_content', 'envelat_content', 20 );
 

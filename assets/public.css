@@ -42,6 +42,7 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 .envelat-cont { height: 8px; padding: 0; border: 0; background: var(--envelat-c); }
 .envelat-cont span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .envelat-video { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; font: inherit; color: inherit; background: color-mix(in srgb, currentColor 10%, transparent); border: 0; }
+.envelat-video-frame { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin: 16px 0; }
 
 /* Aspecte triat; sense triar-ne cap, mana el tema. */
 .envelat-light { background: #fff; color: #151515; padding: 16px; }
@@ -73,6 +74,7 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 .envelat-tip [role="tooltip"] { visibility: hidden; opacity: 0; position: absolute; left: 0; top: 100%; z-index: 5; box-sizing: border-box; width: max-content; max-width: min(20em, 80vw); padding: 8px 12px; background: #111110; color: #fff; font-size: .9em; line-height: 1.4; text-decoration: none; }
 .envelat-tip:hover [role="tooltip"], .envelat-tip:focus [role="tooltip"] { visibility: visible; opacity: 1; }
 .envelat-tip.envelat-tip-off [role="tooltip"] { visibility: hidden; }
+.envelat-description { margin: 24px 0; }
 .envelat-transit-note { font-weight: 600; border-left: 3px solid var(--envelat-c, currentColor); padding-left: 12px; }
 .envelat-transport { display: grid; grid-template-columns: minmax(9em, max-content) 1fr; margin: 16px 0; }
 .envelat-transport dt, .envelat-transport dd { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); margin: 0; padding: 10px 12px 10px 0; }

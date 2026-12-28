@@ -13,6 +13,8 @@ document.addEventListener('click', function (e) {
 		if (source.hasAttribute(name)) { frame.setAttribute(name, source.getAttribute(name)); }
 	});
 	frame.src = url.href;
+	// Sense mida pròpia un iframe fa 300×150: ocupa l'amplada i manté la proporció del vídeo.
+	frame.className = 'envelat-video-frame';
 	button.replaceWith(frame);
 	frame.focus();
 });
