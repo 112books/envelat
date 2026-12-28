@@ -30,12 +30,40 @@ function envelat_brand(): array {
 		'name'     => (string) envelat_setting( 'org_name' ) ?: get_bloginfo( 'name' ),
 		'color'    => $color,
 		'on_color' => $white ? '#ffffff' : '#14120f',
-		'theme'    => 'light' === envelat_setting( 'brand_theme' ) ? 'light' : 'dark',
+		'theme'    => 'dark' === envelat_setting( 'brand_theme' ) ? 'dark' : 'light',
+		'phone'    => (string) envelat_setting( 'contact_phone' ),
 		'logo'     => $logo,
 		'address'  => (string) envelat_setting( 'address' ),
 		'email'    => (string) envelat_setting( 'contact_email' ) ?: (string) get_option( 'admin_email' ),
 		'privacy'  => (string) get_privacy_policy_url(),
 	);
+}
+
+/** Contrasenya de confiança d'una persona: es diu de viva veu i surt als correus. '' si no s'usa. */
+function envelat_person_word( int $person ): string {
+	if ( ! envelat_setting( 'trust_words' ) || ! envelat_person( $person ) ) {
+		return '';
+	}
+	$word = (string) get_post_meta( $person, 'envelat_word', true );
+	if ( $word ) {
+		return $word;
+	}
+	$words = array_map( 'trim', explode( ',', __( 'orange,lighthouse,river,maple,anchor,comet,lemon,harbour,cedar,swallow,copper,meadow,pepper,lantern,almond,pebble,falcon,clover,ribbon,compass,honey,willow,saffron,kite,barley,coral,juniper,otter,quartz,thyme', 'envelat' ) ) );
+	$first = random_int( 0, count( $words ) - 1 );
+	$next  = ( $first + random_int( 1, count( $words ) - 1 ) ) % count( $words );
+	$word  = mb_strtoupper( $words[ $first ] . ' · ' . $words[ $next ] );
+	update_post_meta( $person, 'envelat_word', wp_slash( $word ) );
+	return $word;
+}
+
+/** Bloc de la contrasenya de confiança. */
+function envelat_word_box( string $word, string $who ): string {
+	if ( ! $word ) {
+		return '';
+	}
+	/* translators: %s: persona o entitat que l'ha de dir. */
+	$note = sprintf( __( '%s must have told it to you. If it does not match, do not click.', 'envelat' ), $who );
+	return '<div style="margin:16px 0;padding:12px 14px;background:#14120f;color:#fff;font-size:14px">' . esc_html__( 'Our trust word', 'envelat' ) . '<br><strong style="font-size:22px;letter-spacing:1px">' . esc_html( $word ) . '</strong><br>' . esc_html( $note ) . '</div>';
 }
 
 /** Capçalera amb el nom o el logotip. Estils en línia: els correus no en llegeixen d'altres. */
@@ -80,6 +108,9 @@ function envelat_email_button( string $url, string $label ): string {
 
 /** Envia un correu amb la imatge de l'entitat i una còpia en text pla. $body ja ha d'anar escapat. */
 function envelat_mail( string $to, string $subject, string $title, string $body, string $plain ): bool {
+	$brand = envelat_brand();
+	// El remitent és l'entitat, i les respostes van a la seva bústia.
+	$from = static fn() => $brand['name'];
 	$html  = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#ecebe7;padding:14px;font-family:\'Open Sans\',system-ui,Arial,sans-serif;font-size:16px;line-height:1.55;color:#14120f">'
 		. '<div style="max-width:480px;margin:0 auto;background:#fff">' . envelat_brand_header( __( 'Your details', 'envelat' ) )
 		. '<div style="padding:22px 20px"><h1 style="margin:0 0 10px;font-family:\'Barlow Condensed\',\'Arial Narrow\',Arial,sans-serif;font-size:28px;line-height:1.15">' . esc_html( $title ) . '</h1>' . $body . '</div>'
@@ -88,7 +119,9 @@ function envelat_mail( string $to, string $subject, string $title, string $body,
 		$mailer->AltBody = $plain; // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 	};
 	add_action( 'phpmailer_init', $alt );
-	$sent = wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) );
+	add_filter( 'wp_mail_from_name', $from );
+	$sent = wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . $brand['email'] ) );
+	remove_filter( 'wp_mail_from_name', $from );
 	remove_action( 'phpmailer_init', $alt );
 	return $sent;
 }

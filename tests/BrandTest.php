@@ -26,9 +26,9 @@ class BrandTest extends Envelat_TestCase {
 		return envelat_person_save( array( 'name' => 'Anna', 'email' => 'anna@example.org' ) );
 	}
 
-	public function test_defaults_are_neutral_and_dark(): void {
+	public function test_defaults_are_neutral_and_light(): void {
 		$b = envelat_brand();
-		$this->assertSame( array( '#1d1d1f', 'dark', '', '#ffffff' ), array( $b['color'], $b['theme'], $b['logo'], $b['on_color'] ) );
+		$this->assertSame( array( '#1d1d1f', 'light', '', '#ffffff' ), array( $b['color'], $b['theme'], $b['logo'], $b['on_color'] ) );
 	}
 
 	public function test_text_colour_follows_the_brand_colour(): void {
@@ -41,9 +41,9 @@ class BrandTest extends Envelat_TestCase {
 	public function test_settings_keep_only_valid_values(): void {
 		envelat_apply_setup( array( 'brand_color' => 'red;}', 'brand_theme' => 'neon', 'contact_email' => 'no' ) );
 		$this->assertSame( '#1d1d1f', envelat_brand()['color'] );
-		$this->assertSame( 'dark', envelat_brand()['theme'] );
-		envelat_apply_setup( array( 'brand_theme' => 'light' ) );
 		$this->assertSame( 'light', envelat_brand()['theme'] );
+		envelat_apply_setup( array( 'brand_theme' => 'dark' ) );
+		$this->assertSame( 'dark', envelat_brand()['theme'] );
 	}
 
 	public function test_logo_must_be_an_image_of_the_library(): void {
@@ -83,5 +83,41 @@ class BrandTest extends Envelat_TestCase {
 		$this->assertStringContainsString( '--brand:#e75112', $html );
 		$this->assertStringContainsString( 'Ateneu &lt;Prova&gt;', $html );
 		$this->assertStringContainsString( '<ol class="steps"', $html );
+	}
+
+	public function test_link_email_says_who_why_and_how_to_check(): void {
+		$this->brand( array( 'contact_phone' => '930 000 000' ) );
+		wp_update_user( array( 'ID' => 1, 'display_name' => 'Marta Prova' ) );
+		wp_set_current_user( 0 );
+		wp_set_current_user( 1 );
+		$p = $this->person();
+		$this->event( array( 'envelat_people' => array( $p ), 'envelat_start' => '2030-01-09 19:00', 'envelat_end' => '2030-01-09 21:00', 'envelat_until' => '2030-01-09 21:00' ), array( 'post_title' => 'Taller' ) );
+		envelat_send_link( $p );
+		$m = $this->mails[0];
+		$this->assertStringContainsString( 'Marta Prova', $m['subject'] );
+		$this->assertStringContainsString( 'Taller', $m['subject'] );
+		foreach ( array( 'Marta Prova', 'Taller', '930 000 000', wp_parse_url( home_url(), PHP_URL_HOST ), 'never ask' ) as $piece ) {
+			$this->assertStringContainsString( $piece, $m['message'], $piece );
+		}
+		$this->assertContains( 'Reply-To: info@example.org', (array) $m['headers'] );
+		$this->assertStringNotContainsString( 'trust word', $m['message'] );
+	}
+
+	public function test_trust_word_is_optional_per_organisation_and_stable(): void {
+		$this->brand();
+		$p = $this->person();
+		$this->assertSame( '', envelat_person_word( $p ) );
+		$this->brand( array( 'trust_words' => true ) );
+		$word = envelat_person_word( $p );
+		$this->assertMatchesRegularExpression( '/^\S+ · \S+$/u', $word );
+		$this->assertSame( $word, envelat_person_word( $p ) );
+		envelat_send_link( $p );
+		$this->assertStringContainsString( $word, $this->mails[0]['message'] );
+		$this->assertStringNotContainsString( $word, $this->mails[0]['subject'] );
+		$this->assertStringContainsString( $word, envelat_portal_render( envelat_token_create( $p ), '' ) );
+		ob_start();
+		envelat_person_box( get_post( $p ) );
+		$this->assertStringContainsString( $word, ob_get_clean() );
+		$this->assertArrayNotHasKey( 'word', envelat_export_person( $p )['person'] );
 	}
 }

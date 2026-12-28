@@ -49,11 +49,15 @@ function envelat_apply_setup( array $input ): void {
 		$settings['brand_color'] = (string) sanitize_hex_color( $input['brand_color'] );
 	}
 	if ( isset( $input['brand_theme'] ) ) {
-		$settings['brand_theme'] = 'light' === $input['brand_theme'] ? 'light' : 'dark';
+		$settings['brand_theme'] = 'dark' === $input['brand_theme'] ? 'dark' : 'light';
 	}
 	if ( isset( $input['contact_email'] ) ) {
 		$settings['contact_email'] = sanitize_email( $input['contact_email'] );
 	}
+	if ( isset( $input['contact_phone'] ) ) {
+		$settings['contact_phone'] = sanitize_text_field( $input['contact_phone'] );
+	}
+	$settings['trust_words'] = ! empty( $input['trust_words'] );
 	if ( isset( $input['brand_logo'] ) ) {
 		$settings['brand_logo'] = absint( $input['brand_logo'] );
 	}
@@ -235,12 +239,15 @@ function envelat_setup_page(): void {
 		__( 'Profile', 'envelat' ),
 		'envelat[brand_theme]',
 		array(
-			'dark'  => __( 'Dark header', 'envelat' ),
 			'light' => __( 'Light header', 'envelat' ),
+			'dark'  => __( 'Dark header', 'envelat' ),
 		),
 		$brand['theme']
 	);
 	echo '</p><p><label for="envelat-contact_email">' . esc_html__( 'Contact email shown to people', 'envelat' ) . '</label><br><input type="email" id="envelat-contact_email" class="regular-text" name="envelat[contact_email]" value="' . esc_attr( (string) envelat_setting( 'contact_email' ) ) . '"></p>';
+
+	echo '<p><label for="envelat-contact_phone">' . esc_html__( 'Phone to check an email is genuine', 'envelat' ) . '</label><br><input type="tel" id="envelat-contact_phone" class="regular-text" name="envelat[contact_phone]" value="' . esc_attr( (string) envelat_setting( 'contact_phone' ) ) . '"></p>';
+	envelat_check( 'trust_words', __( 'Use a trust word for each person. Tell it to them before sending the link.', 'envelat' ) );
 
 	submit_button( __( 'Save', 'envelat' ) );
 	echo '</form></div>';

@@ -129,6 +129,10 @@ function envelat_person_box( WP_Post $post ): void {
 		envelat_field( $label, "envelat_person[$key]", (string) ( $person[ $key ] ?? '' ), $type, 'class="regular-text"' );
 	}
 	envelat_select( __( 'Kind', 'envelat' ), 'envelat_person[kind]', envelat_person_kinds(), (string) ( $person['kind'] ?? 'partner' ) );
+	$word = envelat_person_word( $post->ID );
+	if ( $word ) {
+		echo '</p><p><strong>' . esc_html__( 'Trust word:', 'envelat' ) . ' ' . esc_html( $word ) . '</strong><br>' . esc_html__( 'Tell it to them by phone or in person before sending the link.', 'envelat' );
+	}
 	echo '</p><p class="description">' . esc_html__( 'Keep only what you need. Do not write health data here.', 'envelat' ) . '</p>';
 }
 

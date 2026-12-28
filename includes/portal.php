@@ -195,6 +195,7 @@ function envelat_portal_render( string $token, string $session, array $result = 
 		/* translators: %s: adreça amagada. */
 		$intro = sprintf( __( 'We will send it to %s', 'envelat' ), envelat_mask_email( $data['email'] ) );
 		return $head . '<h1>' . esc_html__( 'Hello', 'envelat' ) . '</h1>' . $notice
+			. envelat_word_box( envelat_person_word( $person ), $org )
 			. '<ol class="steps"><li><strong>' . esc_html__( 'Ask for the code', 'envelat' ) . '</strong><br>' . esc_html( $intro )
 			. envelat_portal_form( $person, 'send', $button( __( 'Send me the code', 'envelat' ) ) ) . '</li><li><strong>' . esc_html__( 'Type it here', 'envelat' ) . '</strong>'
 			. envelat_portal_form( $person, 'code', $code . $button( __( 'Enter', 'envelat' ), 'btn dark' ) ) . '</li></ol>' . $foot;

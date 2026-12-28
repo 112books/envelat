@@ -18,6 +18,23 @@ function envelat_send_link( int $person ): bool {
 	$name     = envelat_brand()['name'];
 	$previous = array( get_post_meta( $person, 'envelat_token_hash', true ), get_post_meta( $person, 'envelat_token_expires', true ) );
 	$url      = envelat_access_url( envelat_token_create( $person ) );
+	$brand  = envelat_brand();
+	$sender = (string) wp_get_current_user()->display_name ?: $name;
+	$word   = envelat_person_word( $person );
+	$now    = current_datetime()->format( 'Y-m-d H:i' );
+	$title  = '';
+	$when   = '';
+	// La primera activitat que encara no ha passat explica per què reben el correu.
+	$events = array_filter( envelat_person_events( $person ), static fn( $id ) => (string) get_post_meta( $id, 'envelat_until', true ) >= $now );
+	usort( $events, static fn( $a, $b ) => strcmp( (string) get_post_meta( $a, 'envelat_start', true ), (string) get_post_meta( $b, 'envelat_start', true ) ) );
+	if ( $events ) {
+		$title = (string) get_post_field( 'post_title', $events[0] );
+		$when  = envelat_date( get_option( 'date_format' ), (string) get_post_meta( $events[0], 'envelat_start', true ) );
+	}
+	/* translators: 1: qui envia, 2: entitat. */
+	$who = sprintf( __( 'Sent by %1$s, from %2$s.', 'envelat' ), $sender, $name );
+	/* translators: 1: activitat, 2: data. */
+	$why = $title ? sprintf( __( 'You get it because you take part in "%1$s", on %2$s.', 'envelat' ), $title, $when ) : '';
 	/* translators: %s: nom de la persona. */
 	$hello = sprintf( __( 'Hello, %s', 'envelat' ), $data['name'] );
 	$intro = __( 'Check your details and see how we use them. It takes two minutes.', 'envelat' );
@@ -26,11 +43,24 @@ function envelat_send_link( int $person ): bool {
 		__( 'On the page, ask for the code. It will arrive in a second email.', 'envelat' ),
 		__( 'Type the code and you are in.', 'envelat' ),
 	);
-	$note  = __( 'The link is only yours and works for 30 days. Do not forward it.', 'envelat' );
-	$body  = '<p>' . esc_html( $intro ) . '</p>' . envelat_steps( $steps ) . envelat_email_button( $url, __( 'Check my details', 'envelat' ) ) . '<p style="font-size:13px;color:#555">' . esc_html( $note ) . '</p>';
-	$plain = "$hello\n\n$intro\n\n1. {$steps[0]}\n2. {$steps[1]}\n3. {$steps[2]}\n\n$url\n\n$note";
-	/* translators: %s: entitat. */
-	if ( envelat_mail( $data['email'], sprintf( __( '%s: check your details', 'envelat' ), $name ), $hello, $body, $plain ) ) {
+	/* translators: %s: domini del web. */
+	$note  = sprintf( __( 'The button takes you to %s. The link is only yours and works for 30 days. Do not forward it.', 'envelat' ), wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$never = __( 'We will never ask you for passwords, card numbers or payments.', 'envelat' );
+	$doubt = $brand['phone']
+		/* translators: %s: telèfon. */
+		? sprintf( __( 'In doubt? Do not click: call us on %s, or reply to this email.', 'envelat' ), $brand['phone'] )
+		: __( 'In doubt? Do not click: reply to this email and ask.', 'envelat' );
+
+	$body  = '<div style="margin:0 0 16px;padding:10px 12px;border-left:5px solid ' . $brand['color'] . ';background:#f7f6f3;font-size:14px">' . esc_html( $who ) . ( $why ? '<br>' . esc_html( $why ) : '' ) . '</div>';
+	$body .= envelat_word_box( $word, $sender ) . '<p>' . esc_html( $intro ) . '</p>' . envelat_steps( $steps ) . envelat_email_button( $url, __( 'Check my details', 'envelat' ) );
+	$body .= '<p style="font-size:13px;color:#555">' . esc_html( $note ) . '</p><p style="font-size:13px;border-top:1px solid #ddd;padding-top:12px"><strong>' . esc_html( $never ) . '</strong><br>' . esc_html( $doubt ) . '</p>';
+	$plain = implode( "\n\n", array_filter( array( $who . ' ' . $why, $hello, $word ? __( 'Our trust word', 'envelat' ) . ": $word" : '', $intro, "1. {$steps[0]}\n2. {$steps[1]}\n3. {$steps[2]}", $url, $note, "$never $doubt" ) ) );
+	$subject = $title
+		/* translators: 1: qui envia, 2: entitat, 3: activitat. */
+		? sprintf( __( '%1$s (%2$s): check your details for "%3$s"', 'envelat' ), $sender, $name, $title )
+		/* translators: 1: qui envia, 2: entitat. */
+		: sprintf( __( '%1$s (%2$s): check your details', 'envelat' ), $sender, $name );
+	if ( envelat_mail( $data['email'], $subject, $hello, $body, $plain ) ) {
 		return true;
 	}
 	// No ha sortit: l'enllaç que ja tenia continua valent.
