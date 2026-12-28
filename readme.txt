@@ -44,6 +44,12 @@ Only if you tick "Delete all Envelat data" in the settings.
 == Changelog ==
 
 = 1.1.0 =
+* Venues with address, how to get there, accessibility and a map loaded on request.
+* Artists and a video for each event, loaded only on click.
+* Quarterly repetition and moving dates: weekday of the month, nearest weekday and Easter.
+* Start a new series from a date without rewriting past sessions.
+* Holiday and celebration calendars, and your own local holidays.
+* Organisation details in the setup form; white or dark look.
 * Multi-day events shown properly, optional search and filters for visitors, date on event archives, category mapping when importing.
 * Photo and summary when an event is shared.
 * Managing people and acceptances moved to the Envelat Gestió add-on.
