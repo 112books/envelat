@@ -55,7 +55,7 @@ msgctxt "URL slug"
 msgid "space"
 msgstr "espai"
 
-#: includes/data.php:59 includes/import-tec.php:358
+#: includes/data.php:59 includes/import-tec.php:389 includes/import-tec.php:408
 msgid "Events"
 msgstr "Activitats"
 
@@ -87,7 +87,7 @@ msgstr "No s'ha trobat cap activitat."
 msgid "Event types"
 msgstr "Tipus d'activitat"
 
-#: includes/data.php:77 includes/editor.php:128
+#: includes/data.php:77 includes/editor.php:128 includes/visitor.php:33
 msgid "Event type"
 msgstr "Tipus d'activitat"
 
@@ -95,7 +95,7 @@ msgstr "Tipus d'activitat"
 msgid "Spaces"
 msgstr "Espais"
 
-#: includes/data.php:78
+#: includes/data.php:78 includes/visitor.php:34
 msgid "Space"
 msgstr "Espai"
 
@@ -269,7 +269,7 @@ msgstr "Tot el dia"
 msgid "Duplicate"
 msgstr "Duplica"
 
-#: includes/extras.php:151 includes/import-tec.php:329
+#: includes/extras.php:151 includes/import-tec.php:352
 #: includes/people-admin.php:133 includes/setup.php:77
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
@@ -279,52 +279,66 @@ msgid "Upcoming events"
 msgstr "Properes activitats"
 
 #. translators: %s: títol de l'activitat.
-#: includes/import-tec.php:105
+#: includes/import-tec.php:126
 #, php-format
 msgid "\"%s\" has no valid date and was not imported."
 msgstr "\"%s\" no té cap data vàlida i no s'ha importat."
 
-#: includes/import-tec.php:118
+#: includes/import-tec.php:139
 msgid "Organiser"
 msgstr "Organitza"
 
-#: includes/import-tec.php:215
+#: includes/import-tec.php:238
 msgid "An import is already running. Wait a moment and try again."
 msgstr "Ja hi ha una importació en marxa. Espereu un moment i torneu-ho a provar."
 
-#: includes/import-tec.php:339 includes/import-tec.php:380
+#: includes/import-tec.php:370 includes/import-tec.php:429
 msgid "Import from The Events Calendar"
 msgstr "Importa des de The Events Calendar"
 
 #. translators: 1: importades, 2: pendents.
-#: includes/import-tec.php:345
+#: includes/import-tec.php:376
 #, php-format
 msgid "Imported: %1$d. Still to import: %2$d."
 msgstr "Importades: %1$d. Pendents: %2$d."
 
-#: includes/import-tec.php:359
+#: includes/import-tec.php:390
 msgid "Venues"
 msgstr "Llocs"
 
-#: includes/import-tec.php:360
+#: includes/import-tec.php:391
 msgid "Organisers"
 msgstr "Organitzadors"
 
-#: includes/import-tec.php:361
+#: includes/import-tec.php:392 includes/import-tec.php:407
 msgid "Categories"
 msgstr "Categories"
 
-#: includes/import-tec.php:362
+#: includes/import-tec.php:393
 msgid "Events already imported"
 msgstr "Activitats ja importades"
 
-#: includes/import-tec.php:369
+#: includes/import-tec.php:400
 msgid ""
 "Nothing is deleted or changed in the original events. Make a backup of your "
 "site before importing. Each click imports up to 50 events."
 msgstr "No s'esborra ni es canvia res de les activitats originals. Feu una còpia de seguretat del web abans d'importar. Cada clic importa fins a 50 activitats."
 
-#: includes/import-tec.php:373 includes/import-tec.php:380
+#: includes/import-tec.php:407
+msgid ""
+"Each category becomes an event type. Give two the same name to merge them; "
+"leave one empty to drop it."
+msgstr "Cada categoria serà un tipus d'activitat. Amb el mateix nom es fusionen; si la deixeu buida, no s'importa."
+
+#: includes/import-tec.php:408
+msgid "Category"
+msgstr "Categoria"
+
+#: includes/import-tec.php:408
+msgid "Name of the type"
+msgstr "Nom del tipus"
+
+#: includes/import-tec.php:422 includes/import-tec.php:429
 msgid "Import"
 msgstr "Importa"
 
@@ -780,83 +794,105 @@ msgstr "Ajustos"
 msgid "Free"
 msgstr "Gratuït"
 
-#: includes/views.php:68
+#. translators: %s: últim dia.
+#: includes/views.php:54
+#, php-format
+msgid "Until %s"
+msgstr "Fins al %s"
+
+#: includes/views.php:73
 msgid "No events scheduled"
 msgstr "No hi ha cap activitat programada"
 
-#: includes/views.php:234
+#: includes/views.php:250
 msgid "Repeats weekly"
 msgstr "Es repeteix cada setmana"
 
-#: includes/views.php:235
+#: includes/views.php:251
 msgid "Repeats monthly"
 msgstr "Es repeteix cada mes"
 
-#: includes/views.php:236
+#: includes/views.php:252
 msgid "Repeats yearly"
 msgstr "Es repeteix cada any"
 
-#: includes/views.php:259
+#: includes/views.php:275
 msgid "When"
 msgstr "Quan"
 
-#: includes/views.php:264
+#: includes/views.php:280
 msgid "Where"
 msgstr "On"
 
-#: includes/views.php:267
+#: includes/views.php:283
 msgid "Price"
 msgstr "Preu"
 
-#: includes/views.php:280
+#: includes/views.php:296
 msgid "Add to my calendar"
 msgstr "Afegeix al meu calendari"
 
 #. translators: %s: nom del web extern.
-#: includes/views.php:300
+#: includes/views.php:316
 #, php-format
 msgid "Load video from %s"
 msgstr "Carrega el vídeo de %s"
 
-#: includes/views.php:346
+#: includes/views.php:362
 msgid "Events calendar"
 msgstr "Calendari d'activitats"
 
-#: includes/views.php:347
+#: includes/views.php:363
 msgid "Events list"
 msgstr "Llista d'activitats"
 
-#: includes/views.php:348
+#: includes/views.php:364
 msgid "Weather forecast"
 msgstr "Previsió del temps"
 
-#: includes/views.php:349
+#: includes/views.php:365
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr "Primer mes (AAAA-MM, buit per a l'actual)"
 
-#: includes/views.php:350
+#: includes/views.php:366
 msgid "Which events"
 msgstr "Quines activitats"
 
-#: includes/views.php:351
+#: includes/views.php:367
 msgid "Upcoming"
 msgstr "Properes"
 
-#: includes/views.php:352
+#: includes/views.php:368
 msgid "Past"
 msgstr "Passades"
 
-#: includes/views.php:353
+#: includes/views.php:369
 msgid "Event type (slug)"
 msgstr "Tipus d'activitat (identificador)"
 
-#: includes/views.php:354
+#: includes/views.php:370
 msgid "Space (slug)"
 msgstr "Espai (identificador)"
 
-#: includes/views.php:355
+#: includes/views.php:371
 msgid "How many"
 msgstr "Quantes"
+
+#: includes/views.php:372
+msgid "Search and filters for visitors"
+msgstr "Cercador i filtres per al visitant"
+
+#: includes/visitor.php:31
+msgid "Search"
+msgstr "Cerca"
+
+#: includes/visitor.php:41
+msgid "All"
+msgstr "Tots"
+
+#: includes/visitor.php:47
+msgid "Filter"
+msgstr "Filtra"
 
 #: includes/weather.php:53
 msgid "Clear"

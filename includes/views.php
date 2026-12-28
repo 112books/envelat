@@ -45,9 +45,14 @@ function envelat_items( array $events, array $anchors = array() ): string {
 			$anchor = ' id="envelat-' . esc_attr( $day ) . '" tabindex="-1"';
 			unset( $anchors[ $day ] );
 		}
-		$meta = array_filter(
+		// Si dura més d'un dia, el que importa és fins quan.
+		$lasts = substr( $event['start'], 0, 10 ) !== substr( $event['end'], 0, 10 );
+		$meta  = array_filter(
 			array(
-				envelat_date( 'D', $event['start'] ) . ' ' . envelat_time_label( $id, $event['start'] ),
+				$lasts
+					/* translators: %s: últim dia. */
+					? sprintf( __( 'Until %s', 'envelat' ), envelat_date( 'j F', $event['end'] ) )
+					: envelat_date( 'D', $event['start'] ) . ' ' . envelat_time_label( $id, $event['start'] ),
 				envelat_place( $id ),
 				envelat_price_label( $id ),
 			)
@@ -78,8 +83,9 @@ function envelat_list_view( $atts ): string {
 		array(
 			'when'  => 'upcoming',
 			'type'  => '',
-			'space' => '',
-			'limit' => 12,
+			'space'   => '',
+			'limit'   => 12,
+			'filters' => '',
 		),
 		$atts,
 		'envelat_list'
@@ -89,7 +95,9 @@ function envelat_list_view( $atts ): string {
 	$now   = current_datetime()->format( 'Y-m-d H:i' );
 	$today = substr( $now, 0, 10 );
 	$limit = min( 200, max( 1, (int) $atts['limit'] ) );
-	$args  = array(
+	$filters = 'yes' === $atts['filters'];
+	$asked   = $filters ? envelat_visitor_query() : array();
+	$args    = $asked + array(
 		'type'  => $atts['type'],
 		'space' => $atts['space'],
 		// Marge per a les d'avui, que després es reparteixen entre properes i passades.
@@ -99,7 +107,7 @@ function envelat_list_view( $atts ): string {
 
 	$events = array_filter( envelat_events( $args ), static fn( $event ) => ( $event['end'] < $now ) === $past );
 	$events = array_slice( $events, 0, $limit );
-	return '<div class="envelat">' . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . envelat_credit() . '</div>';
+	return '<div class="envelat">' . ( $filters ? envelat_filters_form() : '' ) . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . envelat_credit() . '</div>';
 }
 
 function envelat_month_of( string $value ): string {
@@ -112,7 +120,8 @@ function envelat_calendar_view( $atts ): string {
 		array(
 			'month' => '',
 			'type'  => '',
-			'space' => '',
+			'space'   => '',
+			'filters' => '',
 		),
 		$atts,
 		'envelat_calendar'
@@ -125,8 +134,10 @@ function envelat_calendar_view( $atts ): string {
 	$first = new DateTimeImmutable( "$month-01 00:00", new DateTimeZone( 'UTC' ) );
 	$last  = $first->format( 'Y-m-t' );
 
-	$events = envelat_events(
-		array(
+	$filters = 'yes' === $atts['filters'];
+	$asked   = $filters ? envelat_visitor_query() : array();
+	$events  = envelat_events(
+		$asked + array(
 			'from'  => "$month-01",
 			'to'    => $last,
 			'type'  => $atts['type'],
@@ -151,7 +162,7 @@ function envelat_calendar_view( $atts ): string {
 		return '<a class="' . $class . '" href="' . esc_url( add_query_arg( 'envelat_month', $to->format( 'Y-m' ) ) ) . '">' . esc_html( sprintf( $format, $name ) ) . '</a>';
 	};
 
-	$out  = '<div class="envelat envelat-calendar"><div class="envelat-nav">' . $link( $first->modify( '-1 month' ), 'envelat-prev', '‹ %s' );
+	$out  = '<div class="envelat envelat-calendar">' . ( $filters ? envelat_filters_form() : '' ) . '<div class="envelat-nav">' . $link( $first->modify( '-1 month' ), 'envelat-prev', '‹ %s' );
 	$out .= '<span class="envelat-title" aria-hidden="true">' . esc_html( $title ) . '</span>';
 	$out .= $link( $first->modify( '+1 month' ), 'envelat-next', '%s ›' ) . '</div>';
 
@@ -187,8 +198,11 @@ function envelat_calendar_view( $atts ): string {
 		$out .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $date ) . '">' . $n . '</a>';
 		foreach ( $days[ $date ] as $event ) {
 			list( , $color ) = envelat_type_of( $event['id'] );
-			$out            .= '<a class="envelat-event" style="--envelat-c:' . esc_attr( $color ) . '" href="' . esc_url( get_permalink( $event['id'] ) ) . '"><b>';
-			$out            .= esc_html( envelat_time_label( $event['id'], $event['start'] ) ) . '</b> <span>' . esc_html( get_post_field( 'post_title', $event['id'] ) ) . '</span></a>';
+			// Els dies següents d'una activitat llarga només en recorden el nom.
+			$later = substr( $event['start'], 0, 10 ) < $date;
+			$out  .= '<a class="envelat-event' . ( $later ? ' envelat-cont' : '' ) . '" style="--envelat-c:' . esc_attr( $color ) . '" href="' . esc_url( get_permalink( $event['id'] ) ) . '">';
+			$out  .= $later ? '' : '<b>' . esc_html( envelat_time_label( $event['id'], $event['start'] ) ) . '</b> ';
+			$out  .= '<span>' . esc_html( get_post_field( 'post_title', $event['id'] ) ) . '</span></a>';
 		}
 		$out .= '</td>';
 	}
@@ -203,7 +217,9 @@ function envelat_calendar_view( $atts ): string {
 		foreach ( $of_day as $i => $event ) {
 			$shown = max( substr( $event['start'], 0, 10 ), "$month-01" );
 			if ( $shown === $date ) {
-				$items .= envelat_items( array( $event ), 0 === $i ? array( substr( $event['start'], 0, 10 ) => true ) : array() );
+				// L'ancla és la del dia del calendari, encara que l'activitat comencés el mes anterior.
+				$entry  = envelat_items( array( $event ) );
+				$items .= 0 === $i ? preg_replace( '/<li /', '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" ', $entry, 1 ) : $entry;
 			} elseif ( 0 === $i ) {
 				$items .= '<li id="envelat-' . esc_attr( $date ) . '" tabindex="-1" class="envelat-still">' . esc_html( envelat_date( 'j F', "$date 12:00" ) . ': ' . get_post_field( 'post_title', $event['id'] ) ) . '</li>';
 			}
@@ -353,6 +369,7 @@ function envelat_register_views(): void {
 			'type'     => __( 'Event type (slug)', 'envelat' ),
 			'space'    => __( 'Space (slug)', 'envelat' ),
 			'limit'    => __( 'How many', 'envelat' ),
+			'filters'  => __( 'Search and filters for visitors', 'envelat' ),
 		)
 	);
 
@@ -369,7 +386,8 @@ function envelat_register_views(): void {
 			array(
 				'month' => $string( '' ),
 				'type'  => $string( '' ),
-				'space' => $string( '' ),
+				'space'   => $string( '' ),
+				'filters' => $string( '' ),
 			),
 		),
 		'list'     => array(
@@ -378,7 +396,8 @@ function envelat_register_views(): void {
 				'when'  => $string( 'upcoming' ),
 				'type'  => $string( '' ),
 				'space' => $string( '' ),
-				'limit' => array(
+				'filters' => $string( '' ),
+				'limit'   => array(
 					'type'    => 'number',
 					'default' => 12,
 				),

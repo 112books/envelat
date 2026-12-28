@@ -23,13 +23,18 @@
 		return el(C.TextControl, { key: key, label: t[key], value: attributes[key] || '', onChange: function (v) { var o = {}; o[key] = v; set(o); } });
 	}
 
+	function toggle(a, set) {
+		return el(C.ToggleControl, { key: 'filters', label: t.filters, checked: a.filters === 'yes', onChange: function (v) { set({ filters: v ? 'yes' : '' }); } });
+	}
+
 	register('weather', t.weather, function () { return []; });
-	register('calendar', t.calendar, function (a, set) { return [text('month', a, set), text('type', a, set), text('space', a, set)]; });
+	register('calendar', t.calendar, function (a, set) { return [text('month', a, set), text('type', a, set), text('space', a, set), toggle(a, set)]; });
 	register('list', t.list, function (a, set) {
 		return [
 			el(C.SelectControl, { key: 'when', label: t.when, value: a.when, options: [{ value: 'upcoming', label: t.upcoming }, { value: 'past', label: t.past }], onChange: function (v) { set({ when: v }); } }),
 			text('type', a, set),
 			text('space', a, set),
+			toggle(a, set),
 			el(C.RangeControl, { key: 'limit', label: t.limit, min: 1, max: 50, value: a.limit, onChange: function (v) { set({ limit: v }); } })
 		];
 	});

@@ -186,7 +186,7 @@ function envelat_meta_box( WP_Post $post ): void {
 
 	echo '<p><label>' . esc_html__( 'Conditions for the people in this event (empty uses the general ones)', 'envelat' ) . '<br><textarea name="envelat[terms]" rows="3" class="large-text">' . esc_textarea( $get( 'envelat_terms' ) ) . '</textarea></label></p>';
 
-	echo '<fieldset><legend><strong>' . esc_html__( 'Repeats', 'envelat' ) . '</strong></legend>';
+	echo '<details class="envelat-repeat"' . ( empty( $repeat['freq'] ) ? '' : ' open' ) . '><summary style="cursor:pointer;margin:0 0 .5em"><strong>' . esc_html__( 'Repeats', 'envelat' ) . '</strong></summary><fieldset><legend class="screen-reader-text">' . esc_html__( 'Repeats', 'envelat' ) . '</legend>';
 	envelat_select(
 		__( 'Frequency', 'envelat' ),
 		'envelat[repeat][freq]',
@@ -215,7 +215,7 @@ function envelat_meta_box( WP_Post $post ): void {
 		envelat_field( __( 'New end', 'envelat' ), "envelat[repeat][except][$i][end]", $end, 'datetime-local' );
 		echo '</div>';
 	}
-	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p></fieldset>';
+	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p></fieldset></details>';
 
 	echo '<fieldset><legend><strong>' . esc_html__( 'Links', 'envelat' ) . '</strong></legend>';
 	$links   = (array) ( get_post_meta( $post->ID, 'envelat_links', true ) ?: array() );

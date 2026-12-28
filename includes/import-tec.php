@@ -55,6 +55,27 @@ function envelat_import_preview(): array {
 	);
 }
 
+/** Categories d'origen i quantes activitats té cadascuna. */
+function envelat_import_categories(): array {
+	global $wpdb;
+	$rows = $wpdb->get_results( "SELECT t.name, COUNT(tr.object_id) AS n FROM {$wpdb->terms} t JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = t.term_id LEFT JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = tt.term_taxonomy_id WHERE tt.taxonomy = 'tribe_events_cat' GROUP BY t.term_id, t.name ORDER BY t.name" );
+	$out  = array();
+	foreach ( $rows as $row ) {
+		$name         = html_entity_decode( $row->name, ENT_QUOTES, 'UTF-8' );
+		$out[ $name ] = (int) $row->n;
+	}
+	return $out;
+}
+
+/** Nom que tindrà cada categoria. El mateix nom les fusiona; buit, no s'importa. */
+function envelat_import_save_map( array $map ): void {
+	$clean = array();
+	foreach ( $map as $from => $to ) {
+		$clean[ (string) $from ] = sanitize_text_field( is_string( $to ) ? $to : '' );
+	}
+	update_option( 'envelat_import_map', $clean, false );
+}
+
 /** Treu els blocs de l'extensió d'origen, a qualsevol nivell. */
 function envelat_strip_tribe_blocks( array $blocks ): array {
 	$kept = array();
@@ -189,9 +210,11 @@ function envelat_import_one( string $key, array $unit ): string {
 			$source->ID
 		)
 	);
-	$types      = array();
+	$types = array();
+	$map   = (array) get_option( 'envelat_import_map', array() );
 	foreach ( $categories as $category ) {
-		$type = envelat_ensure_term( html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ), 'envelat_type' );
+		$name = html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' );
+		$type = envelat_ensure_term( (string) ( $map[ $name ] ?? $name ), 'envelat_type' );
 		if ( $type ) {
 			add_term_meta( $type, 'envelat_old_slug', $category->slug, true );
 		}
@@ -329,6 +352,14 @@ function envelat_handle_import(): void {
 		wp_die( esc_html__( 'You are not allowed to do this.', 'envelat' ), 403 );
 	}
 	check_admin_referer( 'envelat_import' );
+	if ( isset( $_POST['category'] ) ) {
+		// Els noms d'origen viatgen en una llista a part: com a claus, PHP els deformaria.
+		$from = (array) wp_unslash( $_POST['category_from'] ?? array() ); // phpcs:ignore WordPress.Security
+		$to   = (array) wp_unslash( $_POST['category'] ); // phpcs:ignore WordPress.Security
+		if ( count( $from ) === count( $to ) ) {
+			envelat_import_save_map( array_combine( $from, $to ) );
+		}
+	}
 	set_transient( 'envelat_import_result', envelat_import_run(), HOUR_IN_SECONDS );
 	wp_safe_redirect( admin_url( 'edit.php?post_type=envelat_event&page=envelat-import&done=1' ) );
 	exit;
@@ -370,6 +401,24 @@ function envelat_import_page(): void {
 	if ( $preview['events'] > $preview['already'] ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="envelat_import">';
 		wp_nonce_field( 'envelat_import' );
+		$categories = envelat_import_categories();
+		if ( $categories ) {
+			$map = (array) get_option( 'envelat_import_map', array() );
+			echo '<h2>' . esc_html__( 'Categories', 'envelat' ) . '</h2><p>' . esc_html__( 'Each category becomes an event type. Give two the same name to merge them; leave one empty to drop it.', 'envelat' ) . '</p>';
+			echo '<table class="widefat striped" style="max-width:40em"><thead><tr><th>' . esc_html__( 'Category', 'envelat' ) . '</th><th>' . esc_html__( 'Events', 'envelat' ) . '</th><th>' . esc_html__( 'Name of the type', 'envelat' ) . '</th></tr></thead><tbody>';
+			$i = 0;
+			foreach ( $categories as $name => $count ) {
+				printf(
+					'<tr><td><label for="envelat-cat-%1$d">%2$s</label><input type="hidden" name="category_from[%1$d]" value="%3$s"></td><td>%4$d</td><td><input type="text" id="envelat-cat-%1$d" name="category[%1$d]" value="%5$s"></td></tr>',
+					(int) $i++,
+					esc_html( $name ),
+					esc_attr( $name ),
+					(int) $count,
+					esc_attr( (string) ( $map[ $name ] ?? $name ) )
+				);
+			}
+			echo '</tbody></table>';
+		}
 		submit_button( __( 'Import', 'envelat' ) );
 		echo '</form>';
 	}
