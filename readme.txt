@@ -53,10 +53,11 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Quarterly repetition and moving dates: weekday of the month, nearest weekday and Easter.
 * Start a new series from a date without rewriting past sessions.
 * Four ways to show event lists (list, two columns, animated cards, carousel); visitors can switch.
-* Add to Google, Outlook or Apple calendars, share buttons without third party scripts, iCal subscription, RSS and CSV export.
+* One "add to my calendar" button (.ics) and icon-only share buttons without third party scripts, iCal subscription, RSS and CSV export.
 * Click hooks for your analytics software (GoatCounter or any other).
 * Add .ics calendars by address or file, painted apart from the events.
 * Choose the first day of the week in the calendar.
+* Wheelchair access level per venue, which each event can override.
 * A compact, single-row search and filter bar.
 * A one-line weather strip for the footer: `[envelat_weather view="bar"]`.
 * The list block lets you choose the view and whether visitors can change it.

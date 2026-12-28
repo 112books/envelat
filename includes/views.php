@@ -417,6 +417,10 @@ function envelat_single_data( int $post_id ): string {
 	if ( $place ) {
 		$out .= '<dt>' . esc_html__( 'Where', 'envelat' ) . '</dt><dd>' . esc_html( $place ) . '</dd>';
 	}
+	$access = envelat_access_level( $post_id );
+	if ( $access ) {
+		$out .= '<dt>' . esc_html__( 'Accessibility', 'envelat' ) . '</dt><dd class="envelat-access envelat-access-' . esc_attr( $access ) . '">' . envelat_icon( 'access' ) . ' ' . esc_html( envelat_access_levels()[ $access ] ) . '</dd>';
+	}
 	$price = envelat_price_label( $post_id );
 	$out  .= $price ? '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( $price ) . '</dd>' : '';
 	$artists = envelat_artists_html( $post_id );

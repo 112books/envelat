@@ -46,24 +46,17 @@ class ReachTest extends Envelat_TestCase {
 		$this->assertMatchesRegularExpression( '/data-envelat-next[^>]*>(?:(?!<\/li>).)*Seguent/s', $html );
 	}
 
-	public function test_calendar_links_carry_the_right_times(): void {
-		update_option( 'timezone_string', 'Europe/Madrid' );
-		$id    = $this->event( array( 'envelat_start' => '2030-01-09 19:00', 'envelat_end' => '2030-01-09 21:00', 'envelat_until' => '2030-01-09 21:00' ), array( 'post_title' => 'Concert & ball' ) );
-		$links = envelat_calendar_links( $id );
-		$this->assertStringContainsString( 'dates=20300109T180000Z%2F20300109T200000Z', $links['google'] );
-		$this->assertStringContainsString( 'text=Concert%20%26%20ball', $links['google'] );
-		$this->assertStringContainsString( 'startdt=2030-01-09T18%3A00%3A00Z', $links['outlook'] );
-		$this->assertStringContainsString( 'feed=envelat-ical', $links['ics'] );
-		update_post_meta( $id, 'envelat_all_day', '1' );
-		$this->assertStringContainsString( 'dates=20300109%2F20300110', envelat_calendar_links( $id )['google'] );
-	}
-
 	public function test_the_event_page_offers_sharing_and_tracking_hooks(): void {
 		$id   = $this->at( '+2 days', 'Concert' );
 		$html = envelat_single_data( $id );
-		foreach ( array( 'calendar.google.com', 'outlook.live.com', 'wa.me', 't.me/share', 'mailto:', 'data-envelat-copy', 'data-envelat-track="share-whatsapp"', 'data-goatcounter-click="envelat/', "data-envelat-event=\"$id\"" ) as $piece ) {
+		foreach ( array( 'feed=envelat-ical&#038;event=', 'wa.me', 't.me/share', 'mailto:', 'data-envelat-copy', 'data-envelat-track="share-whatsapp"', 'data-goatcounter-click="envelat/', "data-envelat-event=\"$id\"" ) as $piece ) {
 			$this->assertStringContainsString( $piece, $html, $piece );
 		}
+		// Només icones, sense noms d'empreses de calendari.
+		foreach ( array( 'Google', 'Outlook', 'Apple' ) as $brand ) {
+			$this->assertStringNotContainsString( $brand, $html );
+		}
+		$this->assertStringContainsString( 'title="Add to my calendar (.ics)"', $html );
 		// Cap guió de tercers: només enllaços.
 		$this->assertStringNotContainsString( '<script src', $html );
 	}

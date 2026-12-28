@@ -59,6 +59,8 @@ function envelat_save_fields( int $post_id, array $input ): void {
 
 	$set( 'envelat_venue_text', sanitize_text_field( $input['venue_text'] ?? '' ) );
 	$set( 'envelat_price', sanitize_text_field( $input['price'] ?? '' ) );
+	$level = (string) ( $input['access_level'] ?? '' );
+	$set( 'envelat_access_level', array_key_exists( $level, envelat_access_levels() ) ? $level : '' );
 	$set( 'envelat_terms', sanitize_textarea_field( $input['terms'] ?? '' ) );
 
 	$links = array();
@@ -213,6 +215,7 @@ function envelat_meta_box( WP_Post $post ): void {
 	echo '</p><p>';
 	envelat_field( __( 'External venue (if it is not one of your spaces)', 'envelat' ), 'envelat[venue_text]', $get( 'envelat_venue_text' ), 'text', 'id="envelat-venue" class="regular-text"' );
 	envelat_field( __( 'Price (empty means free)', 'envelat' ), 'envelat[price]', $get( 'envelat_price' ) );
+	envelat_select( __( 'Wheelchair access', 'envelat' ), 'envelat[access_level]', array( '' => __( 'The one of the venue', 'envelat' ) ) + envelat_access_levels(), $get( 'envelat_access_level' ) );
 	echo '</p>';
 
 	echo '<p><label>' . esc_html__( 'Conditions for the people in this event (empty uses the general ones)', 'envelat' ) . '<br><textarea name="envelat[terms]" rows="3" class="large-text">' . esc_textarea( $get( 'envelat_terms' ) ) . '</textarea></label></p>';

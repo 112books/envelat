@@ -92,6 +92,15 @@ function envelat_schema_script( int $post_id ): string {
 			);
 		}
 	}
+	// Només s'afirma quan és clar: accessible o no.
+	$access = envelat_access_level( $post_id );
+	if ( isset( $data['location'] ) && ( 'full' === $access || 'none' === $access ) ) {
+		$data['location']['amenityFeature'] = array(
+			'@type' => 'LocationFeatureSpecification',
+			'name'  => 'Wheelchair accessible',
+			'value' => 'full' === $access,
+		);
+	}
 	foreach ( (array) ( get_post_meta( $post_id, 'envelat_artists', true ) ?: array() ) as $artist ) {
 		$data['performer'][] = array_filter(
 			array(

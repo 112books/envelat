@@ -35,12 +35,32 @@ function envelat_venue_fields(): array {
 		'lat'        => __( 'Latitude', 'envelat' ),
 		'lon'        => __( 'Longitude', 'envelat' ),
 		'directions' => __( 'How to get there', 'envelat' ),
-		'access'     => __( 'Accessibility', 'envelat' ),
+		'access_level' => __( 'Wheelchair access', 'envelat' ),
+		'access'     => __( 'Accessibility details', 'envelat' ),
 		'capacity'   => __( 'Capacity', 'envelat' ),
 		'town'       => __( 'Town, as in the official list', 'envelat' ),
 		'region'     => __( 'Region code (Catalonia: ES-CT)', 'envelat' ),
 		'country'    => __( 'Country (two letters)', 'envelat' ),
 	);
+}
+
+/** @return array<string,string> nivell d'accés amb cadira de rodes o mobilitat reduïda. */
+function envelat_access_levels(): array {
+	return array(
+		'full'    => __( 'Wheelchair accessible', 'envelat' ),
+		'partial' => __( 'Accessible with help', 'envelat' ),
+		'none'    => __( 'Not wheelchair accessible', 'envelat' ),
+	);
+}
+
+/** El de l'activitat i, si no en diu cap, el de la seva seu. '' si no consta. */
+function envelat_access_level( int $post_id ): string {
+	$level = (string) get_post_meta( $post_id, 'envelat_access_level', true );
+	if ( '' === $level ) {
+		$venue = envelat_event_venue( $post_id );
+		$level = $venue ? (string) get_post_meta( $venue, 'envelat_access_level', true ) : '';
+	}
+	return array_key_exists( $level, envelat_access_levels() ) ? $level : '';
 }
 
 /** Desa només els camps que arriben. */
@@ -53,6 +73,8 @@ function envelat_save_venue( int $id, array $input ): void {
 			$value = envelat_clean_coordinate( $value, 'lat' === $key ? 90 : 180 );
 		} elseif ( 'directions' === $key || 'access' === $key ) {
 			$value = sanitize_textarea_field( (string) $value );
+		} elseif ( 'access_level' === $key ) {
+			$value = array_key_exists( (string) $value, envelat_access_levels() ) ? (string) $value : '';
 		} else {
 			$value = sanitize_text_field( (string) $value );
 		}
@@ -126,7 +148,13 @@ function envelat_venue_meta_box( WP_Post $post ): void {
 	foreach ( envelat_venue_fields() as $key => $label ) {
 		$value = (string) get_post_meta( $post->ID, "envelat_$key", true );
 		echo '<p><label for="envelat-venue-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label><br>';
-		if ( 'directions' === $key || 'access' === $key ) {
+		if ( 'access_level' === $key ) {
+			echo '<select id="envelat-venue-access_level" name="envelat_venue[access_level]">';
+			foreach ( array( '' => __( 'Not stated', 'envelat' ) ) + envelat_access_levels() as $option => $text ) {
+				echo '<option value="' . esc_attr( $option ) . '"' . selected( $value, $option, false ) . '>' . esc_html( $text ) . '</option>';
+			}
+			echo '</select></p>';
+		} elseif ( 'directions' === $key || 'access' === $key ) {
 			echo '<textarea id="envelat-venue-' . esc_attr( $key ) . '" name="envelat_venue[' . esc_attr( $key ) . ']" rows="3" class="large-text">' . esc_textarea( $value ) . '</textarea></p>';
 		} else {
 			echo '<input type="text" id="envelat-venue-' . esc_attr( $key ) . '" name="envelat_venue[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '" class="regular-text"></p>';

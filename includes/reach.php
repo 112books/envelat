@@ -18,6 +18,7 @@ function envelat_track( string $action, int $post_id ): string {
 /** Icones pròpies, dibuixades aquí: cap logotip de tercers. */
 function envelat_icon( string $name ): string {
 	$paths = array(
+		'access'   => '<path d="M11 4.5h.01M10 8v7h6l3 5M10 11h5M8 12.5a5 5 0 1 0 6.5 6.5"/>',
 		'search'   => '<path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21"/>',
 		'calendar' => '<path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/>',
 		'share'    => '<path d="M12 4v11M8 8l4-4 4 4M5 13v7h14v-7"/>',
@@ -31,64 +32,25 @@ function envelat_icon( string $name ): string {
 	return '<svg class="envelat-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 }
 
-/** La propera data d'una activitat (o la seva, si ja ha passat). */
-function envelat_next_dates( int $post_id ): array {
-	$start  = (string) get_post_meta( $post_id, 'envelat_start', true );
-	$end    = (string) get_post_meta( $post_id, 'envelat_end', true ) ?: $start;
-	$repeat = (array) ( get_post_meta( $post_id, 'envelat_repeat', true ) ?: array() );
-	if ( $start && ! empty( $repeat['freq'] ) ) {
-		$next = envelat_occurrences( $start, $end, $repeat, current_datetime()->format( 'Y-m-d' ), '9999-12-31', 1 );
-		if ( $next ) {
-			return array( $next[0]['start'], $next[0]['end'] );
-		}
-	}
-	return array( $start, $end );
-}
-
-/** @return array{google:string,outlook:string,ics:string} */
-function envelat_calendar_links( int $post_id ): array {
-	list( $start, $end ) = envelat_next_dates( $post_id );
-	$title = html_entity_decode( get_the_title( $post_id ), ENT_QUOTES, 'UTF-8' );
-	$place = envelat_place( $post_id );
-	$url   = (string) get_permalink( $post_id );
-	if ( get_post_meta( $post_id, 'envelat_all_day', true ) ) {
-		$after   = ( new DateTimeImmutable( substr( $end, 0, 10 ), new DateTimeZone( 'UTC' ) ) )->modify( '+1 day' );
-		$dates   = str_replace( '-', '', substr( $start, 0, 10 ) ) . '/' . $after->format( 'Ymd' );
-		$outlook = array( 'allday' => 'true', 'startdt' => substr( $start, 0, 10 ), 'enddt' => $after->format( 'Y-m-d' ) );
-	} else {
-		$dates   = envelat_ical_time( $start ) . '/' . envelat_ical_time( $end );
-		$utc     = static fn( $local ) => ( new DateTimeImmutable( $local, wp_timezone() ) )->setTimezone( new DateTimeZone( 'UTC' ) )->format( 'Y-m-d\TH:i:s\Z' );
-		$outlook = array( 'startdt' => $utc( $start ), 'enddt' => $utc( $end ) );
-	}
-	$encode = static fn( array $args ) => http_build_query( $args, '', '&', PHP_QUERY_RFC3986 );
-	return array(
-		'google'  => 'https://calendar.google.com/calendar/render?' . $encode( array( 'action' => 'TEMPLATE', 'text' => $title, 'dates' => $dates, 'details' => $url, 'location' => $place ) ),
-		'outlook' => 'https://outlook.live.com/calendar/0/deeplink/compose?' . $encode( array( 'path' => '/calendar/action/compose', 'rru' => 'addevent', 'subject' => $title, 'body' => $url, 'location' => $place ) + $outlook ),
-		'ics'     => home_url( "/?feed=envelat-ical&event=$post_id" ),
-	);
-}
-
 /** Els botons d'afegir al calendari i de compartir de la pàgina d'una activitat. */
 function envelat_reach_html( int $post_id, bool $upcoming ): string {
 	$url   = (string) get_permalink( $post_id );
 	$title = html_entity_decode( get_the_title( $post_id ), ENT_QUOTES, 'UTF-8' );
 	$out   = '';
 	$item  = static function ( string $href, string $icon, string $text, string $action ) use ( $post_id ) {
-		return '<a href="' . esc_url( $href, array( 'http', 'https', 'mailto' ) ) . '" rel="noopener"' . ( str_starts_with( $href, home_url() ) || str_starts_with( $href, 'mailto:' ) ? '' : ' target="_blank"' ) . envelat_track( $action, $post_id ) . '>' . envelat_icon( $icon ) . '<span>' . esc_html( $text ) . '</span></a>';
+		return '<a href="' . esc_url( $href, array( 'http', 'https', 'mailto' ) ) . '" rel="noopener"' . ( str_starts_with( $href, home_url() ) || str_starts_with( $href, 'mailto:' ) ? '' : ' target="_blank"' ) . envelat_track( $action, $post_id ) . ' class="envelat-ico" title="' . esc_attr( $text ) . '">' . envelat_icon( $icon ) . '<span class="envelat-sr">' . esc_html( $text ) . '</span></a>';
 	};
 	if ( $upcoming ) {
-		$links = envelat_calendar_links( $post_id );
-		$out  .= '<div class="envelat-row"><strong>' . esc_html__( 'Add to my calendar', 'envelat' ) . '</strong>'
-			. $item( $links['google'], 'calendar', 'Google', 'calendar-google' )
-			. $item( $links['outlook'], 'calendar', 'Outlook', 'calendar-outlook' )
-			. $item( $links['ics'], 'download', __( 'Apple and others (.ics)', 'envelat' ), 'calendar-ics' )
+		// Un sol fitxer .ics que entenen tots els calendaris: sense noms ni enllaços d'empreses.
+		$out .= '<div class="envelat-row"><strong>' . esc_html__( 'Add to my calendar', 'envelat' ) . '</strong>'
+			. $item( home_url( "/?feed=envelat-ical&event=$post_id" ), 'calendar', __( 'Add to my calendar', 'envelat' ) . ' (.ics)', 'calendar-ics' )
 			. '</div>';
 	}
 	$out .= '<div class="envelat-row"><strong>' . esc_html__( 'Share', 'envelat' ) . '</strong>'
 		. $item( 'https://wa.me/?text=' . rawurlencode( "$title $url" ), 'message', 'WhatsApp', 'share-whatsapp' )
 		. $item( 'https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $title ), 'send', 'Telegram', 'share-telegram' )
 		. $item( 'mailto:?subject=' . rawurlencode( $title ) . '&body=' . rawurlencode( $url ), 'mail', __( 'Email', 'envelat' ), 'share-email' )
-		. '<button type="button" data-envelat-copy="' . esc_url( $url ) . '" data-done="' . esc_attr__( 'Link copied', 'envelat' ) . '"' . envelat_track( 'share-copy', $post_id ) . '>' . envelat_icon( 'link' ) . '<span>' . esc_html__( 'Copy link', 'envelat' ) . '</span></button>'
+		. '<button type="button" class="envelat-ico" title="' . esc_attr__( 'Copy link', 'envelat' ) . '" data-envelat-copy="' . esc_url( $url ) . '" data-done="' . esc_attr__( 'Link copied', 'envelat' ) . '"' . envelat_track( 'share-copy', $post_id ) . '>' . envelat_icon( 'link' ) . '<span class="envelat-sr">' . esc_html__( 'Copy link', 'envelat' ) . '</span></button>'
 		. '</div>';
 	return $out;
 }

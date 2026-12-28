@@ -67,6 +67,8 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 .envelat-row strong { min-width: 11em; font-weight: 600; }
 .envelat .envelat-row a, .envelat .envelat-row button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; font: inherit; cursor: pointer; text-decoration: none; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
 .envelat .envelat-row a:hover, .envelat .envelat-row button:hover { border-color: currentColor; }
+.envelat .envelat-row .envelat-ico { justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; }
+.envelat-access .envelat-icon { vertical-align: -3px; }
 .envelat-subscribe { margin-top: 24px; }
 .envelat-switch { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 16px; }
 .envelat .envelat-switch button { font: inherit; font-size: .85em; min-height: 40px; padding: 6px 14px; cursor: pointer; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); margin-right: -1px; }

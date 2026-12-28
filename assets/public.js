@@ -88,8 +88,12 @@ document.addEventListener('click', function (e) {
 		if (copy && navigator.clipboard) {
 			navigator.clipboard.writeText(copy.dataset.envelatCopy).then(function () {
 				var label = copy.querySelector('span');
-				label.textContent = copy.dataset.done;
+				var name = copy.title;
 				label.setAttribute('role', 'status');
+				label.textContent = copy.dataset.done;
+				// El botó només té icona: l'avís es veu una estona.
+				label.classList.remove('envelat-sr');
+				setTimeout(function () { label.textContent = name; label.classList.add('envelat-sr'); }, 2500);
 			});
 		}
 		var tracked = e.target.closest('[data-envelat-track]');
