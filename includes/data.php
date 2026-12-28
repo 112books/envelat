@@ -118,6 +118,7 @@ function envelat_register_data(): void {
 		'envelat_price'      => 'string',
 		'envelat_links'      => 'array',
 		'envelat_artists'    => 'array',
+		'envelat_video'      => 'string',
 		'envelat_repeat'     => 'object',
 	);
 	foreach ( $fields as $key => $type ) {

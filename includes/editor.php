@@ -73,6 +73,10 @@ function envelat_save_fields( int $post_id, array $input ): void {
 		}
 	}
 	$set( 'envelat_links', $links );
+	if ( isset( $input['video'] ) ) {
+		$video = esc_url_raw( trim( (string) $input['video'] ), array( 'http', 'https' ) );
+		$set( 'envelat_video', envelat_video_player( $video ) ? $video : '' );
+	}
 	// Sense la clau (edició ràpida, importador) no es toquen.
 	if ( isset( $input['artists'] ) ) {
 		$artists = array();
@@ -244,6 +248,10 @@ function envelat_meta_box( WP_Post $post ): void {
 		echo '</div>';
 	}
 	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p></fieldset></details>';
+
+	echo '<p>';
+	envelat_field( __( 'Video: a taste of the show (YouTube or Vimeo address)', 'envelat' ), 'envelat[video]', $get( 'envelat_video' ), 'url', 'class="large-text"' );
+	echo '</p>';
 
 	echo '<fieldset><legend><strong>' . esc_html__( 'Artists or companies', 'envelat' ) . '</strong></legend>';
 	$artists   = (array) ( get_post_meta( $post->ID, 'envelat_artists', true ) ?: array() );

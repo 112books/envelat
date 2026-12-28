@@ -18,6 +18,7 @@ Envelat publishes the agenda of an organisation that runs activities in its own 
 * Weekly, monthly and yearly repetition, with exceptions.
 * Monthly calendar, upcoming and past lists, as blocks or shortcodes: `[envelat_calendar]`, `[envelat_list]`, `[envelat_weather]`.
 * RSS feed (`?feed=envelat-rss`) and subscribable iCal calendar (`?feed=envelat-ical`), also by `type` or `space`.
+* A YouTube or Vimeo video per event, loaded only when the visitor clicks.
 * Shares with the main photo, and describes events for search engines.
 * External videos only load when the visitor clicks.
 * No ads, no locked features, no tracking, no public credit unless you turn it on.

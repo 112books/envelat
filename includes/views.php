@@ -371,7 +371,40 @@ function envelat_single_data( int $post_id ): string {
 		}
 		$out .= '</p>';
 	}
-	return $out . envelat_venue_box( $post_id ) . '</div>';
+	return $out . envelat_video_html( $post_id ) . envelat_venue_box( $post_id ) . '</div>';
+}
+
+/** L'adreça del reproductor d'un vídeo de YouTube o Vimeo, sense galetes de seguiment; '' si no ho és. */
+function envelat_video_player( string $url ): string {
+	$parts = wp_parse_url( trim( $url ) );
+	if ( ! in_array( $parts['scheme'] ?? '', array( 'http', 'https' ), true ) ) {
+		return '';
+	}
+	$host = preg_replace( '/^(www|m)\./', '', strtolower( $parts['host'] ?? '' ) );
+	$path = trim( $parts['path'] ?? '', '/' );
+	parse_str( $parts['query'] ?? '', $query );
+	$id = '';
+	if ( 'youtu.be' === $host ) {
+		$id = $path;
+	} elseif ( in_array( $host, array( 'youtube.com', 'youtube-nocookie.com' ), true ) ) {
+		$id = 'watch' === $path ? (string) ( is_string( $query['v'] ?? null ) ? $query['v'] : '' ) : (string) preg_replace( '#^(embed|shorts|live)/#', '', $path );
+	} elseif ( in_array( $host, array( 'vimeo.com', 'player.vimeo.com' ), true ) && preg_match( '#^(?:video/)?(\d+)(?:/([0-9a-f]+))?$#', $path, $match ) ) {
+		// El segon tros és la clau dels vídeos no llistats.
+		$key = $match[2] ?? ( is_string( $query['h'] ?? null ) && ctype_xdigit( $query['h'] ) ? $query['h'] : '' );
+		return "https://player.vimeo.com/video/{$match[1]}?dnt=1" . ( $key ? "&h=$key" : '' );
+	}
+	return preg_match( '/^[A-Za-z0-9_-]{11}$/', $id ) ? "https://www.youtube-nocookie.com/embed/$id" : '';
+}
+
+/** El vídeo d'una activitat, com a botó: no es carrega fins que es clica. */
+function envelat_video_html( int $post_id ): string {
+	$player = envelat_video_player( (string) get_post_meta( $post_id, 'envelat_video', true ) );
+	if ( ! $player ) {
+		return '';
+	}
+	/* translators: %s: títol de l'activitat. */
+	$title = sprintf( __( 'Video: %s', 'envelat' ), get_post_field( 'post_title', $post_id ) );
+	return envelat_video_facade( '<iframe src="' . esc_url( $player ) . '" title="' . esc_attr( $title ) . '" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>' );
 }
 
 /** Canvia els marcs externs per un botó: no es carrega res fins que es clica. */
