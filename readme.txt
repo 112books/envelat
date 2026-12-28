@@ -39,6 +39,8 @@ Maps: the map of a venue is loaded from openstreetmap.org only when the visitor 
 
 The weather forecast is off by default. Only if you turn it on and give coordinates, your server asks Open-Meteo (api.open-meteo.com) for the forecast, sending the latitude and longitude of your venue. No visitor data is sent. The free Open-Meteo service is only for non-commercial use: [terms](https://open-meteo.com/en/terms) and [privacy policy](https://open-meteo.com/en/terms#privacy).
 
+Videos: if an event has a YouTube or Vimeo address, the player is loaded from youtube-nocookie.com or player.vimeo.com only when the visitor clicks it. [YouTube privacy](https://policies.google.com/privacy), [Vimeo privacy](https://vimeo.com/privacy).
+
 == Frequently Asked Questions ==
 
 = Is data deleted when I remove the plugin? =
