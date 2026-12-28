@@ -17,7 +17,7 @@ function envelat_clean_date( $value ): string {
 
 function envelat_clean_repeat( array $input ): array {
 	$freq = $input['freq'] ?? '';
-	if ( ! in_array( $freq, array( 'weekly', 'monthly', 'yearly' ), true ) ) {
+	if ( ! in_array( $freq, array( 'weekly', 'monthly', 'quarterly', 'yearly' ), true ) ) {
 		return array( 'freq' => '' );
 	}
 	$except = array();
@@ -72,6 +72,20 @@ function envelat_save_fields( int $post_id, array $input ): void {
 		}
 	}
 	$set( 'envelat_links', $links );
+	// Sense la clau (edició ràpida, importador) no es toquen.
+	if ( isset( $input['artists'] ) ) {
+		$artists = array();
+		foreach ( (array) $input['artists'] as $artist ) {
+			$name = sanitize_text_field( $artist['name'] ?? '' );
+			if ( $name ) {
+				$artists[] = array(
+					'name' => $name,
+					'url'  => esc_url_raw( trim( $artist['url'] ?? '' ), array( 'http', 'https' ) ),
+				);
+			}
+		}
+		$set( 'envelat_artists', $artists );
+	}
 	if ( ! empty( $input['price'] ) ) {
 		delete_post_meta( $post_id, 'envelat_price_unknown' );
 	}
@@ -194,11 +208,12 @@ function envelat_meta_box( WP_Post $post ): void {
 			''        => __( 'Does not repeat', 'envelat' ),
 			'weekly'  => __( 'Weekly', 'envelat' ),
 			'monthly' => __( 'Monthly', 'envelat' ),
+			'quarterly' => __( 'Quarterly', 'envelat' ),
 			'yearly'  => __( 'Yearly', 'envelat' ),
 		),
 		(string) ( $repeat['freq'] ?? '' )
 	);
-	envelat_field( __( 'Every (weeks, months or years)', 'envelat' ), 'envelat[repeat][interval]', (string) ( $repeat['interval'] ?? 1 ), 'number', 'min="1" max="99" class="small-text"' );
+	envelat_field( __( 'Every (weeks, months, quarters or years)', 'envelat' ), 'envelat[repeat][interval]', (string) ( $repeat['interval'] ?? 1 ), 'number', 'min="1" max="99" class="small-text"' );
 	envelat_field( __( 'Until (included)', 'envelat' ), 'envelat[repeat][until]', (string) ( $repeat['until'] ?? '' ), 'date' );
 	echo '<p>' . esc_html__( 'Exceptions: give the original date. Leave the new time empty to cancel that date.', 'envelat' ) . '</p>';
 
@@ -216,6 +231,21 @@ function envelat_meta_box( WP_Post $post ): void {
 		echo '</div>';
 	}
 	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p></fieldset></details>';
+
+	echo '<fieldset><legend><strong>' . esc_html__( 'Artists or companies', 'envelat' ) . '</strong></legend>';
+	$artists   = (array) ( get_post_meta( $post->ID, 'envelat_artists', true ) ?: array() );
+	$artists[] = array(
+		'name' => '',
+		'url'  => '',
+	);
+	echo '<div data-envelat-rows>';
+	foreach ( array_values( $artists ) as $i => $artist ) {
+		echo '<div data-envelat-row>';
+		envelat_field( __( 'Name', 'envelat' ), "envelat[artists][$i][name]", (string) $artist['name'] );
+		envelat_field( __( 'Website', 'envelat' ), "envelat[artists][$i][url]", (string) $artist['url'], 'url', 'class="regular-text"' );
+		echo '</div>';
+	}
+	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add artist', 'envelat' ) . '</button></p></fieldset>';
 
 	echo '<fieldset><legend><strong>' . esc_html__( 'Links', 'envelat' ) . '</strong></legend>';
 	$links   = (array) ( get_post_meta( $post->ID, 'envelat_links', true ) ?: array() );

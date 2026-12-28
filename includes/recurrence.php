@@ -11,12 +11,19 @@ function envelat_local_time( string $value ): ?DateTimeImmutable {
 	return $date && $date->format( 'Y-m-d H:i' ) === $value ? $date : null;
 }
 
+function envelat_step_months( string $freq ): int {
+	return array(
+		'quarterly' => 3,
+		'yearly'    => 12,
+	)[ $freq ] ?? 1;
+}
+
 /** Inici de la repetició número $step segons la regla, o null si aquell mes no té el dia. */
 function envelat_nth_start( DateTimeImmutable $first, string $freq, int $step ): ?DateTimeImmutable {
 	if ( 'weekly' === $freq ) {
 		return $first->modify( '+' . $step . ' weeks' );
 	}
-	$months = (int) $first->format( 'n' ) - 1 + ( 'yearly' === $freq ? 12 * $step : $step );
+	$months = (int) $first->format( 'n' ) - 1 + envelat_step_months( $freq ) * $step;
 	$year   = (int) $first->format( 'Y' ) + intdiv( $months, 12 );
 	$month  = $months % 12 + 1;
 	$day    = (int) $first->format( 'j' );
@@ -35,7 +42,7 @@ function envelat_occurrences( string $start, string $end, array $rule, string $f
 	}
 	$duration = ( envelat_local_time( $end ) ?? $first )->getTimestamp() - $first->getTimestamp();
 	$freq     = $rule['freq'] ?? '';
-	$freq     = in_array( $freq, array( 'weekly', 'monthly', 'yearly' ), true ) ? $freq : '';
+	$freq     = in_array( $freq, array( 'weekly', 'monthly', 'quarterly', 'yearly' ), true ) ? $freq : '';
 	$interval = max( 1, (int) ( $rule['interval'] ?? 1 ) );
 	$until    = $rule['until'] ?? '';
 	$except   = $freq ? (array) ( $rule['except'] ?? array() ) : array();
@@ -67,7 +74,7 @@ function envelat_occurrences( string $start, string $end, array $rule, string $f
 					$found[] = $occurrence;
 				}
 			}
-		} elseif ( $first->format( 'Y' ) + ( 'yearly' === $freq ? $i * $interval : intdiv( $i * $interval, 12 ) ) > (int) substr( $last_needed, 0, 4 ) ) {
+		} elseif ( $first->format( 'Y' ) + intdiv( envelat_step_months( $freq ) * $i * $interval, 12 ) > (int) substr( $last_needed, 0, 4 ) ) {
 			break;
 		}
 		if ( ! $freq ) {
@@ -94,7 +101,7 @@ function envelat_overlaps( array $occurrence, string $from, string $to ): bool {
 
 /** Final de l'última aparició; '9999-12-31 23:59' si la repetició no s'acaba. */
 function envelat_last_end( string $start, string $end, array $rule ): string {
-	if ( ! in_array( $rule['freq'] ?? '', array( 'weekly', 'monthly', 'yearly' ), true ) ) {
+	if ( ! in_array( $rule['freq'] ?? '', array( 'weekly', 'monthly', 'quarterly', 'yearly' ), true ) ) {
 		return $end;
 	}
 	if ( empty( $rule['until'] ) ) {

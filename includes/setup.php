@@ -9,6 +9,9 @@ function envelat_setting( string $key ): mixed {
 	$defaults = array(
 		'org_name'    => '',
 		'address'     => '',
+		'slogan'      => '',
+		'website'     => '',
+		'services'    => '',
 		'lat'         => '',
 		'lon'         => '',
 		'for_profit'  => false,
@@ -36,6 +39,9 @@ function envelat_apply_setup( array $input ): void {
 	$settings['address']  = sanitize_text_field( $input['address'] ?? envelat_setting( 'address' ) );
 	$settings['lat']      = envelat_clean_coordinate( $input['lat'] ?? envelat_setting( 'lat' ), 90 );
 	$settings['lon']      = envelat_clean_coordinate( $input['lon'] ?? envelat_setting( 'lon' ), 180 );
+	$settings['slogan']   = sanitize_text_field( $input['slogan'] ?? envelat_setting( 'slogan' ) );
+	$settings['website']  = esc_url_raw( $input['website'] ?? envelat_setting( 'website' ), array( 'http', 'https' ) );
+	$settings['services'] = sanitize_textarea_field( $input['services'] ?? envelat_setting( 'services' ) );
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
@@ -60,6 +66,20 @@ function envelat_apply_setup( array $input ): void {
 	$spaces = $input['spaces'] ?? array();
 	foreach ( is_array( $spaces ) ? $spaces : preg_split( '/\R/', $spaces ) as $space ) {
 		envelat_ensure_term( (string) $space, 'envelat_space' );
+	}
+	foreach ( (array) ( $input['venues'] ?? array() ) as $row ) {
+		$venue = envelat_ensure_venue( (string) ( $row['name'] ?? '' ) );
+		if ( ! $venue ) {
+			continue;
+		}
+		// Un camp buit a l'assistent no esborra el que ja hi ha a la fitxa de la seu.
+		envelat_save_venue( $venue, array_filter( (array) $row, static fn( $value ) => '' !== $value ) );
+		foreach ( preg_split( '/\R/', (string) ( $row['spaces'] ?? '' ) ) as $space ) {
+			$term = envelat_ensure_term( $space, 'envelat_space' );
+			if ( $term ) {
+				update_term_meta( $term, 'envelat_venue', $venue );
+			}
+		}
 	}
 }
 
@@ -121,6 +141,8 @@ function envelat_setup_page(): void {
 	echo '<h2>' . esc_html__( '1. Your organisation', 'envelat' ) . '</h2><table class="form-table" role="presentation">';
 	$fields = array(
 		'org_name' => __( 'Name', 'envelat' ),
+		'slogan'   => __( 'Slogan', 'envelat' ),
+		'website'  => __( 'Website', 'envelat' ),
 		'address'  => __( 'Address', 'envelat' ),
 		'lat'      => __( 'Latitude (only for the weather)', 'envelat' ),
 		'lon'      => __( 'Longitude (only for the weather)', 'envelat' ),
@@ -142,6 +164,12 @@ function envelat_setup_page(): void {
 		'<tr><th scope="row"><label for="envelat-contact_phone">%s</label></th><td><input type="tel" class="regular-text" id="envelat-contact_phone" name="envelat[contact_phone]" value="%s"></td></tr>',
 		esc_html__( 'Contact phone', 'envelat' ),
 		esc_attr( (string) envelat_setting( 'contact_phone' ) )
+	);
+	printf(
+		'<tr><th scope="row"><label for="envelat-services">%s</label></th><td><textarea id="envelat-services" name="envelat[services]" rows="4" class="large-text">%s</textarea><p class="description">%s</p></td></tr>',
+		esc_html__( 'Services you offer', 'envelat' ),
+		esc_textarea( (string) envelat_setting( 'services' ) ),
+		esc_html__( 'One per line.', 'envelat' )
 	);
 	echo '</table>';
 
@@ -170,7 +198,16 @@ function envelat_setup_page(): void {
 	);
 	echo '<textarea id="envelat-spaces" name="envelat[spaces]" rows="5" class="large-text">' . esc_textarea( is_array( $spaces ) ? html_entity_decode( implode( "\n", $spaces ), ENT_QUOTES, 'UTF-8' ) : '' ) . '</textarea>';
 
-	echo '<h2>' . esc_html__( '4. Optional', 'envelat' ) . '</h2>';
+	echo '<h2>' . esc_html__( '4. Venues', 'envelat' ) . '</h2><p>' . esc_html__( 'If you have more than one address, or want to say how to get there. Their spaces go one per line. Existing venues are edited under Events > Venues.', 'envelat' ) . '</p>';
+	for ( $row = 0; $row < 2; $row++ ) {
+		echo '<fieldset style="margin-bottom:1em">';
+		envelat_field( __( 'Venue name', 'envelat' ), "envelat[venues][$row][name]", '' );
+		envelat_field( __( 'Address', 'envelat' ), "envelat[venues][$row][address]", '', 'text', 'class="regular-text"' );
+		envelat_field( __( 'How to get there', 'envelat' ), "envelat[venues][$row][directions]", '', 'text', 'class="regular-text"' );
+		printf( '<br><label>%s<br><textarea name="envelat[venues][%d][spaces]" rows="3" class="large-text"></textarea></label></fieldset>', esc_html__( 'Spaces', 'envelat' ), (int) $row );
+	}
+
+	echo '<h2>' . esc_html__( '5. Optional', 'envelat' ) . '</h2>';
 	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );
 	envelat_check( 'for_profit', __( 'We are a for-profit organisation.', 'envelat' ) );

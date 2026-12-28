@@ -70,6 +70,31 @@ function envelat_schema_script( int $post_id ): string {
 			'address' => get_post_meta( $post_id, 'envelat_venue_text', true ) ? $place : ( (string) envelat_setting( 'address' ) ?: $place ),
 		);
 	}
+	$venue = $place ? envelat_event_venue( $post_id ) : 0;
+	if ( $venue ) {
+		$address = (string) get_post_meta( $venue, 'envelat_address', true );
+		if ( $address ) {
+			$data['location']['address'] = $address;
+		}
+		$lat = (string) get_post_meta( $venue, 'envelat_lat', true );
+		$lon = (string) get_post_meta( $venue, 'envelat_lon', true );
+		if ( '' !== $lat && '' !== $lon ) {
+			$data['location']['geo'] = array(
+				'@type'     => 'GeoCoordinates',
+				'latitude'  => $lat,
+				'longitude' => $lon,
+			);
+		}
+	}
+	foreach ( (array) ( get_post_meta( $post_id, 'envelat_artists', true ) ?: array() ) as $artist ) {
+		$data['performer'][] = array_filter(
+			array(
+				'@type' => 'PerformingGroup',
+				'name'  => $artist['name'],
+				'url'   => $artist['url'],
+			)
+		);
+	}
 	$text = envelat_summary_text( $post );
 	if ( $text ) {
 		$data['description'] = $text;

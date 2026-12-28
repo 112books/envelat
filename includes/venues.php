@@ -1,0 +1,134 @@
+<?php
+/**
+ * Seus de l'entitat: adreça, com arribar-hi i els espais de cadascuna.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function envelat_register_venues(): void {
+	register_post_type(
+		'envelat_venue',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Venues', 'envelat' ),
+				'singular_name' => __( 'Venue', 'envelat' ),
+				'add_new_item'  => __( 'Add New Venue', 'envelat' ),
+				'edit_item'     => __( 'Edit Venue', 'envelat' ),
+				'all_items'     => __( 'Venues', 'envelat' ),
+			),
+			'public'       => false,
+			'show_ui'      => true,
+			'show_in_menu' => 'edit.php?post_type=envelat_event',
+			'supports'     => array( 'title' ),
+		)
+	);
+}
+add_action( 'init', 'envelat_register_venues' );
+
+/** @return array<string,string> clau del camp => etiqueta. */
+function envelat_venue_fields(): array {
+	return array(
+		'address'    => __( 'Address', 'envelat' ),
+		'lat'        => __( 'Latitude', 'envelat' ),
+		'lon'        => __( 'Longitude', 'envelat' ),
+		'directions' => __( 'How to get there', 'envelat' ),
+		'access'     => __( 'Accessibility', 'envelat' ),
+		'capacity'   => __( 'Capacity', 'envelat' ),
+	);
+}
+
+/** Desa només els camps que arriben. */
+function envelat_save_venue( int $id, array $input ): void {
+	if ( ! current_user_can( 'edit_post', $id ) ) {
+		return;
+	}
+	foreach ( array_intersect_key( $input, envelat_venue_fields() ) as $key => $value ) {
+		if ( 'lat' === $key || 'lon' === $key ) {
+			$value = envelat_clean_coordinate( $value, 'lat' === $key ? 90 : 180 );
+		} elseif ( 'directions' === $key || 'access' === $key ) {
+			$value = sanitize_textarea_field( (string) $value );
+		} else {
+			$value = sanitize_text_field( (string) $value );
+		}
+		if ( '' === $value ) {
+			delete_post_meta( $id, "envelat_$key" );
+		} else {
+			update_post_meta( $id, "envelat_$key", wp_slash( $value ) );
+		}
+	}
+}
+
+/** Retorna l'id de la seu amb aquest nom, creant-la si cal; 0 si no es pot. */
+function envelat_ensure_venue( string $name ): int {
+	$name = sanitize_text_field( $name );
+	if ( '' === $name ) {
+		return 0;
+	}
+	$found = get_posts( array( 'post_type' => 'envelat_venue', 'post_status' => 'publish', 'title' => $name, 'numberposts' => 1, 'fields' => 'ids' ) );
+	return $found ? (int) $found[0] : (int) wp_insert_post( wp_slash( array( 'post_type' => 'envelat_venue', 'post_status' => 'publish', 'post_title' => $name ) ) );
+}
+
+/** La seu d'una activitat: la del seu espai o, si només n'hi ha una, aquella. 0 en un lloc extern. */
+function envelat_event_venue( int $post_id ): int {
+	if ( get_post_meta( $post_id, 'envelat_venue_text', true ) ) {
+		return 0;
+	}
+	$spaces = get_the_terms( $post_id, 'envelat_space' );
+	foreach ( is_array( $spaces ) ? $spaces : array() as $space ) {
+		$venue = (int) get_term_meta( $space->term_id, 'envelat_venue', true );
+		if ( $venue && 'publish' === get_post_status( $venue ) ) {
+			return $venue;
+		}
+	}
+	$all = get_posts( array( 'post_type' => 'envelat_venue', 'post_status' => 'publish', 'numberposts' => 2, 'fields' => 'ids' ) );
+	return 1 === count( $all ) ? (int) $all[0] : 0;
+}
+
+function envelat_venue_meta_box( WP_Post $post ): void {
+	wp_nonce_field( 'envelat_venue', 'envelat_venue_nonce' );
+	foreach ( envelat_venue_fields() as $key => $label ) {
+		$value = (string) get_post_meta( $post->ID, "envelat_$key", true );
+		echo '<p><label for="envelat-venue-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label><br>';
+		if ( 'directions' === $key || 'access' === $key ) {
+			echo '<textarea id="envelat-venue-' . esc_attr( $key ) . '" name="envelat_venue[' . esc_attr( $key ) . ']" rows="3" class="large-text">' . esc_textarea( $value ) . '</textarea></p>';
+		} else {
+			echo '<input type="text" id="envelat-venue-' . esc_attr( $key ) . '" name="envelat_venue[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '" class="regular-text"></p>';
+		}
+	}
+}
+
+function envelat_add_venue_box(): void {
+	add_meta_box( 'envelat-venue', __( 'Venue details', 'envelat' ), 'envelat_venue_meta_box', 'envelat_venue', 'normal', 'high' );
+}
+add_action( 'add_meta_boxes', 'envelat_add_venue_box' );
+
+function envelat_venue_save_post( int $post_id ): void {
+	if ( ! isset( $_POST['envelat_venue_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['envelat_venue_nonce'] ), 'envelat_venue' ) ) {
+		return;
+	}
+	envelat_save_venue( $post_id, (array) wp_unslash( $_POST['envelat_venue'] ?? array() ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+}
+add_action( 'save_post_envelat_venue', 'envelat_venue_save_post' );
+
+/** El desplegable de seu a la pantalla d'un espai. */
+function envelat_space_venue_field( $term = null ): void {
+	$value = $term instanceof WP_Term ? (int) get_term_meta( $term->term_id, 'envelat_venue', true ) : 0;
+	$field = '<select id="envelat-space-venue" name="envelat_space_venue"><option value="0">—</option>';
+	foreach ( get_posts( array( 'post_type' => 'envelat_venue', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $venue ) {
+		$field .= '<option value="' . (int) $venue->ID . '"' . selected( $value, $venue->ID, false ) . '>' . esc_html( get_the_title( $venue ) ) . '</option>';
+	}
+	$field .= '</select>';
+	$label  = '<label for="envelat-space-venue">' . esc_html__( 'Venue', 'envelat' ) . '</label>';
+	echo $term instanceof WP_Term ? '<tr class="form-field"><th>' . $label . '</th><td>' . $field . '</td></tr>' : '<div class="form-field">' . $label . $field . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escapat en construir.
+}
+add_action( 'envelat_space_add_form_fields', 'envelat_space_venue_field' );
+add_action( 'envelat_space_edit_form_fields', 'envelat_space_venue_field' );
+
+function envelat_save_space_venue( int $term_id ): void {
+	// WordPress ja ha comprovat el nonce del formulari de termes.
+	if ( isset( $_POST['envelat_space_venue'] ) && current_user_can( 'manage_categories' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		update_term_meta( $term_id, 'envelat_venue', absint( $_POST['envelat_space_venue'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	}
+}
+add_action( 'created_envelat_space', 'envelat_save_space_venue' );
+add_action( 'edited_envelat_space', 'envelat_save_space_venue' );

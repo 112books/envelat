@@ -248,6 +248,7 @@ function envelat_single_data( int $post_id ): string {
 		$notes = array(
 			'weekly'  => __( 'Repeats weekly', 'envelat' ),
 			'monthly' => __( 'Repeats monthly', 'envelat' ),
+			'quarterly' => __( 'Repeats quarterly', 'envelat' ),
 			'yearly'  => __( 'Repeats yearly', 'envelat' ),
 		);
 		$note  = $notes[ $freq ] ?? '';
