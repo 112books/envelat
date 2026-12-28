@@ -362,7 +362,7 @@ function envelat_lines_html( string $text ): string {
 }
 
 /** Correu, telèfon o adreça web convertits en un enllaç «Demaneu-ho»; '' si no és cap de les tres coses. */
-function envelat_request_link( string $value ): string {
+function envelat_request_link( string $value, string $label = '' ): string {
 	$value = trim( $value );
 	if ( is_email( $value ) ) {
 		$href = 'mailto:' . $value;
@@ -373,7 +373,7 @@ function envelat_request_link( string $value ): string {
 	} else {
 		return '';
 	}
-	return '<a href="' . esc_url( $href, array( 'http', 'https', 'mailto', 'tel' ) ) . '" rel="noopener">' . esc_html__( 'Request it', 'envelat' ) . '</a>';
+	return '<a href="' . esc_url( $href, array( 'http', 'https', 'mailto', 'tel' ) ) . '" rel="noopener">' . esc_html( '' !== $label ? $label : __( 'Request it', 'envelat' ) ) . '</a>';
 }
 
 /** Com venir: transport, bicis, cotxe i la recomanació de l'entitat. Només el que s'ha omplert. */
@@ -471,6 +471,15 @@ function envelat_short_when( int $post_id, string $start, string $end ): string 
 	return $day( $start ) . ', ' . sprintf( __( '%1$s to %2$s', 'envelat' ), $from, $to );
 }
 
+/** Les opcions marcades, en llista; el que no és al catàleg no surt. */
+function envelat_access_list( array $chosen, array $labels ): string {
+	$out = '';
+	foreach ( array_intersect_key( $labels, array_flip( array_filter( $chosen, 'is_string' ) ) ) as $label ) {
+		$out .= '<li>' . esc_html( $label ) . '</li>';
+	}
+	return $out ? '<ul class="envelat-access-list">' . $out . '</ul>' : '';
+}
+
 /** L'accessibilitat: el nivell i com és cada sala; si cap sala ho explica, el que diu la seu. */
 function envelat_access_html( int $post_id ): string {
 	$level  = envelat_access_level( $post_id );
@@ -478,8 +487,9 @@ function envelat_access_html( int $post_id ): string {
 	$spaces = get_post_meta( $post_id, 'envelat_venue_text', true ) ? false : get_the_terms( $post_id, 'envelat_space' );
 	foreach ( is_array( $spaces ) ? $spaces : array() as $space ) {
 		$text = trim( (string) get_term_meta( $space->term_id, 'envelat_access', true ) );
-		if ( '' !== $text ) {
-			$texts[] = '<p><strong>' . esc_html( html_entity_decode( $space->name, ENT_QUOTES, 'UTF-8' ) ) . ':</strong> ' . nl2br( esc_html( $text ) ) . '</p>';
+		$list = envelat_access_list( (array) get_term_meta( $space->term_id, 'envelat_features', true ), envelat_access_features() );
+		if ( '' !== $text || $list ) {
+			$texts[] = '<p><strong>' . esc_html( html_entity_decode( $space->name, ENT_QUOTES, 'UTF-8' ) ) . ':</strong> ' . nl2br( esc_html( $text ) ) . '</p>' . $list;
 		}
 	}
 	$venue = envelat_event_venue( $post_id );
@@ -487,8 +497,16 @@ function envelat_access_html( int $post_id ): string {
 	if ( ! $texts && '' !== $whole ) {
 		$texts[] = '<p>' . nl2br( esc_html( $whole ) ) . '</p>';
 	}
-	if ( ! $level && ! $texts ) {
+	$extras = envelat_access_list( (array) get_post_meta( $post_id, 'envelat_access_extras', true ), envelat_access_extras() );
+	if ( ! $level && ! $texts && ! $extras ) {
 		return '';
+	}
+	if ( $extras ) {
+		$texts[] = '<p><strong>' . esc_html__( 'In this activity', 'envelat' ) . ':</strong></p>' . $extras;
+	}
+	$ask = $venue ? envelat_request_link( (string) get_post_meta( $venue, 'envelat_access_contact', true ), __( 'Ask us about access', 'envelat' ) ) : '';
+	if ( $ask ) {
+		$texts[] = '<p>' . $ask . '</p>';
 	}
 	$line = $level ? '<p class="envelat-access envelat-access-' . esc_attr( $level ) . '">' . envelat_icon( 'access' ) . ' ' . esc_html( envelat_access_levels()[ $level ] ) . '</p>' : '';
 	return '<h2>' . esc_html__( 'Accessibility', 'envelat' ) . '</h2>' . $line . implode( '', $texts );

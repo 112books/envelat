@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:02+0100\n"
+"POT-Creation-Date: 2026-12-28 19:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -264,7 +264,7 @@ msgstr ""
 msgid "Event types"
 msgstr ""
 
-#: includes/data.php:77 includes/editor.php:157 includes/reach.php:87
+#: includes/data.php:77 includes/editor.php:158 includes/reach.php:87
 #: includes/visitor.php:33
 msgid "Event type"
 msgstr ""
@@ -277,238 +277,238 @@ msgstr ""
 msgid "Space"
 msgstr ""
 
-#: includes/data.php:158
+#: includes/data.php:159
 msgid "All ages"
 msgstr ""
 
-#: includes/data.php:161
+#: includes/data.php:162
 #, php-format
 msgid "Recommended from age %d"
 msgstr ""
 
-#: includes/data.php:163
+#: includes/data.php:164
 msgid "Adults only (18 and over)"
 msgstr ""
 
-#: includes/editor.php:155
+#: includes/editor.php:156
 msgid "Date and time"
 msgstr ""
 
-#: includes/editor.php:156
+#: includes/editor.php:157
 msgid "Space or external venue"
 msgstr ""
 
-#: includes/editor.php:158
+#: includes/editor.php:159
 msgid "Featured image"
 msgstr ""
 
-#: includes/editor.php:182
+#: includes/editor.php:183
 msgid "When, where and price"
 msgstr ""
 
-#: includes/editor.php:214 includes/reach.php:87
+#: includes/editor.php:215 includes/reach.php:87
 msgid "Starts"
 msgstr ""
 
-#: includes/editor.php:215 includes/reach.php:87
+#: includes/editor.php:216 includes/reach.php:87
 msgid "Ends"
 msgstr ""
 
-#: includes/editor.php:216
+#: includes/editor.php:217
 msgid "All day (the times are ignored)"
 msgstr ""
 
-#: includes/editor.php:217
+#: includes/editor.php:218
 msgid "Status"
 msgstr ""
 
-#: includes/editor.php:219
+#: includes/editor.php:220
 msgid "External venue (if it is not one of your spaces)"
 msgstr ""
 
-#: includes/editor.php:220
+#: includes/editor.php:221
 msgid "Price (empty means free)"
 msgstr ""
 
-#: includes/editor.php:221 includes/venues.php:48 includes/venues.php:285
+#: includes/editor.php:222 includes/venues.php:48 includes/venues.php:316
 msgid "Wheelchair access"
 msgstr ""
 
-#: includes/editor.php:221 includes/venues.php:280
+#: includes/editor.php:222 includes/venues.php:304
 msgid "The one of the venue"
 msgstr ""
 
-#: includes/editor.php:222
+#: includes/editor.php:227
 msgid "Recommended age"
 msgstr ""
 
-#: includes/editor.php:222 includes/venues.php:205
+#: includes/editor.php:227 includes/venues.php:229
 msgid "Not stated"
 msgstr ""
 
-#: includes/editor.php:223 includes/views.php:504
+#: includes/editor.php:228 includes/views.php:522
 msgid "Minors must always be accompanied by their legal guardians"
 msgstr ""
 
-#: includes/editor.php:226
+#: includes/editor.php:231
 msgid "Conditions for the people in this event (empty uses the general ones)"
 msgstr ""
 
-#: includes/editor.php:228 includes/reach.php:87
+#: includes/editor.php:233 includes/reach.php:87
 msgid "Repeats"
 msgstr ""
 
-#: includes/editor.php:230
+#: includes/editor.php:235
 msgid "Frequency"
 msgstr ""
 
-#: includes/editor.php:233
+#: includes/editor.php:238
 msgid "Does not repeat"
 msgstr ""
 
-#: includes/editor.php:234
+#: includes/editor.php:239
 msgid "Weekly"
 msgstr ""
 
-#: includes/editor.php:235
+#: includes/editor.php:240
 msgid "Monthly"
 msgstr ""
 
-#: includes/editor.php:236
+#: includes/editor.php:241
 msgid "Quarterly"
 msgstr ""
 
-#: includes/editor.php:237
+#: includes/editor.php:242
 msgid "Yearly"
 msgstr ""
 
-#: includes/editor.php:241
+#: includes/editor.php:246
 msgid "Every (weeks, months, quarters or years)"
 msgstr ""
 
-#: includes/editor.php:243
+#: includes/editor.php:248
 msgid "Which day (taken from the start date)"
 msgstr ""
 
-#: includes/editor.php:246
+#: includes/editor.php:251
 msgid "Same day of the month"
 msgstr ""
 
-#: includes/editor.php:247
+#: includes/editor.php:252
 msgid "Same weekday of the month (e.g. second Saturday)"
 msgstr ""
 
-#: includes/editor.php:248
+#: includes/editor.php:253
 msgid "Last such weekday of the month (e.g. last Sunday)"
 msgstr ""
 
-#: includes/editor.php:249
+#: includes/editor.php:254
 msgid "Yearly: same weekday closest to the date"
 msgstr ""
 
-#: includes/editor.php:250
+#: includes/editor.php:255
 msgid "Yearly: moves with Easter (Carnival, Corpus...)"
 msgstr ""
 
-#: includes/editor.php:254
+#: includes/editor.php:259
 msgid "Until (included)"
 msgstr ""
 
-#: includes/editor.php:255
+#: includes/editor.php:260
 msgid ""
 "Exceptions: give the original date. Leave the new time empty to cancel that "
 "date."
 msgstr ""
 
-#: includes/editor.php:265
+#: includes/editor.php:270
 msgid "Original date"
 msgstr ""
 
-#: includes/editor.php:266
+#: includes/editor.php:271
 msgid "New start"
 msgstr ""
 
-#: includes/editor.php:267
+#: includes/editor.php:272
 msgid "New end"
 msgstr ""
 
-#: includes/editor.php:270
+#: includes/editor.php:275
 msgid "Add exception"
 msgstr ""
 
-#: includes/editor.php:272
+#: includes/editor.php:277
 msgid ""
 "To change the day or time without rewriting past sessions, give the first "
 "date that changes and save: a second event starts there, ready to edit."
 msgstr ""
 
-#: includes/editor.php:273
+#: includes/editor.php:278
 msgid "Start a new series from"
 msgstr ""
 
-#: includes/editor.php:278
+#: includes/editor.php:283
 msgid "Video: a taste of the show (YouTube or Vimeo address)"
 msgstr ""
 
-#: includes/editor.php:281
+#: includes/editor.php:286
 msgid "Artists or companies"
 msgstr ""
 
-#: includes/editor.php:290 includes/ics.php:174 includes/ics.php:182
+#: includes/editor.php:295 includes/ics.php:174 includes/ics.php:182
 #: includes/setup.php:156 includes/setup.php:178
 msgid "Name"
 msgstr ""
 
-#: includes/editor.php:291 includes/editor.php:322 includes/setup.php:180
+#: includes/editor.php:296 includes/editor.php:327 includes/setup.php:180
 msgid "Website"
 msgstr ""
 
-#: includes/editor.php:294
+#: includes/editor.php:299
 msgid "Add artist"
 msgstr ""
 
-#: includes/editor.php:296
+#: includes/editor.php:301
 msgid "Links"
 msgstr ""
 
-#: includes/editor.php:305
+#: includes/editor.php:310
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:306 includes/reach.php:87 includes/setup.php:181
+#: includes/editor.php:311 includes/reach.php:87 includes/setup.php:181
 #: includes/setup.php:240 includes/venues.php:34
 msgid "Address"
 msgstr ""
 
-#: includes/editor.php:309
+#: includes/editor.php:314
 msgid "Add link"
 msgstr ""
 
-#: includes/editor.php:311
+#: includes/editor.php:316
 msgid "Featured image: recommended size 1600 x 1000 px, landscape."
 msgstr ""
 
-#: includes/editor.php:315
+#: includes/editor.php:320
 msgid "Still missing:"
 msgstr ""
 
-#: includes/editor.php:321
+#: includes/editor.php:326
 msgid "Tickets"
 msgstr ""
 
-#: includes/editor.php:323
+#: includes/editor.php:328
 msgid "Social media"
 msgstr ""
 
-#: includes/editor.php:338
+#: includes/editor.php:343
 msgid "Before publishing, this is missing:"
 msgstr ""
 
-#: includes/editor.php:339
+#: includes/editor.php:344
 msgid "I will complete it"
 msgstr ""
 
-#: includes/editor.php:340
+#: includes/editor.php:345
 msgid "Publish anyway"
 msgstr ""
 
@@ -545,7 +545,7 @@ msgstr ""
 msgid "Upcoming events"
 msgstr ""
 
-#: includes/holidays.php:92 includes/views.php:625
+#: includes/holidays.php:92 includes/views.php:643
 msgid "Public holiday"
 msgstr ""
 
@@ -709,11 +709,11 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/reach.php:87 includes/views.php:552
+#: includes/reach.php:87 includes/views.php:570
 msgid "Where"
 msgstr ""
 
-#: includes/reach.php:87 includes/views.php:549
+#: includes/reach.php:87 includes/views.php:567
 msgid "Price"
 msgstr ""
 
@@ -810,15 +810,15 @@ msgid ""
 "yet, the year and country to date.nager.at."
 msgstr ""
 
-#: includes/setup.php:251 includes/venues.php:53
+#: includes/setup.php:251 includes/venues.php:54
 msgid "Country (two letters)"
 msgstr ""
 
-#: includes/setup.php:252 includes/venues.php:52
+#: includes/setup.php:252 includes/venues.php:53
 msgid "Region code (Catalonia: ES-CT)"
 msgstr ""
 
-#: includes/setup.php:253 includes/venues.php:51
+#: includes/setup.php:253 includes/venues.php:52
 msgid "Town, as in the official list"
 msgstr ""
 
@@ -898,7 +898,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/venues.php:14 includes/venues.php:250
+#: includes/venues.php:14 includes/venues.php:274
 msgid "Venue"
 msgstr ""
 
@@ -962,91 +962,145 @@ msgstr ""
 msgid "Other directions"
 msgstr ""
 
-#: includes/venues.php:49 includes/venues.php:286
+#: includes/venues.php:49 includes/venues.php:317
 msgid "Accessibility details"
 msgstr ""
 
 #: includes/venues.php:50
+msgid "Who to ask about access"
+msgstr ""
+
+#: includes/venues.php:51
 msgid "Capacity"
 msgstr ""
 
-#: includes/venues.php:62
+#: includes/venues.php:63
 msgid "Bike parking inside"
 msgstr ""
 
-#: includes/venues.php:63
+#: includes/venues.php:64
 msgid "Bike parking outside"
 msgstr ""
 
-#: includes/venues.php:64
+#: includes/venues.php:65
 msgid "Bike parking inside and outside"
 msgstr ""
 
-#: includes/venues.php:65
+#: includes/venues.php:66
 msgid "No bike parking"
 msgstr ""
 
-#: includes/venues.php:68
+#: includes/venues.php:69
 msgid "No car parking inside"
 msgstr ""
 
-#: includes/venues.php:69
+#: includes/venues.php:70
 msgid "Car parking available"
 msgstr ""
 
-#: includes/venues.php:70
+#: includes/venues.php:71
 msgid "Limited car parking"
 msgstr ""
 
-#: includes/venues.php:77
+#: includes/venues.php:78
 msgid "One per line: lines, a colon and the stop. Example: L1, L5: Main Square"
 msgstr ""
 
-#: includes/venues.php:82
+#: includes/venues.php:83
 msgid "Example: station 120 m away, on High Street"
 msgstr ""
 
-#: includes/venues.php:83
+#: includes/venues.php:84
+msgid ""
+"An email, a phone number or a form address, for people who need help or an "
+"alternative."
+msgstr ""
+
+#: includes/venues.php:85
 msgid ""
 "An email, a phone number or the address of your form. It is shown to the "
 "public as a link."
 msgstr ""
 
-#: includes/venues.php:84
+#: includes/venues.php:86
 msgid ""
 "Empty shows: We recommend coming by public transport, by bike or on foot."
 msgstr ""
 
-#: includes/venues.php:91
+#: includes/venues.php:93
 msgid "Wheelchair accessible"
 msgstr ""
 
-#: includes/venues.php:92
+#: includes/venues.php:94
 msgid "Accessible with help"
 msgstr ""
 
-#: includes/venues.php:93
+#: includes/venues.php:95
 msgid "Not wheelchair accessible"
 msgstr ""
 
-#: includes/venues.php:220
+#: includes/venues.php:102
+msgid "Step-free entrance"
+msgstr ""
+
+#: includes/venues.php:103
+msgid "Lift"
+msgstr ""
+
+#: includes/venues.php:104
+msgid "Adapted toilet"
+msgstr ""
+
+#: includes/venues.php:105
+msgid "Reserved wheelchair spaces"
+msgstr ""
+
+#: includes/venues.php:106
+msgid "Magnetic hearing loop"
+msgstr ""
+
+#: includes/venues.php:107
+msgid "Quiet area"
+msgstr ""
+
+#: includes/venues.php:114
+msgid "Sign language interpretation"
+msgstr ""
+
+#: includes/venues.php:115
+msgid "Subtitles"
+msgstr ""
+
+#: includes/venues.php:116
+msgid "Audio description"
+msgstr ""
+
+#: includes/venues.php:117
+msgid "Relaxed session"
+msgstr ""
+
+#: includes/venues.php:244
 msgid ""
 "Find the coordinates from the address when saving (sends the address to "
 "OpenStreetMap)"
 msgstr ""
 
-#: includes/venues.php:226
+#: includes/venues.php:250
 msgid "Venue details"
 msgstr ""
 
-#: includes/venues.php:259
+#: includes/venues.php:283
 msgid ""
 "Shown when someone points at or touches the name of the space. Example: "
 "enter through the main building, on the right."
 msgstr ""
 
-#: includes/venues.php:260
+#: includes/venues.php:284
 msgid "How to find this space"
+msgstr ""
+
+#: includes/venues.php:315
+msgid "What this space has"
 msgstr ""
 
 #: includes/views.php:19
@@ -1078,7 +1132,7 @@ msgstr ""
 msgid "Carousel"
 msgstr ""
 
-#: includes/views.php:145 includes/views.php:726
+#: includes/views.php:145 includes/views.php:744
 msgid "View"
 msgstr ""
 
@@ -1134,101 +1188,109 @@ msgstr ""
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: includes/views.php:494
+#: includes/views.php:505
+msgid "In this activity"
+msgstr ""
+
+#: includes/views.php:507
+msgid "Ask us about access"
+msgstr ""
+
+#: includes/views.php:512
 msgid "Accessibility"
 msgstr ""
 
-#: includes/views.php:531
+#: includes/views.php:549
 msgid "Repeats weekly"
 msgstr ""
 
-#: includes/views.php:532
+#: includes/views.php:550
 msgid "Repeats monthly"
 msgstr ""
 
-#: includes/views.php:533
+#: includes/views.php:551
 msgid "Repeats quarterly"
 msgstr ""
 
-#: includes/views.php:534
+#: includes/views.php:552
 msgid "Repeats yearly"
 msgstr ""
 
-#: includes/views.php:550
+#: includes/views.php:568
 msgid "When"
 msgstr ""
 
-#: includes/views.php:554
+#: includes/views.php:572
 msgid "Artists"
 msgstr ""
 
-#: includes/views.php:610
+#: includes/views.php:628
 #, php-format
 msgid "Video: %s"
 msgstr ""
 
-#: includes/views.php:625
+#: includes/views.php:643
 msgid "Celebration"
 msgstr ""
 
-#: includes/views.php:651
+#: includes/views.php:669
 #, php-format
 msgid "Load video from %s"
 msgstr ""
 
-#: includes/views.php:715
+#: includes/views.php:733
 msgid "Events calendar"
 msgstr ""
 
-#: includes/views.php:716
+#: includes/views.php:734
 msgid "Events list"
 msgstr ""
 
-#: includes/views.php:717 includes/weather.php:87
+#: includes/views.php:735 includes/weather.php:87
 msgid "Weather forecast"
 msgstr ""
 
-#: includes/views.php:718
+#: includes/views.php:736
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr ""
 
-#: includes/views.php:719
+#: includes/views.php:737
 msgid "Which events"
 msgstr ""
 
-#: includes/views.php:720
+#: includes/views.php:738
 msgid "Upcoming"
 msgstr ""
 
-#: includes/views.php:721
+#: includes/views.php:739
 msgid "Past"
 msgstr ""
 
-#: includes/views.php:722
+#: includes/views.php:740
 msgid "Event type (slug)"
 msgstr ""
 
-#: includes/views.php:723
+#: includes/views.php:741
 msgid "Space (slug)"
 msgstr ""
 
-#: includes/views.php:724
+#: includes/views.php:742
 msgid "How many"
 msgstr ""
 
-#: includes/views.php:725
+#: includes/views.php:743
 msgid "Search and filters for visitors"
 msgstr ""
 
-#: includes/views.php:727
+#: includes/views.php:745
 msgid "The one in Settings"
 msgstr ""
 
-#: includes/views.php:729
+#: includes/views.php:747
 msgid "Visitors can change the view"
 msgstr ""
 
-#: includes/views.php:730
+#: includes/views.php:748
 msgid "One-line strip"
 msgstr ""
 

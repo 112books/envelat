@@ -62,6 +62,7 @@ function envelat_save_fields( int $post_id, array $input ): void {
 	$age = (string) ( $input['age'] ?? '' );
 	$set( 'envelat_age', array_key_exists( $age, envelat_ages() ) ? $age : '' );
 	$set( 'envelat_accompanied', empty( $input['accompanied'] ) ? '' : '1' );
+	$set( 'envelat_access_extras', array_values( array_intersect( array_keys( envelat_access_extras() ), (array) ( $input['access_extras'] ?? array() ) ) ) );
 	$level = (string) ( $input['access_level'] ?? '' );
 	$set( 'envelat_access_level', array_key_exists( $level, envelat_access_levels() ) ? $level : '' );
 	$set( 'envelat_terms', sanitize_textarea_field( $input['terms'] ?? '' ) );
@@ -219,6 +220,10 @@ function envelat_meta_box( WP_Post $post ): void {
 	envelat_field( __( 'External venue (if it is not one of your spaces)', 'envelat' ), 'envelat[venue_text]', $get( 'envelat_venue_text' ), 'text', 'id="envelat-venue" class="regular-text"' );
 	envelat_field( __( 'Price (empty means free)', 'envelat' ), 'envelat[price]', $get( 'envelat_price' ) );
 	envelat_select( __( 'Wheelchair access', 'envelat' ), 'envelat[access_level]', array( '' => __( 'The one of the venue', 'envelat' ) ) + envelat_access_levels(), $get( 'envelat_access_level' ) );
+	$extras = (array) ( get_post_meta( $post->ID, 'envelat_access_extras', true ) ?: array() );
+	foreach ( envelat_access_extras() as $key => $label ) {
+		echo '<label style="display:inline-block;margin:0 1em .5em 0"><input type="checkbox" name="envelat[access_extras][]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $extras, true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
+	}
 	envelat_select( __( 'Recommended age', 'envelat' ), 'envelat[age]', array( '' => __( 'Not stated', 'envelat' ) ) + envelat_ages(), $get( 'envelat_age' ) );
 	echo '<label style="display:inline-block;margin:0 1em .5em 0"><input type="checkbox" name="envelat[accompanied]" value="1"' . checked( (bool) $get( 'envelat_accompanied' ), true, false ) . '> ' . esc_html__( 'Minors must always be accompanied by their legal guardians', 'envelat' ) . '</label>';
 	echo '</p>';

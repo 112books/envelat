@@ -60,7 +60,8 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Wheelchair access level per venue, which each event can override.
 * Public transport, bike and car parking details per venue, and directions to each space.
 * A clearer event page: facts, synopsis, video, sharing, then age, access and directions.
-* Wheelchair access and description per space.
+* Wheelchair access, concrete access features and description per space, plus sign language, subtitles,
+  audio description or relaxed session per event, and a contact to ask about access.
 * A link to request parking or loading (email, phone or your own form).
 * Recommended age per event and an "accompanied minors" notice.
 * A compact, single-row search and filter bar.

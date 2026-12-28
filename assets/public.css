@@ -77,12 +77,14 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 .envelat-description { margin: 24px 0; }
 .envelat-single .envelat-fact { margin: 0 0 6px; }
 .envelat-after h2 { font-size: 1.15em; margin: 20px 0 8px; }
-.envelat-band { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 32px; margin: 28px 0 20px; padding: 4px 14px; background: var(--envelat-accent, #ff7a00); color: var(--envelat-accent-ink, #111110); }
+.envelat-band { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 32px; margin: 28px 0 20px; padding: 4px 14px; background: var(--envelat-band, color-mix(in srgb, #ff7a00 8%, transparent)); }
 .envelat-band .envelat-row { margin: 0; gap: 2px; }
 .envelat-band .envelat-row strong { min-width: 0; margin-right: 8px; }
 .envelat .envelat-band .envelat-row .envelat-ico { min-width: 36px; min-height: 36px; padding: 0 8px; border-color: transparent; background: transparent; color: inherit; }
 .envelat .envelat-band .envelat-row .envelat-ico:hover { border-color: currentColor; }
 .envelat-band :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.envelat-access-list { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 12px; padding-left: 1.1em; }
+.envelat-access-list li { margin: 0; }
 .envelat-age { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin: 0 0 16px; }
 .envelat-age p { margin: 0; }
 .envelat-minors { font-size: .9em; }

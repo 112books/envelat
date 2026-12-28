@@ -117,6 +117,7 @@ function envelat_register_data(): void {
 		'envelat_venue_text' => 'string',
 		'envelat_access_level' => 'string',
 		'envelat_age'        => 'string',
+		'envelat_access_extras' => 'array',
 		'envelat_accompanied' => 'string',
 		'envelat_price'      => 'string',
 		'envelat_links'      => 'array',

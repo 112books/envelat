@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 19:02+0100\n"
+"POT-Creation-Date: 2026-12-28 19:22+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -256,7 +256,7 @@ msgstr "No s'ha trobat cap activitat."
 msgid "Event types"
 msgstr "Tipus d'activitat"
 
-#: includes/data.php:77 includes/editor.php:157 includes/reach.php:87
+#: includes/data.php:77 includes/editor.php:158 includes/reach.php:87
 #: includes/visitor.php:33
 msgid "Event type"
 msgstr "Tipus d'activitat"
@@ -269,144 +269,144 @@ msgstr "Espais"
 msgid "Space"
 msgstr "Espai"
 
-#: includes/data.php:158
+#: includes/data.php:159
 msgid "All ages"
 msgstr "Per a tots els públics"
 
-#: includes/data.php:161
+#: includes/data.php:162
 #, php-format
 msgid "Recommended from age %d"
 msgstr "Recomanada a partir de %d anys"
 
-#: includes/data.php:163
+#: includes/data.php:164
 msgid "Adults only (18 and over)"
 msgstr "Només per a persones adultes (majors de 18 anys)"
 
-#: includes/editor.php:155
+#: includes/editor.php:156
 msgid "Date and time"
 msgstr "Dia i hora"
 
-#: includes/editor.php:156
+#: includes/editor.php:157
 msgid "Space or external venue"
 msgstr "Espai o lloc extern"
 
-#: includes/editor.php:158
+#: includes/editor.php:159
 msgid "Featured image"
 msgstr "Imatge destacada"
 
-#: includes/editor.php:182
+#: includes/editor.php:183
 msgid "When, where and price"
 msgstr "Quan, on i preu"
 
-#: includes/editor.php:214 includes/reach.php:87
+#: includes/editor.php:215 includes/reach.php:87
 msgid "Starts"
 msgstr "Comença"
 
-#: includes/editor.php:215 includes/reach.php:87
+#: includes/editor.php:216 includes/reach.php:87
 msgid "Ends"
 msgstr "Acaba"
 
-#: includes/editor.php:216
+#: includes/editor.php:217
 msgid "All day (the times are ignored)"
 msgstr "Tot el dia (les hores no compten)"
 
-#: includes/editor.php:217
+#: includes/editor.php:218
 msgid "Status"
 msgstr "Estat"
 
-#: includes/editor.php:219
+#: includes/editor.php:220
 msgid "External venue (if it is not one of your spaces)"
 msgstr "Lloc extern (si no és un dels vostres espais)"
 
-#: includes/editor.php:220
+#: includes/editor.php:221
 msgid "Price (empty means free)"
 msgstr "Preu (buit vol dir gratuït)"
 
-#: includes/editor.php:221 includes/venues.php:48 includes/venues.php:285
+#: includes/editor.php:222 includes/venues.php:48 includes/venues.php:316
 msgid "Wheelchair access"
 msgstr "Accés amb cadira de rodes"
 
-#: includes/editor.php:221 includes/venues.php:280
+#: includes/editor.php:222 includes/venues.php:304
 msgid "The one of the venue"
 msgstr "El de la seu"
 
-#: includes/editor.php:222
+#: includes/editor.php:227
 msgid "Recommended age"
 msgstr "Edat recomanada"
 
-#: includes/editor.php:222 includes/venues.php:205
+#: includes/editor.php:227 includes/venues.php:229
 msgid "Not stated"
 msgstr "No consta"
 
-#: includes/editor.php:223 includes/views.php:504
+#: includes/editor.php:228 includes/views.php:522
 msgid "Minors must always be accompanied by their legal guardians"
 msgstr "Els menors sempre hauran d'anar acompanyats dels seus tutors legals"
 
-#: includes/editor.php:226
+#: includes/editor.php:231
 msgid "Conditions for the people in this event (empty uses the general ones)"
 msgstr "Condicions per a les persones d'aquesta activitat (buit: les generals)"
 
-#: includes/editor.php:228 includes/reach.php:87
+#: includes/editor.php:233 includes/reach.php:87
 msgid "Repeats"
 msgstr "Es repeteix"
 
-#: includes/editor.php:230
+#: includes/editor.php:235
 msgid "Frequency"
 msgstr "Freqüència"
 
-#: includes/editor.php:233
+#: includes/editor.php:238
 msgid "Does not repeat"
 msgstr "No es repeteix"
 
-#: includes/editor.php:234
+#: includes/editor.php:239
 msgid "Weekly"
 msgstr "Setmanal"
 
-#: includes/editor.php:235
+#: includes/editor.php:240
 msgid "Monthly"
 msgstr "Mensual"
 
-#: includes/editor.php:236
+#: includes/editor.php:241
 msgid "Quarterly"
 msgstr "Trimestral"
 
-#: includes/editor.php:237
+#: includes/editor.php:242
 msgid "Yearly"
 msgstr "Anual"
 
-#: includes/editor.php:241
+#: includes/editor.php:246
 msgid "Every (weeks, months, quarters or years)"
 msgstr "Cada (setmanes, mesos, trimestres o anys)"
 
-#: includes/editor.php:243
+#: includes/editor.php:248
 msgid "Which day (taken from the start date)"
 msgstr "Quin dia (segons la data d’inici)"
 
-#: includes/editor.php:246
+#: includes/editor.php:251
 msgid "Same day of the month"
 msgstr "El mateix dia del mes"
 
-#: includes/editor.php:247
+#: includes/editor.php:252
 msgid "Same weekday of the month (e.g. second Saturday)"
 msgstr "El mateix dia de la setmana del mes (p. ex. segon dissabte)"
 
-#: includes/editor.php:248
+#: includes/editor.php:253
 msgid "Last such weekday of the month (e.g. last Sunday)"
 msgstr "El darrer d’aquell dia de la setmana al mes (p. ex. darrer diumenge)"
 
-#: includes/editor.php:249
+#: includes/editor.php:254
 msgid "Yearly: same weekday closest to the date"
 msgstr "Anual: el mateix dia de la setmana més proper a la data"
 
-#: includes/editor.php:250
+#: includes/editor.php:255
 msgid "Yearly: moves with Easter (Carnival, Corpus...)"
 msgstr "Anual: es mou amb Pasqua (Carnaval, Corpus...)"
 
-#: includes/editor.php:254
+#: includes/editor.php:259
 msgid "Until (included)"
 msgstr "Fins al (inclòs)"
 
-#: includes/editor.php:255
+#: includes/editor.php:260
 msgid ""
 "Exceptions: give the original date. Leave the new time empty to cancel that "
 "date."
@@ -414,23 +414,23 @@ msgstr ""
 "Excepcions: poseu la data original. Deixeu el nou horari buit per anul·lar "
 "aquella data."
 
-#: includes/editor.php:265
+#: includes/editor.php:270
 msgid "Original date"
 msgstr "Data original"
 
-#: includes/editor.php:266
+#: includes/editor.php:271
 msgid "New start"
 msgstr "Nou inici"
 
-#: includes/editor.php:267
+#: includes/editor.php:272
 msgid "New end"
 msgstr "Nou final"
 
-#: includes/editor.php:270
+#: includes/editor.php:275
 msgid "Add exception"
 msgstr "Afegeix una excepció"
 
-#: includes/editor.php:272
+#: includes/editor.php:277
 msgid ""
 "To change the day or time without rewriting past sessions, give the first "
 "date that changes and save: a second event starts there, ready to edit."
@@ -439,73 +439,73 @@ msgstr ""
 "primera data que canvia i deseu: hi comença una segona activitat, a punt per "
 "editar."
 
-#: includes/editor.php:273
+#: includes/editor.php:278
 msgid "Start a new series from"
 msgstr "Comença una sèrie nova a partir de"
 
-#: includes/editor.php:278
+#: includes/editor.php:283
 msgid "Video: a taste of the show (YouTube or Vimeo address)"
 msgstr "Vídeo: un tast de l’espectacle (adreça de YouTube o Vimeo)"
 
-#: includes/editor.php:281
+#: includes/editor.php:286
 msgid "Artists or companies"
 msgstr "Artistes o companyies"
 
-#: includes/editor.php:290 includes/ics.php:174 includes/ics.php:182
+#: includes/editor.php:295 includes/ics.php:174 includes/ics.php:182
 #: includes/setup.php:156 includes/setup.php:178
 msgid "Name"
 msgstr "Nom"
 
-#: includes/editor.php:291 includes/editor.php:322 includes/setup.php:180
+#: includes/editor.php:296 includes/editor.php:327 includes/setup.php:180
 msgid "Website"
 msgstr "Web"
 
-#: includes/editor.php:294
+#: includes/editor.php:299
 msgid "Add artist"
 msgstr "Afegeix un artista"
 
-#: includes/editor.php:296
+#: includes/editor.php:301
 msgid "Links"
 msgstr "Enllaços"
 
-#: includes/editor.php:305
+#: includes/editor.php:310
 msgid "Kind"
 msgstr "Classe"
 
-#: includes/editor.php:306 includes/reach.php:87 includes/setup.php:181
+#: includes/editor.php:311 includes/reach.php:87 includes/setup.php:181
 #: includes/setup.php:240 includes/venues.php:34
 msgid "Address"
 msgstr "Adreça"
 
-#: includes/editor.php:309
+#: includes/editor.php:314
 msgid "Add link"
 msgstr "Afegeix un enllaç"
 
-#: includes/editor.php:311
+#: includes/editor.php:316
 msgid "Featured image: recommended size 1600 x 1000 px, landscape."
 msgstr "Imatge destacada: mida recomanada 1600 x 1000 px, apaïsada."
 
-#: includes/editor.php:315
+#: includes/editor.php:320
 msgid "Still missing:"
 msgstr "Encara falta:"
 
-#: includes/editor.php:321
+#: includes/editor.php:326
 msgid "Tickets"
 msgstr "Entrades"
 
-#: includes/editor.php:323
+#: includes/editor.php:328
 msgid "Social media"
 msgstr "Xarxes socials"
 
-#: includes/editor.php:338
+#: includes/editor.php:343
 msgid "Before publishing, this is missing:"
 msgstr "Abans de publicar, falta:"
 
-#: includes/editor.php:339
+#: includes/editor.php:344
 msgid "I will complete it"
 msgstr "Ho completo"
 
-#: includes/editor.php:340
+#: includes/editor.php:345
 msgid "Publish anyway"
 msgstr "Publica igualment"
 
@@ -542,7 +542,7 @@ msgstr "No teniu permís per fer això."
 msgid "Upcoming events"
 msgstr "Properes activitats"
 
-#: includes/holidays.php:92 includes/views.php:625
+#: includes/holidays.php:92 includes/views.php:643
 msgid "Public holiday"
 msgstr "Festiu"
 
@@ -716,11 +716,11 @@ msgstr "Baixa les activitats (.ics)"
 msgid "Title"
 msgstr "Títol"
 
-#: includes/reach.php:87 includes/views.php:552
+#: includes/reach.php:87 includes/views.php:570
 msgid "Where"
 msgstr "On"
 
-#: includes/reach.php:87 includes/views.php:549
+#: includes/reach.php:87 includes/views.php:567
 msgid "Price"
 msgstr "Preu"
 
@@ -822,15 +822,15 @@ msgstr ""
 "de la Generalitat i, fora de Catalunya o si l’any encara no hi és, l’any i "
 "el país a date.nager.at."
 
-#: includes/setup.php:251 includes/venues.php:53
+#: includes/setup.php:251 includes/venues.php:54
 msgid "Country (two letters)"
 msgstr "País (dues lletres)"
 
-#: includes/setup.php:252 includes/venues.php:52
+#: includes/setup.php:252 includes/venues.php:53
 msgid "Region code (Catalonia: ES-CT)"
 msgstr "Codi de la regió (Catalunya: ES-CT)"
 
-#: includes/setup.php:253 includes/venues.php:51
+#: includes/setup.php:253 includes/venues.php:52
 msgid "Town, as in the official list"
 msgstr "Municipi, tal com surt a la llista oficial"
 
@@ -918,7 +918,7 @@ msgstr "Desa"
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/venues.php:14 includes/venues.php:250
+#: includes/venues.php:14 includes/venues.php:274
 msgid "Venue"
 msgstr "Seu"
 
@@ -982,53 +982,63 @@ msgstr "Missatge sobre el transport públic"
 msgid "Other directions"
 msgstr "Altres indicacions"
 
-#: includes/venues.php:49 includes/venues.php:286
+#: includes/venues.php:49 includes/venues.php:317
 msgid "Accessibility details"
 msgstr "Detalls d'accessibilitat"
 
 #: includes/venues.php:50
+msgid "Who to ask about access"
+msgstr "A qui preguntar per l'accés"
+
+#: includes/venues.php:51
 msgid "Capacity"
 msgstr "Aforament"
 
-#: includes/venues.php:62
+#: includes/venues.php:63
 msgid "Bike parking inside"
 msgstr "Aparcament de bicicletes a l'interior"
 
-#: includes/venues.php:63
+#: includes/venues.php:64
 msgid "Bike parking outside"
 msgstr "Aparcament de bicicletes a l'exterior"
 
-#: includes/venues.php:64
+#: includes/venues.php:65
 msgid "Bike parking inside and outside"
 msgstr "Aparcament de bicicletes a l'interior i a l'exterior"
 
-#: includes/venues.php:65
+#: includes/venues.php:66
 msgid "No bike parking"
 msgstr "No hi ha aparcament de bicicletes"
 
-#: includes/venues.php:68
+#: includes/venues.php:69
 msgid "No car parking inside"
 msgstr "No es pot aparcar dins el recinte"
 
-#: includes/venues.php:69
+#: includes/venues.php:70
 msgid "Car parking available"
 msgstr "Es pot aparcar al recinte"
 
-#: includes/venues.php:70
+#: includes/venues.php:71
 msgid "Limited car parking"
 msgstr "Aparcament de cotxes limitat"
 
-#: includes/venues.php:77
+#: includes/venues.php:78
 msgid "One per line: lines, a colon and the stop. Example: L1, L5: Main Square"
 msgstr ""
 "Una per línia: les línies, dos punts i la parada. Exemple: L1, L5: Plaça "
 "Major"
 
-#: includes/venues.php:82
+#: includes/venues.php:83
 msgid "Example: station 120 m away, on High Street"
 msgstr "Exemple: estació a 120 m, al carrer Major"
 
-#: includes/venues.php:83
+#: includes/venues.php:84
+msgid ""
+"An email, a phone number or a form address, for people who need help or an "
+"alternative."
+msgstr "Un correu, un telèfon o l'adreça d'un formulari, per a qui necessita ajuda o una alternativa."
+
+#: includes/venues.php:85
 msgid ""
 "An email, a phone number or the address of your form. It is shown to the "
 "public as a link."
@@ -1036,24 +1046,66 @@ msgstr ""
 "Un correu, un telèfon o l'adreça del vostre formulari. El públic el veu com "
 "un enllaç."
 
-#: includes/venues.php:84
+#: includes/venues.php:86
 msgid ""
 "Empty shows: We recommend coming by public transport, by bike or on foot."
-msgstr "Si es deixa buit surt: Us recomanem venir en transport públic, en bicicleta o a peu."
+msgstr ""
+"Si es deixa buit surt: Us recomanem venir en transport públic, en bicicleta "
+"o a peu."
 
-#: includes/venues.php:91
+#: includes/venues.php:93
 msgid "Wheelchair accessible"
 msgstr "Accessible amb cadira de rodes"
 
-#: includes/venues.php:92
+#: includes/venues.php:94
 msgid "Accessible with help"
 msgstr "Accessible amb ajuda"
 
-#: includes/venues.php:93
+#: includes/venues.php:95
 msgid "Not wheelchair accessible"
 msgstr "No accessible amb cadira de rodes"
 
-#: includes/venues.php:220
+#: includes/venues.php:102
+msgid "Step-free entrance"
+msgstr "Entrada sense esglaons"
+
+#: includes/venues.php:103
+msgid "Lift"
+msgstr "Ascensor"
+
+#: includes/venues.php:104
+msgid "Adapted toilet"
+msgstr "Lavabo adaptat"
+
+#: includes/venues.php:105
+msgid "Reserved wheelchair spaces"
+msgstr "Places reservades per a cadira de rodes"
+
+#: includes/venues.php:106
+msgid "Magnetic hearing loop"
+msgstr "Bucle magnètic per a audiòfons"
+
+#: includes/venues.php:107
+msgid "Quiet area"
+msgstr "Espai tranquil"
+
+#: includes/venues.php:114
+msgid "Sign language interpretation"
+msgstr "Interpretació en llengua de signes"
+
+#: includes/venues.php:115
+msgid "Subtitles"
+msgstr "Subtítols"
+
+#: includes/venues.php:116
+msgid "Audio description"
+msgstr "Audiodescripció"
+
+#: includes/venues.php:117
+msgid "Relaxed session"
+msgstr "Sessió distesa"
+
+#: includes/venues.php:244
 msgid ""
 "Find the coordinates from the address when saving (sends the address to "
 "OpenStreetMap)"
@@ -1061,11 +1113,11 @@ msgstr ""
 "Cerca les coordenades a partir de l’adreça en desar (envia l’adreça a "
 "OpenStreetMap)"
 
-#: includes/venues.php:226
+#: includes/venues.php:250
 msgid "Venue details"
 msgstr "Dades de la seu"
 
-#: includes/venues.php:259
+#: includes/venues.php:283
 msgid ""
 "Shown when someone points at or touches the name of the space. Example: "
 "enter through the main building, on the right."
@@ -1073,9 +1125,13 @@ msgstr ""
 "Surt en apuntar o tocar el nom de la sala. Exemple: s'hi accedeix des de "
 "l'edifici central, a la dreta."
 
-#: includes/venues.php:260
+#: includes/venues.php:284
 msgid "How to find this space"
 msgstr "Com trobar aquest espai"
+
+#: includes/venues.php:315
+msgid "What this space has"
+msgstr "Què té aquesta sala"
 
 #: includes/views.php:19
 msgid "Free"
@@ -1106,7 +1162,7 @@ msgstr "Targetes"
 msgid "Carousel"
 msgstr "Carrusel"
 
-#: includes/views.php:145 includes/views.php:726
+#: includes/views.php:145 includes/views.php:744
 msgid "View"
 msgstr "Vista"
 
@@ -1162,101 +1218,109 @@ msgstr "D, j-n-y"
 msgid "%1$s to %2$s"
 msgstr "%1$s a %2$s h"
 
-#: includes/views.php:494
+#: includes/views.php:505
+msgid "In this activity"
+msgstr "En aquesta activitat"
+
+#: includes/views.php:507
+msgid "Ask us about access"
+msgstr "Pregunteu-nos per l'accés"
+
+#: includes/views.php:512
 msgid "Accessibility"
 msgstr "Accessibilitat"
 
-#: includes/views.php:531
+#: includes/views.php:549
 msgid "Repeats weekly"
 msgstr "Es repeteix cada setmana"
 
-#: includes/views.php:532
+#: includes/views.php:550
 msgid "Repeats monthly"
 msgstr "Es repeteix cada mes"
 
-#: includes/views.php:533
+#: includes/views.php:551
 msgid "Repeats quarterly"
 msgstr "Es repeteix cada trimestre"
 
-#: includes/views.php:534
+#: includes/views.php:552
 msgid "Repeats yearly"
 msgstr "Es repeteix cada any"
 
-#: includes/views.php:550
+#: includes/views.php:568
 msgid "When"
 msgstr "Quan"
 
-#: includes/views.php:554
+#: includes/views.php:572
 msgid "Artists"
 msgstr "Artistes"
 
-#: includes/views.php:610
+#: includes/views.php:628
 #, php-format
 msgid "Video: %s"
 msgstr "Vídeo: %s"
 
-#: includes/views.php:625
+#: includes/views.php:643
 msgid "Celebration"
 msgstr "Celebració"
 
-#: includes/views.php:651
+#: includes/views.php:669
 #, php-format
 msgid "Load video from %s"
 msgstr "Carrega el vídeo de %s"
 
-#: includes/views.php:715
+#: includes/views.php:733
 msgid "Events calendar"
 msgstr "Calendari d'activitats"
 
-#: includes/views.php:716
+#: includes/views.php:734
 msgid "Events list"
 msgstr "Llista d'activitats"
 
-#: includes/views.php:717 includes/weather.php:87
+#: includes/views.php:735 includes/weather.php:87
 msgid "Weather forecast"
 msgstr "Previsió del temps"
 
-#: includes/views.php:718
+#: includes/views.php:736
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr "Primer mes (AAAA-MM, buit per a l'actual)"
 
-#: includes/views.php:719
+#: includes/views.php:737
 msgid "Which events"
 msgstr "Quines activitats"
 
-#: includes/views.php:720
+#: includes/views.php:738
 msgid "Upcoming"
 msgstr "Properes"
 
-#: includes/views.php:721
+#: includes/views.php:739
 msgid "Past"
 msgstr "Passades"
 
-#: includes/views.php:722
+#: includes/views.php:740
 msgid "Event type (slug)"
 msgstr "Tipus d'activitat (identificador)"
 
-#: includes/views.php:723
+#: includes/views.php:741
 msgid "Space (slug)"
 msgstr "Espai (identificador)"
 
-#: includes/views.php:724
+#: includes/views.php:742
 msgid "How many"
 msgstr "Quantes"
 
-#: includes/views.php:725
+#: includes/views.php:743
 msgid "Search and filters for visitors"
 msgstr "Cercador i filtres per al visitant"
 
-#: includes/views.php:727
+#: includes/views.php:745
 msgid "The one in Settings"
 msgstr "La dels Ajustos"
 
-#: includes/views.php:729
+#: includes/views.php:747
 msgid "Visitors can change the view"
 msgstr "Qui visita pot canviar la vista"
 
-#: includes/views.php:730
+#: includes/views.php:748
 msgid "One-line strip"
 msgstr "Franja d'una sola línia"
 

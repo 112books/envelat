@@ -47,6 +47,7 @@ function envelat_venue_fields(): array {
 		'directions' => __( 'Other directions', 'envelat' ),
 		'access_level' => __( 'Wheelchair access', 'envelat' ),
 		'access'     => __( 'Accessibility details', 'envelat' ),
+		'access_contact' => __( 'Who to ask about access', 'envelat' ),
 		'capacity'   => __( 'Capacity', 'envelat' ),
 		'town'       => __( 'Town, as in the official list', 'envelat' ),
 		'region'     => __( 'Region code (Catalonia: ES-CT)', 'envelat' ),
@@ -80,6 +81,7 @@ function envelat_venue_help(): array {
 		'bus'          => $lines,
 		'train'        => $lines,
 		'bikeshare'    => __( 'Example: station 120 m away, on High Street', 'envelat' ),
+		'access_contact' => __( 'An email, a phone number or a form address, for people who need help or an alternative.', 'envelat' ),
 		'car_parking_contact' => __( 'An email, a phone number or the address of your form. It is shown to the public as a link.', 'envelat' ),
 		'transit_note' => __( 'Empty shows: We recommend coming by public transport, by bike or on foot.', 'envelat' ),
 	);
@@ -91,6 +93,28 @@ function envelat_access_levels(): array {
 		'full'    => __( 'Wheelchair accessible', 'envelat' ),
 		'partial' => __( 'Accessible with help', 'envelat' ),
 		'none'    => __( 'Not wheelchair accessible', 'envelat' ),
+	);
+}
+
+/** Fets concrets d'una sala: el que una persona necessita saber abans de venir. */
+function envelat_access_features(): array {
+	return array(
+		'step_free' => __( 'Step-free entrance', 'envelat' ),
+		'lift'      => __( 'Lift', 'envelat' ),
+		'toilet'    => __( 'Adapted toilet', 'envelat' ),
+		'seats'     => __( 'Reserved wheelchair spaces', 'envelat' ),
+		'loop'      => __( 'Magnetic hearing loop', 'envelat' ),
+		'quiet'     => __( 'Quiet area', 'envelat' ),
+	);
+}
+
+/** El que s'afegeix a una activitat concreta. */
+function envelat_access_extras(): array {
+	return array(
+		'sign'      => __( 'Sign language interpretation', 'envelat' ),
+		'subtitles' => __( 'Subtitles', 'envelat' ),
+		'audio'     => __( 'Audio description', 'envelat' ),
+		'relaxed'   => __( 'Relaxed session', 'envelat' ),
 	);
 }
 
@@ -281,7 +305,14 @@ function envelat_space_access_field( $term = null ): void {
 		$field .= '<option value="' . esc_attr( $option ) . '"' . selected( $level, $option, false ) . '>' . esc_html( $label ) . '</option>';
 	}
 	$field .= '</select>';
+	$have   = $term instanceof WP_Term ? (array) get_term_meta( $term->term_id, 'envelat_features', true ) : array();
+	// El camp ocult fa que es puguin desmarcar totes.
+	$boxes  = '<input type="hidden" name="envelat_space_features[]" value="">';
+	foreach ( envelat_access_features() as $key => $label ) {
+		$boxes .= '<label style="display:block"><input type="checkbox" name="envelat_space_features[]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $have, true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
+	}
 	foreach ( array(
+		array( 'envelat-space-features', __( 'What this space has', 'envelat' ), '<fieldset id="envelat-space-features">' . $boxes . '</fieldset>' ),
 		array( 'envelat-space-level', __( 'Wheelchair access', 'envelat' ), $field ),
 		array( 'envelat-space-access', __( 'Accessibility details', 'envelat' ), '<textarea id="envelat-space-access" name="envelat_space_access" rows="3">' . esc_textarea( $text ) . '</textarea>' ),
 	) as list( $id, $label, $input ) ) {
@@ -300,6 +331,10 @@ function envelat_save_space_access( int $term_id ): void {
 	if ( isset( $_POST['envelat_space_level'] ) && is_string( $_POST['envelat_space_level'] ) ) {
 		$level = sanitize_key( $_POST['envelat_space_level'] );
 		update_term_meta( $term_id, 'envelat_access_level', array_key_exists( $level, envelat_access_levels() ) ? $level : '' );
+	}
+	if ( isset( $_POST['envelat_space_features'] ) && is_array( $_POST['envelat_space_features'] ) ) {
+		$chosen = array_map( 'sanitize_key', wp_unslash( $_POST['envelat_space_features'] ) );
+		update_term_meta( $term_id, 'envelat_features', array_values( array_intersect( array_keys( envelat_access_features() ), $chosen ) ) );
 	}
 	if ( isset( $_POST['envelat_space_access'] ) && is_string( $_POST['envelat_space_access'] ) ) {
 		update_term_meta( $term_id, 'envelat_access', wp_slash( sanitize_textarea_field( wp_unslash( $_POST['envelat_space_access'] ) ) ) );
