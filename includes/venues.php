@@ -37,6 +37,9 @@ function envelat_venue_fields(): array {
 		'directions' => __( 'How to get there', 'envelat' ),
 		'access'     => __( 'Accessibility', 'envelat' ),
 		'capacity'   => __( 'Capacity', 'envelat' ),
+		'town'       => __( 'Town, as in the official list', 'envelat' ),
+		'region'     => __( 'Region code (Catalonia: ES-CT)', 'envelat' ),
+		'country'    => __( 'Country (two letters)', 'envelat' ),
 	);
 }
 

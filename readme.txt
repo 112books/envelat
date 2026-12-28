@@ -31,6 +31,8 @@ Envelat publishes the agenda of an organisation that runs activities in its own 
 
 == External services ==
 
+Public holidays: off by default. If you turn it on, your server asks the open data portal of the Government of Catalonia (analisi.transparenciacatalunya.cat) for the holidays of a year and a town, and date.nager.at for the holidays of a year and a country outside Catalonia or when the year is not published yet. No visitor data is sent. [Catalan open data licence](https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies), [Nager.Date](https://date.nager.at).
+
 Maps: the map of a venue is loaded from openstreetmap.org only when the visitor clicks "Show the map". Coordinates are searched on nominatim.openstreetmap.org only when an administrator ticks the box while saving a venue; the address is sent. [Usage policy](https://operations.osmfoundation.org/policies/nominatim/) and [privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
 
 The weather forecast is off by default. Only if you turn it on and give coordinates, your server asks Open-Meteo (api.open-meteo.com) for the forecast, sending the latitude and longitude of your venue. No visitor data is sent. The free Open-Meteo service is only for non-commercial use: [terms](https://open-meteo.com/en/terms) and [privacy policy](https://open-meteo.com/en/terms#privacy).
@@ -48,7 +50,7 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Artists and a video for each event, loaded only on click.
 * Quarterly repetition and moving dates: weekday of the month, nearest weekday and Easter.
 * Start a new series from a date without rewriting past sessions.
-* Holiday and celebration calendars, and your own local holidays.
+* Holiday and celebration calendars, your own local holidays and, if you turn it on, the official public holidays downloaded by town.
 * Organisation details in the setup form; white or dark look.
 * Multi-day events shown properly, optional search and filters for visitors, date on event archives, category mapping when importing.
 * Photo and summary when an event is shared.

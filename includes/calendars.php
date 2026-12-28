@@ -115,8 +115,16 @@ function envelat_observances( string $from, string $to ): array {
 	$calendars = array_intersect_key( envelat_calendars(), array_flip( (array) envelat_setting( 'calendars' ) ) );
 	$found     = array();
 	for ( $year = (int) substr( $from, 0, 4 ); $year <= (int) substr( $to, 0, 4 ); $year++ ) {
-		$days = envelat_custom_days( $year );
+		$days       = envelat_custom_days( $year );
+		$downloaded = envelat_holidays( $year )['days'];
+		foreach ( $downloaded as $day ) {
+			$days[] = $day + array( 'calendar' => 'official' );
+		}
 		foreach ( $calendars as $id => $calendar ) {
+			// Amb els festius oficials de l'any, la llista fixa sobra i podria contradir-los.
+			if ( 'holidays_cat' === $id && $downloaded ) {
+				continue;
+			}
 			foreach ( $calendar['days'] as $rule => $name ) {
 				$days[] = array( 'date' => envelat_day_of( (string) $rule, $year ), 'name' => $name, 'calendar' => $id );
 			}

@@ -162,7 +162,9 @@ function envelat_calendar_view( $atts ): string {
 		return '<a class="' . $class . '" href="' . esc_url( add_query_arg( 'envelat_month', $to->format( 'Y-m' ) ) ) . '">' . esc_html( sprintf( $format, $name ) ) . '</a>';
 	};
 
-	$marked = array();
+	$marked  = array();
+	$sources = envelat_holidays( (int) substr( $month, 0, 4 ) )['sources'];
+	$credit  = $sources ? '<p class="envelat-source"><small>' . esc_html( sprintf( /* translators: %s: origen de les dades. */ __( 'Public holidays: %s', 'envelat' ), implode( ', ', $sources ) ) ) . '</small></p>' : '';
 	foreach ( envelat_observances( "$month-01", $last ) as $observance ) {
 		$marked[ $observance['date'] ][] = $observance['name'];
 	}
@@ -227,6 +229,7 @@ function envelat_calendar_view( $atts ): string {
 		}
 		$out .= '</ul>';
 	}
+	$out .= $credit;
 
 	if ( ! $events ) {
 		return $out . envelat_empty() . envelat_credit() . '</div>';

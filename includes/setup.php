@@ -13,6 +13,10 @@ function envelat_setting( string $key ): mixed {
 		'website'     => '',
 		'services'    => '',
 		'calendars'   => array(),
+		'holidays_auto'   => false,
+		'holiday_country' => 'ES',
+		'holiday_region'  => 'ES-CT',
+		'holiday_town'    => '',
 		'look'        => '',
 		'custom_days' => '',
 		'lat'         => '',
@@ -49,6 +53,11 @@ function envelat_apply_setup( array $input ): void {
 	if ( isset( $input['calendars'] ) ) {
 		$settings['calendars'] = array_values( array_intersect( array_keys( envelat_calendars() ), (array) $input['calendars'] ) );
 	}
+	foreach ( array( 'holiday_country', 'holiday_region', 'holiday_town' ) as $key ) {
+		$value            = sanitize_text_field( $input[ $key ] ?? envelat_setting( $key ) );
+		$settings[ $key ] = 'holiday_town' === $key ? $value : strtoupper( $value );
+	}
+	$settings['holidays_auto'] = ! empty( $input['holidays_auto'] );
 	$settings['custom_days'] = sanitize_textarea_field( $input['custom_days'] ?? envelat_setting( 'custom_days' ) );
 	if ( isset( $input['look'] ) ) {
 		$settings['look'] = in_array( $input['look'], array( 'light', 'dark' ), true ) ? $input['look'] : '';
@@ -222,6 +231,16 @@ function envelat_setup_page(): void {
 	foreach ( envelat_calendars() as $id => $calendar ) {
 		printf( '<p><label><input type="checkbox" name="envelat[calendars][]" value="%s"%s> %s</label></p>', esc_attr( $id ), checked( in_array( $id, (array) envelat_setting( 'calendars' ), true ), true, false ), esc_html( $calendar['label'] ) );
 	}
+	envelat_check( 'holidays_auto', __( 'Download the official public holidays. The year and the town are sent to the Catalan open data portal and, outside Catalonia or if the year is not there yet, the year and country to date.nager.at.', 'envelat' ) );
+	echo '<p>';
+	envelat_field( __( 'Country (two letters)', 'envelat' ), 'envelat[holiday_country]', (string) envelat_setting( 'holiday_country' ), 'text', 'maxlength="2" size="3"' );
+	envelat_field( __( 'Region code (Catalonia: ES-CT)', 'envelat' ), 'envelat[holiday_region]', (string) envelat_setting( 'holiday_region' ), 'text', 'size="8"' );
+	envelat_field( __( 'Town, as in the official list', 'envelat' ), 'envelat[holiday_town]', (string) envelat_setting( 'holiday_town' ), 'text', 'list="envelat-towns" class="regular-text"' );
+	echo '</p><datalist id="envelat-towns">';
+	foreach ( envelat_town_list() as $town ) {
+		echo '<option value="' . esc_attr( $town ) . '">';
+	}
+	echo '</datalist><p class="description">' . esc_html__( 'A venue with its own town uses it instead.', 'envelat' ) . '</p>';
 	echo '<p><label for="envelat-custom_days">' . esc_html__( 'Local holidays and your own days, one per line: 09-24 | Name (every year) or 2027-05-17 | Name (that year only)', 'envelat' ) . '</label><br><textarea id="envelat-custom_days" name="envelat[custom_days]" rows="4" class="large-text">' . esc_textarea( (string) envelat_setting( 'custom_days' ) ) . '</textarea></p>';
 
 	echo '<h2>' . esc_html__( '6. Optional', 'envelat' ) . '</h2>';
