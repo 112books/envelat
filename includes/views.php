@@ -404,6 +404,24 @@ function envelat_content( string $content ): string {
 }
 add_filter( 'the_content', 'envelat_content', 20 );
 
+/** La data de publicació d'una activitat es confon amb la de l'acte: el bloc del tema no la mostra. */
+function envelat_hide_post_date( string $html, array $block, $instance = null ): string {
+	$id = (int) ( $instance->context['postId'] ?? get_the_ID() );
+	return 'envelat_event' === get_post_type( $id ) ? '' : $html;
+}
+add_filter( 'render_block_core/post-date', 'envelat_hide_post_date', 10, 3 );
+
+/** Alguns temes posen un punt al costat de la data: sense ella, quedaria sol. */
+function envelat_hide_date_group( string $html, array $block ): string {
+	$has_date = in_array( 'core/post-date', array_column( $block['innerBlocks'] ?? array(), 'blockName' ), true );
+	if ( ! $has_date || ! is_singular( 'envelat_event' ) ) {
+		return $html;
+	}
+	$left = preg_replace( '/[\s\x{00A0}\x{00B7}\x{2022}|\x{2013}\x{2014}-]+/u', '', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) );
+	return '' === $left ? '' : $html;
+}
+add_filter( 'render_block_core/group', 'envelat_hide_date_group', 10, 2 );
+
 /** L'arxiu d'activitats mostra les que encara no han passat, per data. */
 function envelat_archive_order( WP_Query $query ): void {
 	if ( is_admin() || ! $query->is_main_query() || $query->is_feed() || ! ( $query->is_post_type_archive( 'envelat_event' ) || $query->is_tax( array( 'envelat_type', 'envelat_space' ) ) ) ) {
