@@ -25,6 +25,7 @@ foreach ( array( 'envelat_type', 'envelat_space' ) as $envelat_taxonomy ) {
 }
 
 // Opcions i memòries temporals pròpies.
+// Els calendaris afegits són l'opció envelat_ics: la neteja de sota ja la inclou.
 $envelat_options = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'envelat\\_%' OR option_name LIKE '\\_transient\\_envelat\\_%' OR option_name LIKE '\\_transient\\_timeout\\_envelat\\_%'" );
 foreach ( $envelat_options as $envelat_option ) {
 	delete_option( $envelat_option );

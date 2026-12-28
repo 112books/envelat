@@ -166,7 +166,7 @@ function envelat_calendar_view( $atts ): string {
 	$sources = envelat_holidays( (int) substr( $month, 0, 4 ) )['sources'];
 	$credit  = $sources ? '<p class="envelat-source"><small>' . esc_html( sprintf( /* translators: %s: origen de les dades. */ __( 'Public holidays: %s', 'envelat' ), implode( ', ', $sources ) ) ) . '</small></p>' : '';
 	foreach ( envelat_observances( "$month-01", $last ) as $observance ) {
-		$marked[ $observance['date'] ][] = $observance['name'];
+		$marked[ $observance['date'] ][] = envelat_observance_kind( $observance ) + array( 'name' => $observance['name'] );
 	}
 
 	$out  = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-calendar' ) ) . '">' . ( $filters ? envelat_filters_form() : '' ) . '<div class="envelat-nav">' . $link( $first->modify( '-1 month' ), 'envelat-prev', '‹ %s' );
@@ -199,17 +199,19 @@ function envelat_calendar_view( $atts ): string {
 		}
 		$date = sprintf( '%s-%02d', $month, $n );
 		$observances = '';
-		foreach ( $marked[ $date ] ?? array() as $name ) {
-			$observances .= '<span class="envelat-observance" title="' . esc_attr( $name ) . '"><span>' . esc_html( $name ) . '</span></span>';
+		$holiday     = '';
+		foreach ( $marked[ $date ] ?? array() as $mark ) {
+			$holiday      = 'holiday' === $mark['kind'] ? ' class="envelat-holiday-day"' : $holiday;
+			$observances .= '<span class="envelat-observance envelat-' . $mark['kind'] . '"' . ( $mark['color'] ? ' style="--envelat-o:' . esc_attr( $mark['color'] ) . '"' : '' ) . ' title="' . esc_attr( $mark['name'] ) . '"><span>' . esc_html( $mark['name'] ) . '</span></span>';
 		}
 		if ( empty( $days[ $date ] ) ) {
-			$out .= "<td><span class=\"envelat-num\">$n</span>$observances</td>";
+			$out .= "<td$holiday><span class=\"envelat-num\">$n</span>$observances</td>";
 			continue;
 		}
 		// El dia porta a la primera activitat que comença avui o, si només en continuen, on comença la primera.
 		$shown  = array_map( static fn( $event ) => max( substr( $event['start'], 0, 10 ), "$month-01" ), $days[ $date ] );
 		$target = in_array( $date, $shown, true ) ? $date : $shown[0];
-		$out   .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $target ) . '">' . $n . '</a>' . $observances;
+		$out   .= '<td' . $holiday . '><a class="envelat-num" href="#envelat-' . esc_attr( $target ) . '">' . $n . '</a>' . $observances;
 		foreach ( $days[ $date ] as $event ) {
 			list( , $color ) = envelat_type_of( $event['id'] );
 			// Els dies següents d'una activitat llarga només en recorden el nom.
@@ -224,10 +226,10 @@ function envelat_calendar_view( $atts ): string {
 	// Al mòbil les caselles no tenen lloc per als noms: van en llista.
 	if ( $marked ) {
 		$out .= '<ul class="envelat-observances">';
-		foreach ( $marked as $date => $names ) {
-			$out .= '<li>' . esc_html( envelat_date( 'j F', "$date 12:00" ) . ': ' . implode( ', ', $names ) ) . '</li>';
+		foreach ( $marked as $date => $marks ) {
+			$out .= '<li>' . esc_html( envelat_date( 'j F', "$date 12:00" ) . ': ' . implode( ', ', array_column( $marks, 'name' ) ) ) . '</li>';
 		}
-		$out .= '</ul>';
+		$out .= '</ul>' . envelat_observance_key( array_merge( ...array_values( $marked ) ) );
 	}
 	$out .= $credit;
 
@@ -408,6 +410,30 @@ function envelat_video_html( int $post_id ): string {
 	/* translators: %s: títol de l'activitat. */
 	$title = sprintf( __( 'Video: %s', 'envelat' ), get_post_field( 'post_title', $post_id ) );
 	return envelat_video_facade( '<iframe src="' . esc_url( $player ) . '" title="' . esc_attr( $title ) . '" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>' );
+}
+
+/** Com es pinta un dia assenyalat: festiu, celebració o d'un calendari afegit (amb el seu color i nom). */
+function envelat_observance_kind( array $observance ): array {
+	$calendar = (string) $observance['calendar'];
+	if ( str_starts_with( $calendar, 'ics:' ) ) {
+		$added = envelat_ics_calendars()[ substr( $calendar, 4 ) ] ?? array();
+		return array( 'kind' => 'imported', 'color' => (string) ( $added['color'] ?? '' ), 'calendar' => (string) ( $added['name'] ?? '' ) );
+	}
+	$holiday = in_array( $calendar, array( 'official', 'holidays_cat' ), true );
+	return array(
+		'kind'     => $holiday ? 'holiday' : 'celebration',
+		'color'    => '',
+		'calendar' => $holiday ? __( 'Public holiday', 'envelat' ) : __( 'Celebration', 'envelat' ),
+	);
+}
+
+/** La llegenda dels dies assenyalats que surten aquest mes. */
+function envelat_observance_key( array $marks ): string {
+	$items = array();
+	foreach ( $marks as $mark ) {
+		$items[ $mark['calendar'] ] = '<li class="envelat-' . $mark['kind'] . '"' . ( $mark['color'] ? ' style="--envelat-o:' . esc_attr( $mark['color'] ) . '"' : '' ) . '>' . esc_html( $mark['calendar'] ) . '</li>';
+	}
+	return '<ul class="envelat-key">' . implode( '', $items ) . '</ul>';
 }
 
 /** Canvia els marcs externs per un botó: no es carrega res fins que es clica. */

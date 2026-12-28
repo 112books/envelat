@@ -42,7 +42,14 @@
 .envelat-dark { background: #141414; color: #f2f2f2; padding: 16px; }
 .envelat-light a, .envelat-dark a { color: inherit; }
 .envelat-dark :where(.envelat-btn) { background: #f2f2f2; color: #141414; }
-.envelat-observance { display: block; font-size: .75em; line-height: 1.3; font-weight: 700; border-left: 4px solid currentColor; padding-left: 5px; margin-top: 4px; }
+/* Dies assenyalats: mai amb la ratlla de color de les activitats, i no són enllaços. */
+.envelat-observance { display: block; font-size: .72em; line-height: 1.3; margin-top: 4px; }
+.envelat-holiday { font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.envelat-celebration, .envelat-imported { font-style: italic; }
+.envelat-celebration::before, .envelat-imported::before, .envelat-key li::before { content: "\25C6"; font-style: normal; margin-right: 4px; color: var(--envelat-o, currentColor); }
+.envelat-calendar td.envelat-holiday-day { background: color-mix(in srgb, currentColor 8%, transparent); }
+.envelat .envelat-key { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; font-size: .8em; }
+.envelat-key li.envelat-holiday::before { content: ""; display: inline-block; width: 12px; height: 12px; background: color-mix(in srgb, currentColor 16%, transparent); vertical-align: -1px; margin-right: 6px; }
 .envelat .envelat-observances { display: none; }
 .envelat-venue { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); background: color-mix(in srgb, currentColor 4%, transparent); padding: 16px; margin: 16px 0; }
 .envelat-venue h2 { font-size: 1.1em; margin: 0 0 8px; }
@@ -50,7 +57,8 @@
 .envelat-map-frame { width: 100%; height: 320px; border: 0; }
 
 @media (max-width: 600px) {
-	.envelat-observance { width: 10px; height: 4px; padding: 0; border: 0; background: currentColor; }
+	.envelat-observance { width: 10px; height: 4px; background: var(--envelat-o, currentColor); }
+	.envelat-observance::before { content: none; }
 	.envelat-observance span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.envelat .envelat-observances { display: block; font-size: .9em; margin: 12px 0; }
 	.envelat-title { font-size: 1.1em; }

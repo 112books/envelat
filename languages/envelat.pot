@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 14:22+0100\n"
+"POT-Creation-Date: 2026-12-28 14:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -420,7 +420,8 @@ msgstr ""
 msgid "Artists or companies"
 msgstr ""
 
-#: includes/editor.php:282 includes/setup.php:141 includes/setup.php:163
+#: includes/editor.php:282 includes/ics.php:174 includes/ics.php:182
+#: includes/setup.php:141 includes/setup.php:163
 msgid "Name"
 msgstr ""
 
@@ -501,7 +502,8 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: includes/extras.php:228 includes/import-tec.php:352 includes/setup.php:119
+#: includes/extras.php:228 includes/ics.php:192 includes/import-tec.php:352
+#: includes/setup.php:119
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -509,13 +511,70 @@ msgstr ""
 msgid "Upcoming events"
 msgstr ""
 
-#: includes/holidays.php:92
+#: includes/holidays.php:92 includes/views.php:426
 msgid "Public holiday"
 msgstr ""
 
 #: includes/holidays.php:114
 #, php-format
 msgid "Local holiday (%s)"
+msgstr ""
+
+#: includes/ics.php:159 includes/ics.php:164
+msgid "Calendars"
+msgstr ""
+
+#: includes/ics.php:164
+msgid ""
+"Add the .ics calendar of your town hall or of an organisation by its "
+"address, or upload your own file. Their days are marked in the agenda, apart "
+"from the events."
+msgstr ""
+
+#: includes/ics.php:168
+msgid ""
+"The calendar could not be added: give a name and an address or a valid .ics "
+"file."
+msgstr ""
+
+#: includes/ics.php:168 includes/setup.php:155
+msgid "Saved."
+msgstr ""
+
+#: includes/ics.php:174
+msgid "Source"
+msgstr ""
+
+#: includes/ics.php:174
+msgid "Days read"
+msgstr ""
+
+#: includes/ics.php:176
+msgid "Uploaded file"
+msgstr ""
+
+#: includes/ics.php:176
+msgid "Remove"
+msgstr ""
+
+#: includes/ics.php:180
+msgid "Add a calendar"
+msgstr ""
+
+#: includes/ics.php:183
+msgid "Address of the calendar (.ics)"
+msgstr ""
+
+#: includes/ics.php:184
+msgid "Or upload a file"
+msgstr ""
+
+#: includes/ics.php:185 includes/setup.php:144
+msgid "Colour"
+msgstr ""
+
+#: includes/ics.php:186
+msgid "Add calendar"
 msgstr ""
 
 #: includes/import-tec.php:126
@@ -580,20 +639,12 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: includes/setup.php:144
-msgid "Colour"
-msgstr ""
-
 #: includes/setup.php:152 includes/setup.php:274
 msgid "Envelat settings"
 msgstr ""
 
 #: includes/setup.php:152
 msgid "Set up Envelat"
-msgstr ""
-
-#: includes/setup.php:155
-msgid "Saved."
 msgstr ""
 
 #: includes/setup.php:157
@@ -654,7 +705,7 @@ msgstr ""
 msgid "Venue name"
 msgstr ""
 
-#: includes/setup.php:226 includes/venues.php:37 includes/views.php:280
+#: includes/setup.php:226 includes/venues.php:37 includes/views.php:282
 msgid "How to get there"
 msgstr ""
 
@@ -767,7 +818,7 @@ msgstr ""
 msgid "Longitude"
 msgstr ""
 
-#: includes/venues.php:38 includes/views.php:283
+#: includes/venues.php:38 includes/views.php:285
 msgid "Accessibility"
 msgstr ""
 
@@ -803,110 +854,114 @@ msgstr ""
 msgid "Public holidays: %s"
 msgstr ""
 
-#: includes/views.php:295
+#: includes/views.php:297
 #, php-format
 msgid "Map of %s"
 msgstr ""
 
-#: includes/views.php:296
+#: includes/views.php:298
 msgid "Show the map"
 msgstr ""
 
-#: includes/views.php:296
+#: includes/views.php:298
 msgid "The map is from OpenStreetMap and is not loaded until you ask for it."
 msgstr ""
 
-#: includes/views.php:300
+#: includes/views.php:302
 msgid "Directions on openstreetmap.org"
 msgstr ""
 
-#: includes/views.php:324
+#: includes/views.php:326
 msgid "Repeats weekly"
 msgstr ""
 
-#: includes/views.php:325
+#: includes/views.php:327
 msgid "Repeats monthly"
 msgstr ""
 
-#: includes/views.php:326
+#: includes/views.php:328
 msgid "Repeats quarterly"
 msgstr ""
 
-#: includes/views.php:327
+#: includes/views.php:329
 msgid "Repeats yearly"
 msgstr ""
 
-#: includes/views.php:350
+#: includes/views.php:352
 msgid "When"
 msgstr ""
 
-#: includes/views.php:355
+#: includes/views.php:357
 msgid "Where"
 msgstr ""
 
-#: includes/views.php:358
+#: includes/views.php:360
 msgid "Price"
 msgstr ""
 
-#: includes/views.php:360
+#: includes/views.php:362
 msgid "Artists"
 msgstr ""
 
-#: includes/views.php:373
+#: includes/views.php:375
 msgid "Add to my calendar"
 msgstr ""
 
-#: includes/views.php:409
+#: includes/views.php:411
 #, php-format
 msgid "Video: %s"
 msgstr ""
 
 #: includes/views.php:426
+msgid "Celebration"
+msgstr ""
+
+#: includes/views.php:452
 #, php-format
 msgid "Load video from %s"
 msgstr ""
 
-#: includes/views.php:490
+#: includes/views.php:516
 msgid "Events calendar"
 msgstr ""
 
-#: includes/views.php:491
+#: includes/views.php:517
 msgid "Events list"
 msgstr ""
 
-#: includes/views.php:492
+#: includes/views.php:518
 msgid "Weather forecast"
 msgstr ""
 
-#: includes/views.php:493
+#: includes/views.php:519
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr ""
 
-#: includes/views.php:494
+#: includes/views.php:520
 msgid "Which events"
 msgstr ""
 
-#: includes/views.php:495
+#: includes/views.php:521
 msgid "Upcoming"
 msgstr ""
 
-#: includes/views.php:496
+#: includes/views.php:522
 msgid "Past"
 msgstr ""
 
-#: includes/views.php:497
+#: includes/views.php:523
 msgid "Event type (slug)"
 msgstr ""
 
-#: includes/views.php:498
+#: includes/views.php:524
 msgid "Space (slug)"
 msgstr ""
 
-#: includes/views.php:499
+#: includes/views.php:525
 msgid "How many"
 msgstr ""
 
-#: includes/views.php:500
+#: includes/views.php:526
 msgid "Search and filters for visitors"
 msgstr ""
 

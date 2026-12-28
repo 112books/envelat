@@ -116,6 +116,7 @@ function envelat_observances( string $from, string $to ): array {
 	$found     = array();
 	for ( $year = (int) substr( $from, 0, 4 ); $year <= (int) substr( $to, 0, 4 ); $year++ ) {
 		$days       = envelat_custom_days( $year );
+		$days       = array_merge( $days, envelat_ics_days( $year ) );
 		$downloaded = envelat_holidays( $year )['days'];
 		foreach ( $downloaded as $day ) {
 			$days[] = $day + array( 'calendar' => 'official' );

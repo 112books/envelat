@@ -29,7 +29,7 @@ class PublicVenueTest extends Envelat_TestCase {
 	public function test_the_calendar_marks_the_days_of_the_active_calendars(): void {
 		envelat_apply_setup( array( 'custom_days' => '2030-01-15 | Festa & ball' ) );
 		$html = envelat_calendar_view( array( 'month' => '2030-01' ) );
-		$this->assertStringContainsString( 'class="envelat-observance"', $html );
+		$this->assertStringContainsString( 'envelat-observance envelat-celebration', $html );
 		$this->assertStringContainsString( 'Festa &amp; ball', $html );
 	}
 
