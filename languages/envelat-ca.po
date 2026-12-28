@@ -45,6 +45,10 @@ msgstr "La nostra contrasenya de confiança"
 msgid "Privacy policy"
 msgstr "Política de privadesa"
 
+#: includes/brand.php:115 includes/portal.php:182
+msgid "Your details"
+msgstr "Les teves dades"
+
 #. translators: 1: nom de l'entitat, 2: correu de contacte.
 #: includes/consent.php:30
 #, php-format
