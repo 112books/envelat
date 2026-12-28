@@ -16,7 +16,7 @@ class ReachTest extends Envelat_TestCase {
 		foreach ( array( 'list', 'columns', 'cards', 'slider' ) as $view ) {
 			$this->assertStringContainsString( "envelat-view-$view", envelat_list_view( array( 'view' => $view ) ), $view );
 		}
-		$this->assertStringContainsString( 'envelat-view-list', envelat_list_view( array( 'view' => 'res' ) ) );
+		$this->assertStringContainsString( 'envelat-view-columns', envelat_list_view( array( 'view' => 'res' ) ) );
 	}
 
 	public function test_the_default_view_is_a_setting_and_visitors_can_switch(): void {
@@ -29,7 +29,7 @@ class ReachTest extends Envelat_TestCase {
 		}
 		$this->assertStringContainsString( 'aria-pressed="true"', $html );
 		envelat_apply_setup( array( 'list_view' => 'x' ) );
-		$this->assertSame( 'list', envelat_setting( 'list_view' ) );
+		$this->assertSame( 'columns', envelat_setting( 'list_view' ) );
 	}
 
 	public function test_the_slider_keeps_the_last_two_past_before_the_next_one(): void {

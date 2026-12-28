@@ -18,7 +18,7 @@ function envelat_setting( string $key ): mixed {
 		'holiday_region'  => 'ES-CT',
 		'holiday_town'    => '',
 		'look'        => '',
-		'list_view'   => 'list',
+		'list_view'   => 'columns',
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -64,7 +64,7 @@ function envelat_apply_setup( array $input ): void {
 		$settings['look'] = in_array( $input['look'], array( 'light', 'dark' ), true ) ? $input['look'] : '';
 	}
 	if ( isset( $input['list_view'] ) ) {
-		$settings['list_view'] = array_key_exists( $input['list_view'], envelat_views() ) ? $input['list_view'] : 'list';
+		$settings['list_view'] = array_key_exists( $input['list_view'], envelat_views() ) ? $input['list_view'] : 'columns';
 	}
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
