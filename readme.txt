@@ -30,6 +30,8 @@ Envelat publishes the agenda of an organisation that runs activities in its own 
 
 == External services ==
 
+Maps: the map of a venue is loaded from openstreetmap.org only when the visitor clicks "Show the map". Coordinates are searched on nominatim.openstreetmap.org only when an administrator ticks the box while saving a venue; the address is sent. [Usage policy](https://operations.osmfoundation.org/policies/nominatim/) and [privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
+
 The weather forecast is off by default. Only if you turn it on and give coordinates, your server asks Open-Meteo (api.open-meteo.com) for the forecast, sending the latitude and longitude of your venue. No visitor data is sent. The free Open-Meteo service is only for non-commercial use: [terms](https://open-meteo.com/en/terms) and [privacy policy](https://open-meteo.com/en/terms#privacy).
 
 == Frequently Asked Questions ==

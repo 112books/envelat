@@ -58,6 +58,37 @@ function envelat_save_venue( int $id, array $input ): void {
 	}
 }
 
+/**
+ * Coordenades d'una adreça segons Nominatim (OpenStreetMap): una sola consulta, només quan es demana, i desada.
+ *
+ * @return array{lat?:string,lon?:string} buit si no es troben.
+ */
+function envelat_geocode( string $address ): array {
+	$address = trim( $address );
+	if ( '' === $address ) {
+		return array();
+	}
+	$key    = 'envelat_geo_' . md5( $address );
+	$cached = get_transient( $key );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+	$url      = apply_filters( 'envelat_geocoder_url', 'https://nominatim.openstreetmap.org/search' );
+	$response = wp_remote_get(
+		add_query_arg( array( 'format' => 'jsonv2', 'limit' => 1, 'q' => rawurlencode( $address ) ), $url ),
+		array( 'timeout' => 8, 'user-agent' => 'Envelat/' . ENVELAT_VERSION . ' (' . home_url( '/' ) . ')' )
+	);
+	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		return array();
+	}
+	$found  = json_decode( wp_remote_retrieve_body( $response ), true );
+	$lat    = envelat_clean_coordinate( $found[0]['lat'] ?? '', 90 );
+	$lon    = envelat_clean_coordinate( $found[0]['lon'] ?? '', 180 );
+	$result = '' !== $lat && '' !== $lon ? array( 'lat' => $lat, 'lon' => $lon ) : array();
+	set_transient( $key, $result, MONTH_IN_SECONDS );
+	return $result;
+}
+
 /** Retorna l'id de la seu amb aquest nom, creant-la si cal; 0 si no es pot. */
 function envelat_ensure_venue( string $name ): int {
 	$name = sanitize_text_field( $name );
@@ -97,6 +128,13 @@ function envelat_venue_meta_box( WP_Post $post ): void {
 	}
 }
 
+function envelat_venue_geocode_field( WP_Post $post ): void {
+	if ( 'envelat_venue' === $post->post_type ) {
+		echo '<p><label><input type="checkbox" name="envelat_geocode" value="1"> ' . esc_html__( 'Find the coordinates from the address when saving (sends the address to OpenStreetMap)', 'envelat' ) . '</label></p>';
+	}
+}
+add_action( 'edit_form_after_title', 'envelat_venue_geocode_field' );
+
 function envelat_add_venue_box(): void {
 	add_meta_box( 'envelat-venue', __( 'Venue details', 'envelat' ), 'envelat_venue_meta_box', 'envelat_venue', 'normal', 'high' );
 }
@@ -106,7 +144,11 @@ function envelat_venue_save_post( int $post_id ): void {
 	if ( ! isset( $_POST['envelat_venue_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['envelat_venue_nonce'] ), 'envelat_venue' ) ) {
 		return;
 	}
-	envelat_save_venue( $post_id, (array) wp_unslash( $_POST['envelat_venue'] ?? array() ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$input = (array) wp_unslash( $_POST['envelat_venue'] ?? array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( ! empty( $_POST['envelat_geocode'] ) ) {
+		$input = envelat_geocode( sanitize_text_field( $input['address'] ?? '' ) ) + $input;
+	}
+	envelat_save_venue( $post_id, $input );
 }
 add_action( 'save_post_envelat_venue', 'envelat_venue_save_post' );
 

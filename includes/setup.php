@@ -13,6 +13,7 @@ function envelat_setting( string $key ): mixed {
 		'website'     => '',
 		'services'    => '',
 		'calendars'   => array(),
+		'look'        => '',
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -49,6 +50,9 @@ function envelat_apply_setup( array $input ): void {
 		$settings['calendars'] = array_values( array_intersect( array_keys( envelat_calendars() ), (array) $input['calendars'] ) );
 	}
 	$settings['custom_days'] = sanitize_textarea_field( $input['custom_days'] ?? envelat_setting( 'custom_days' ) );
+	if ( isset( $input['look'] ) ) {
+		$settings['look'] = in_array( $input['look'], array( 'light', 'dark' ), true ) ? $input['look'] : '';
+	}
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
@@ -221,6 +225,18 @@ function envelat_setup_page(): void {
 	echo '<p><label for="envelat-custom_days">' . esc_html__( 'Local holidays and your own days, one per line: 09-24 | Name (every year) or 2027-05-17 | Name (that year only)', 'envelat' ) . '</label><br><textarea id="envelat-custom_days" name="envelat[custom_days]" rows="4" class="large-text">' . esc_textarea( (string) envelat_setting( 'custom_days' ) ) . '</textarea></p>';
 
 	echo '<h2>' . esc_html__( '6. Optional', 'envelat' ) . '</h2>';
+	echo '<p>';
+	envelat_select(
+		__( 'Look of the agenda', 'envelat' ),
+		'envelat[look]',
+		array(
+			''      => __( 'Same as the theme', 'envelat' ),
+			'light' => __( 'White', 'envelat' ),
+			'dark'  => __( 'Dark', 'envelat' ),
+		),
+		(string) envelat_setting( 'look' )
+	);
+	echo '</p>';
 	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );
 	envelat_check( 'for_profit', __( 'We are a for-profit organisation.', 'envelat' ) );

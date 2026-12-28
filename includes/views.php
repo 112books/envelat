@@ -107,7 +107,7 @@ function envelat_list_view( $atts ): string {
 
 	$events = array_filter( envelat_events( $args ), static fn( $event ) => ( $event['end'] < $now ) === $past );
 	$events = array_slice( $events, 0, $limit );
-	return '<div class="envelat">' . ( $filters ? envelat_filters_form() : '' ) . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . envelat_credit() . '</div>';
+	return '<div class="' . esc_attr( envelat_wrap_class() ) . '">' . ( $filters ? envelat_filters_form() : '' ) . ( $events ? '<ul class="envelat-list">' . envelat_items( $events ) . '</ul>' : envelat_empty() ) . envelat_credit() . '</div>';
 }
 
 function envelat_month_of( string $value ): string {
@@ -162,7 +162,12 @@ function envelat_calendar_view( $atts ): string {
 		return '<a class="' . $class . '" href="' . esc_url( add_query_arg( 'envelat_month', $to->format( 'Y-m' ) ) ) . '">' . esc_html( sprintf( $format, $name ) ) . '</a>';
 	};
 
-	$out  = '<div class="envelat envelat-calendar">' . ( $filters ? envelat_filters_form() : '' ) . '<div class="envelat-nav">' . $link( $first->modify( '-1 month' ), 'envelat-prev', '‹ %s' );
+	$marked = array();
+	foreach ( envelat_observances( "$month-01", $last ) as $observance ) {
+		$marked[ $observance['date'] ][] = $observance['name'];
+	}
+
+	$out  = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-calendar' ) ) . '">' . ( $filters ? envelat_filters_form() : '' ) . '<div class="envelat-nav">' . $link( $first->modify( '-1 month' ), 'envelat-prev', '‹ %s' );
 	$out .= '<span class="envelat-title" aria-hidden="true">' . esc_html( $title ) . '</span>';
 	$out .= $link( $first->modify( '+1 month' ), 'envelat-next', '%s ›' ) . '</div>';
 
@@ -191,14 +196,18 @@ function envelat_calendar_view( $atts ): string {
 			$out .= '</tr><tr>';
 		}
 		$date = sprintf( '%s-%02d', $month, $n );
+		$observances = '';
+		foreach ( $marked[ $date ] ?? array() as $name ) {
+			$observances .= '<span class="envelat-observance" title="' . esc_attr( $name ) . '"><span>' . esc_html( $name ) . '</span></span>';
+		}
 		if ( empty( $days[ $date ] ) ) {
-			$out .= "<td><span class=\"envelat-num\">$n</span></td>";
+			$out .= "<td><span class=\"envelat-num\">$n</span>$observances</td>";
 			continue;
 		}
 		// El dia porta a la primera activitat que comença avui o, si només en continuen, on comença la primera.
 		$shown  = array_map( static fn( $event ) => max( substr( $event['start'], 0, 10 ), "$month-01" ), $days[ $date ] );
 		$target = in_array( $date, $shown, true ) ? $date : $shown[0];
-		$out   .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $target ) . '">' . $n . '</a>';
+		$out   .= '<td><a class="envelat-num" href="#envelat-' . esc_attr( $target ) . '">' . $n . '</a>' . $observances;
 		foreach ( $days[ $date ] as $event ) {
 			list( , $color ) = envelat_type_of( $event['id'] );
 			// Els dies següents d'una activitat llarga només en recorden el nom.
@@ -210,6 +219,14 @@ function envelat_calendar_view( $atts ): string {
 		$out .= '</td>';
 	}
 	$out .= str_repeat( '<td></td>', ( 7 - ( $blank + $length ) % 7 ) % 7 ) . '</tr></tbody></table>';
+	// Al mòbil les caselles no tenen lloc per als noms: van en llista.
+	if ( $marked ) {
+		$out .= '<ul class="envelat-observances">';
+		foreach ( $marked as $date => $names ) {
+			$out .= '<li>' . esc_html( envelat_date( 'j F', "$date 12:00" ) . ': ' . implode( ', ', $names ) ) . '</li>';
+		}
+		$out .= '</ul>';
+	}
 
 	if ( ! $events ) {
 		return $out . envelat_empty() . envelat_credit() . '</div>';
@@ -225,6 +242,61 @@ function envelat_calendar_view( $atts ): string {
 		$seen[ $date ] = true;
 	}
 	return $out . '<ul class="envelat-list envelat-month-list">' . $items . '</ul>' . envelat_credit() . '</div>';
+}
+
+/** Classes del contenidor: l'aspecte triat als ajustos, o el del tema. */
+function envelat_wrap_class( string $extra = '' ): string {
+	$look = (string) envelat_setting( 'look' );
+	return trim( 'envelat ' . $extra . ( $look ? " envelat-$look" : '' ) );
+}
+
+function envelat_artists_html( int $post_id ): string {
+	$names = array();
+	foreach ( (array) ( get_post_meta( $post_id, 'envelat_artists', true ) ?: array() ) as $artist ) {
+		$names[] = $artist['url'] ? '<a href="' . esc_url( $artist['url'] ) . '" rel="noopener">' . esc_html( $artist['name'] ) . '</a>' : esc_html( $artist['name'] );
+	}
+	return implode( ' · ', $names );
+}
+
+/** Caixa "Com arribar-hi" de la seu de l'activitat. El mapa no es carrega fins que es demana. */
+function envelat_venue_box( int $post_id ): string {
+	$venue = envelat_event_venue( $post_id );
+	if ( ! $venue ) {
+		return '';
+	}
+	$get        = static fn( $key ) => (string) get_post_meta( $venue, "envelat_$key", true );
+	$lat        = $get( 'lat' );
+	$lon        = $get( 'lon' );
+	$address    = $get( 'address' );
+	$coords     = '' !== $lat && '' !== $lon;
+	$directions = $get( 'directions' );
+	$access     = $get( 'access' );
+	if ( ! $coords && ! $address && ! $directions && ! $access ) {
+		return '';
+	}
+	$out  = '<div class="envelat-venue"><h2>' . esc_html__( 'How to get there', 'envelat' ) . '</h2>';
+	$out .= '<p><strong>' . esc_html( get_the_title( $venue ) ) . '</strong>' . ( $address ? ', ' . esc_html( $address ) : '' ) . '</p>';
+	$out .= $directions ? '<p>' . nl2br( esc_html( $directions ) ) . '</p>' : '';
+	$out .= $access ? '<p>' . esc_html__( 'Accessibility', 'envelat' ) . ': ' . nl2br( esc_html( $access ) ) . '</p>' : '';
+	if ( $coords ) {
+		$box = implode( ',', array( (float) $lon - 0.004, (float) $lat - 0.0025, (float) $lon + 0.004, (float) $lat + 0.0025 ) );
+		$map = add_query_arg(
+			array(
+				'bbox'   => rawurlencode( $box ),
+				'layer'  => 'mapnik',
+				'marker' => rawurlencode( "$lat,$lon" ),
+			),
+			'https://www.openstreetmap.org/export/embed.html'
+		);
+		/* translators: %s: nom de la seu. */
+		$title = sprintf( __( 'Map of %s', 'envelat' ), get_the_title( $venue ) );
+		$out  .= '<p><button type="button" class="envelat-map" data-envelat-map="' . esc_url( $map ) . '" data-title="' . esc_attr( $title ) . '">' . esc_html__( 'Show the map', 'envelat' ) . '</button><br><small>' . esc_html__( 'The map is from OpenStreetMap and is not loaded until you ask for it.', 'envelat' ) . '</small></p>';
+	}
+	if ( $coords || $address ) {
+		$url  = $coords ? 'https://www.openstreetmap.org/directions?to=' . rawurlencode( "$lat,$lon" ) : 'https://www.openstreetmap.org/search?query=' . rawurlencode( $address );
+		$out .= '<p><a href="' . esc_url( $url ) . '" rel="noopener">' . esc_html__( 'Directions on openstreetmap.org', 'envelat' ) . '</a></p>';
+	}
+	return $out . '</div>';
 }
 
 /** Dades de la fitxa: tipus, quan, on, preu i enllaços. */
@@ -267,7 +339,7 @@ function envelat_single_data( int $post_id ): string {
 	}
 
 	list( $type, $color ) = envelat_type_of( $post_id );
-	$out                  = '<div class="envelat envelat-single" style="--envelat-c:' . esc_attr( $color ) . '">';
+	$out                  = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-single' ) ) . '" style="--envelat-c:' . esc_attr( $color ) . '">';
 	if ( $type ) {
 		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 	}
@@ -281,7 +353,9 @@ function envelat_single_data( int $post_id ): string {
 	}
 	$price = envelat_price_label( $post_id );
 	$out  .= $price ? '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( $price ) . '</dd>' : '';
-	$out  .= '</dl>';
+	$artists = envelat_artists_html( $post_id );
+	$out    .= $artists ? '<dt>' . esc_html__( 'Artists', 'envelat' ) . '</dt><dd>' . $artists . '</dd>' : '';
+	$out    .= '</dl>';
 	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
 	// El botó del calendari només té sentit si encara s'ha de fer.
 	$upcoming = 'cancelled' !== envelat_status_of( $post_id ) && (string) get_post_meta( $post_id, 'envelat_until', true ) >= current_datetime()->format( 'Y-m-d H:i' );
@@ -297,7 +371,7 @@ function envelat_single_data( int $post_id ): string {
 		}
 		$out .= '</p>';
 	}
-	return $out . '</div>';
+	return $out . envelat_venue_box( $post_id ) . '</div>';
 }
 
 /** Canvia els marcs externs per un botó: no es carrega res fins que es clica. */

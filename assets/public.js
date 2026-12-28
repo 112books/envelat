@@ -16,3 +16,16 @@ document.addEventListener('click', function (e) {
 	button.replaceWith(frame);
 	frame.focus();
 });
+/* El mapa d'OpenStreetMap només es carrega quan es demana. */
+document.addEventListener('click', function (e) {
+	var button = e.target.closest('[data-envelat-map]');
+	if (!button) { return; }
+	var url = new URL(button.getAttribute('data-envelat-map'), location.href);
+	if (url.protocol !== 'https:') { return; }
+	var frame = document.createElement('iframe');
+	frame.src = url.href;
+	frame.title = button.getAttribute('data-title');
+	frame.className = 'envelat-map-frame';
+	button.replaceWith(frame);
+	frame.focus();
+});
