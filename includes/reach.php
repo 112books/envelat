@@ -18,6 +18,7 @@ function envelat_track( string $action, int $post_id ): string {
 /** Icones pròpies, dibuixades aquí: cap logotip de tercers. */
 function envelat_icon( string $name ): string {
 	$paths = array(
+		'search'   => '<path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21"/>',
 		'calendar' => '<path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/>',
 		'share'    => '<path d="M12 4v11M8 8l4-4 4 4M5 13v7h14v-7"/>',
 		'message'  => '<path d="M4 5h16v12H9l-5 4z"/>',

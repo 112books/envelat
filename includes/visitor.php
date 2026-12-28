@@ -28,17 +28,17 @@ function envelat_filters_form(): string {
 			$out .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( wp_unslash( $value ) ) . '">';
 		}
 	}
-	$out .= '<label>' . esc_html__( 'Search', 'envelat' ) . '<input type="search" name="envelat_s" value="' . esc_attr( $asked['s'] ?? '' ) . '"></label>';
+	$out .= '<label class="envelat-search">' . envelat_icon( 'search' ) . '<span class="envelat-sr">' . esc_html__( 'Search', 'envelat' ) . '</span><input type="search" name="envelat_s" placeholder="' . esc_attr__( 'Search', 'envelat' ) . '" value="' . esc_attr( $asked['s'] ?? '' ) . '"></label>';
 	$lists = array(
-		'type'  => array( 'envelat_type', __( 'Event type', 'envelat' ) ),
-		'space' => array( 'envelat_space', __( 'Space', 'envelat' ) ),
+		'type'  => array( 'envelat_type', __( 'Event type', 'envelat' ), __( 'All types', 'envelat' ) ),
+		'space' => array( 'envelat_space', __( 'Space', 'envelat' ), __( 'All spaces', 'envelat' ) ),
 	);
-	foreach ( $lists as $key => list( $taxonomy, $label ) ) {
+	foreach ( $lists as $key => list( $taxonomy, $label, $all ) ) {
 		$terms = get_terms( array( 'taxonomy' => $taxonomy ) );
 		if ( ! is_array( $terms ) || ! $terms ) {
 			continue;
 		}
-		$out .= '<label>' . esc_html( $label ) . '<select name="envelat_' . $key . '"><option value="">' . esc_html__( 'All', 'envelat' ) . '</option>';
+		$out .= '<label><span class="envelat-sr">' . esc_html( $label ) . '</span><select name="envelat_' . $key . '"><option value="">' . esc_html( $all ) . '</option>';
 		foreach ( $terms as $term ) {
 			$out .= '<option value="' . esc_attr( $term->slug ) . '"' . selected( $asked[ $key ] ?? '', $term->slug, false ) . '>' . esc_html( $term->name ) . '</option>';
 		}

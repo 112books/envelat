@@ -244,7 +244,7 @@ function envelat_calendar_view( $atts ): string {
 		$out .= '</ul>';
 	}
 
-	$week_start = (int) get_option( 'start_of_week' );
+	$week_start = envelat_week_start();
 	$out       .= '<table><caption class="envelat-sr">' . esc_html( $title ) . '</caption><thead><tr>';
 	for ( $i = 0; $i < 7; $i++ ) {
 		$name = $wp_locale->get_weekday( ( $week_start + $i ) % 7 );
@@ -583,6 +583,11 @@ function envelat_register_views(): void {
 			'space'    => __( 'Space (slug)', 'envelat' ),
 			'limit'    => __( 'How many', 'envelat' ),
 			'filters'  => __( 'Search and filters for visitors', 'envelat' ),
+			'view'     => __( 'View', 'envelat' ),
+			'default'  => __( 'The one in Settings', 'envelat' ),
+			'views'    => envelat_views(),
+			'switch'   => __( 'Visitors can change the view', 'envelat' ),
+			'bar'      => __( 'One-line strip', 'envelat' ),
 		)
 	);
 

@@ -19,6 +19,7 @@ function envelat_setting( string $key ): mixed {
 		'holiday_town'    => '',
 		'look'        => '',
 		'list_view'   => 'columns',
+		'week_start'  => '',
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -30,6 +31,12 @@ function envelat_setting( string $key ): mixed {
 	);
 	$saved    = get_option( 'envelat_settings', array() );
 	return is_array( $saved ) && array_key_exists( $key, $saved ) ? $saved[ $key ] : ( $defaults[ $key ] ?? null );
+}
+
+/** Primer dia de la setmana (0 diumenge … 6 dissabte): el de l'Envelat o, si no s'ha triat, el del WordPress. */
+function envelat_week_start(): int {
+	$own = (string) envelat_setting( 'week_start' );
+	return '' === $own ? (int) get_option( 'start_of_week', 1 ) : (int) $own;
 }
 
 function envelat_clean_coordinate( $value, float $limit ): string {
@@ -65,6 +72,9 @@ function envelat_apply_setup( array $input ): void {
 	}
 	if ( isset( $input['list_view'] ) ) {
 		$settings['list_view'] = array_key_exists( $input['list_view'], envelat_views() ) ? $input['list_view'] : 'columns';
+	}
+	if ( isset( $input['week_start'] ) ) {
+		$settings['week_start'] = preg_match( '/^[0-6]$/', (string) $input['week_start'] ) ? (string) $input['week_start'] : '';
 	}
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
@@ -250,6 +260,9 @@ function envelat_setup_page(): void {
 	echo '<h2>' . esc_html__( '6. Optional', 'envelat' ) . '</h2>';
 	echo '<p>';
 	envelat_select( __( 'How event lists are shown by default', 'envelat' ), 'envelat[list_view]', envelat_views(), (string) envelat_setting( 'list_view' ) );
+	echo '</p><p>';
+	global $wp_locale;
+	envelat_select( __( 'First day of the week in the calendar', 'envelat' ), 'envelat[week_start]', array_map( array( $wp_locale, 'get_weekday' ), array_combine( range( 0, 6 ), range( 0, 6 ) ) ), (string) envelat_week_start() );
 	echo '</p><p>';
 	envelat_select(
 		__( 'Look of the agenda', 'envelat' ),

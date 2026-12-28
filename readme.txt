@@ -56,6 +56,10 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Add to Google, Outlook or Apple calendars, share buttons without third party scripts, iCal subscription, RSS and CSV export.
 * Click hooks for your analytics software (GoatCounter or any other).
 * Add .ics calendars by address or file, painted apart from the events.
+* Choose the first day of the week in the calendar.
+* A compact, single-row search and filter bar.
+* A one-line weather strip for the footer: `[envelat_weather view="bar"]`.
+* The list block lets you choose the view and whether visitors can change it.
 * Holiday and celebration calendars, your own local holidays and, if you turn it on, the official public holidays downloaded by town.
 * Organisation details in the setup form; white or dark look.
 * Multi-day events shown properly, optional search and filters for visitors, date on event archives, category mapping when importing.

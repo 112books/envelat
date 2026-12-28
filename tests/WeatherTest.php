@@ -79,4 +79,22 @@ class WeatherTest extends Envelat_TestCase {
 		$this->assertSame( array(), envelat_forecast() );
 		$this->assertSame( '', do_shortcode( '[envelat_weather]' ) );
 	}
+
+	public function test_strip_shows_today_with_icons_for_the_footer(): void {
+		$this->enable();
+		$html = do_shortcode( '[envelat_weather view="bar"]' );
+		$this->assertStringContainsString( 'envelat-weather-bar', $html );
+		$this->assertStringContainsString( '<svg', $html );
+		$this->assertStringContainsString( 'Rain', $html );
+		$this->assertStringContainsString( '7°', $html );
+		$this->assertStringContainsString( '15°', $html );
+		$this->assertStringContainsString( '80%', $html );
+		$this->assertStringContainsString( 'open-meteo.com', $html );
+	}
+
+	public function test_strip_is_empty_without_a_forecast_for_today(): void {
+		$this->enable();
+		$this->response['body'] = str_replace( current_datetime()->format( 'Y-m-d' ), '2000-01-01', $this->response['body'] );
+		$this->assertSame( '', do_shortcode( '[envelat_weather view="bar"]' ) );
+	}
 }

@@ -27,7 +27,9 @@
 		return el(C.ToggleControl, { key: 'filters', label: t.filters, checked: a.filters === 'yes', onChange: function (v) { set({ filters: v ? 'yes' : '' }); } });
 	}
 
-	register('weather', t.weather, function () { return []; });
+	register('weather', t.weather, function (a, set) {
+		return [el(C.ToggleControl, { key: 'view', label: t.bar, checked: a.view === 'bar', onChange: function (v) { set({ view: v ? 'bar' : '' }); } })];
+	});
 	register('calendar', t.calendar, function (a, set) { return [text('month', a, set), text('type', a, set), text('space', a, set), toggle(a, set)]; });
 	register('list', t.list, function (a, set) {
 		return [
@@ -35,6 +37,8 @@
 			text('type', a, set),
 			text('space', a, set),
 			toggle(a, set),
+			el(C.SelectControl, { key: 'view', label: t.view, value: a.view, options: [{ value: '', label: t['default'] }].concat(Object.keys(t.views).map(function (v) { return { value: v, label: t.views[v] }; })), onChange: function (v) { set({ view: v }); } }),
+			el(C.ToggleControl, { key: 'switch', label: t['switch'], checked: a['switch'] === 'yes', onChange: function (v) { set({ 'switch': v ? 'yes' : '' }); } }),
 			el(C.RangeControl, { key: 'limit', label: t.limit, min: 1, max: 50, value: a.limit, onChange: function (v) { set({ limit: v }); } })
 		];
 	});
