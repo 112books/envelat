@@ -126,6 +126,54 @@ function envelat_print_schema(): void {
 }
 add_action( 'wp_head', 'envelat_print_schema' );
 
+/**
+ * Parteix una sèrie: l'activitat s'acaba el dia abans de $date i en neix una altra des d'aquella sessió,
+ * per canviar-ne el dia o l'hora sense reescriure el que ja ha passat.
+ *
+ * @return int id de la sèrie nova; 0 si la data no és una sessió posterior a la primera.
+ */
+function envelat_split_series( int $post_id, string $date ): int {
+	$start  = (string) get_post_meta( $post_id, 'envelat_start', true );
+	$repeat = (array) ( get_post_meta( $post_id, 'envelat_repeat', true ) ?: array() );
+	if ( empty( $repeat['freq'] ) || ! envelat_clean_date( $date ) || $date <= substr( $start, 0, 10 ) ) {
+		return 0;
+	}
+	$end      = (string) get_post_meta( $post_id, 'envelat_end', true ) ?: $start;
+	$sessions = array_column( envelat_occurrences( $start, $end, $repeat, $date, $date ), 'original' );
+	if ( ! in_array( $date, $sessions, true ) ) {
+		return 0;
+	}
+	$copy = envelat_duplicate( $post_id );
+	if ( ! $copy ) {
+		return 0;
+	}
+	$first    = envelat_local_time( $start );
+	$duration = envelat_local_time( $end )->getTimestamp() - $first->getTimestamp();
+	$begin    = envelat_local_time( "$date " . substr( $start, 11 ) );
+	$finish   = $begin->modify( "+$duration seconds" )->format( 'Y-m-d H:i' );
+
+	$old          = $repeat;
+	$old['until'] = envelat_local_time( "$date 00:00" )->modify( '-1 day' )->format( 'Y-m-d' );
+	$old['except'] = array_filter( $repeat['except'] ?? array(), static fn( $day ) => $day < $date, ARRAY_FILTER_USE_KEY );
+	$repeat['except'] = array_filter( $repeat['except'] ?? array(), static fn( $day ) => $day >= $date, ARRAY_FILTER_USE_KEY );
+
+	foreach ( array( array( $post_id, $start, $end, $old ), array( $copy, $begin->format( 'Y-m-d H:i' ), $finish, $repeat ) ) as list( $id, $from, $to, $rule ) ) {
+		$moved = array_column( array_filter( $rule['except'] ?? array() ), 'start' );
+		update_post_meta( $id, 'envelat_start', $from );
+		update_post_meta( $id, 'envelat_end', $to );
+		update_post_meta( $id, 'envelat_repeat', wp_slash( $rule ) );
+		update_post_meta( $id, 'envelat_from', min( array_merge( array( $from ), $moved ) ) );
+		update_post_meta( $id, 'envelat_until', envelat_last_end( $from, $to, $rule ) );
+	}
+	$people = get_post_meta( $post_id, 'envelat_people', true );
+	if ( $people ) {
+		update_post_meta( $copy, 'envelat_people', $people );
+	}
+	wp_update_post( array( 'ID' => $copy, 'post_status' => get_post_status( $post_id ) ) );
+	do_action( 'envelat_series_split', $post_id, $copy, $date );
+	return $copy;
+}
+
 /** Còpia d'una activitat com a esborrany; 0 si no es pot. */
 function envelat_duplicate( int $post_id ): int {
 	$post = get_post( $post_id );

@@ -157,7 +157,14 @@ function envelat_save_post( int $post_id ): void {
 		return;
 	}
 	// Cada camp es neteja a envelat_save_fields.
-	envelat_save_fields( $post_id, (array) wp_unslash( $_POST['envelat'] ?? array() ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$input = (array) wp_unslash( $_POST['envelat'] ?? array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	envelat_save_fields( $post_id, $input );
+	$split = envelat_clean_date( $input['split_from'] ?? '' );
+	if ( $split ) {
+		// Sense el nonce, desar la còpia no torna a aplicar aquest formulari.
+		unset( $_POST['envelat_nonce'] );
+		envelat_split_series( $post_id, $split );
+	}
 }
 add_action( 'save_post_envelat_event', 'envelat_save_post' );
 
@@ -247,7 +254,12 @@ function envelat_meta_box( WP_Post $post ): void {
 		envelat_field( __( 'New end', 'envelat' ), "envelat[repeat][except][$i][end]", $end, 'datetime-local' );
 		echo '</div>';
 	}
-	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p></fieldset></details>';
+	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add exception', 'envelat' ) . '</button></p>';
+	if ( ! empty( $repeat['freq'] ) ) {
+		echo '<p>' . esc_html__( 'To change the day or time without rewriting past sessions, give the first date that changes and save: a second event starts there, ready to edit.', 'envelat' ) . '</p>';
+		envelat_field( __( 'Start a new series from', 'envelat' ), 'envelat[split_from]', '', 'date' );
+	}
+	echo '</fieldset></details>';
 
 	echo '<p>';
 	envelat_field( __( 'Video: a taste of the show (YouTube or Vimeo address)', 'envelat' ), 'envelat[video]', $get( 'envelat_video' ), 'url', 'class="large-text"' );
