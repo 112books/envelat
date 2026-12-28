@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 03:22+0100\n"
+"POT-Creation-Date: 2026-12-28 03:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,7 +64,7 @@ msgstr ""
 msgid "Event types"
 msgstr ""
 
-#: includes/data.php:77 includes/editor.php:142 includes/visitor.php:33
+#: includes/data.php:77 includes/editor.php:143 includes/visitor.php:33
 msgid "Event type"
 msgstr ""
 
@@ -76,166 +76,190 @@ msgstr ""
 msgid "Space"
 msgstr ""
 
-#: includes/editor.php:140
+#: includes/editor.php:141
 msgid "Date and time"
 msgstr ""
 
-#: includes/editor.php:141
+#: includes/editor.php:142
 msgid "Space or external venue"
 msgstr ""
 
-#: includes/editor.php:143
+#: includes/editor.php:144
 msgid "Featured image"
 msgstr ""
 
-#: includes/editor.php:160
+#: includes/editor.php:161
 msgid "When, where and price"
 msgstr ""
 
-#: includes/editor.php:192
+#: includes/editor.php:193
 msgid "Starts"
 msgstr ""
 
-#: includes/editor.php:193
+#: includes/editor.php:194
 msgid "Ends"
 msgstr ""
 
-#: includes/editor.php:194
+#: includes/editor.php:195
 msgid "All day (the times are ignored)"
 msgstr ""
 
-#: includes/editor.php:195
+#: includes/editor.php:196
 msgid "Status"
 msgstr ""
 
-#: includes/editor.php:197
+#: includes/editor.php:198
 msgid "External venue (if it is not one of your spaces)"
 msgstr ""
 
-#: includes/editor.php:198
+#: includes/editor.php:199
 msgid "Price (empty means free)"
 msgstr ""
 
-#: includes/editor.php:201
+#: includes/editor.php:202
 msgid "Conditions for the people in this event (empty uses the general ones)"
 msgstr ""
 
-#: includes/editor.php:203
+#: includes/editor.php:204
 msgid "Repeats"
 msgstr ""
 
-#: includes/editor.php:205
+#: includes/editor.php:206
 msgid "Frequency"
 msgstr ""
 
-#: includes/editor.php:208
+#: includes/editor.php:209
 msgid "Does not repeat"
 msgstr ""
 
-#: includes/editor.php:209
+#: includes/editor.php:210
 msgid "Weekly"
 msgstr ""
 
-#: includes/editor.php:210
+#: includes/editor.php:211
 msgid "Monthly"
 msgstr ""
 
-#: includes/editor.php:211
+#: includes/editor.php:212
 msgid "Quarterly"
 msgstr ""
 
-#: includes/editor.php:212
+#: includes/editor.php:213
 msgid "Yearly"
 msgstr ""
 
-#: includes/editor.php:216
+#: includes/editor.php:217
 msgid "Every (weeks, months, quarters or years)"
 msgstr ""
 
-#: includes/editor.php:217
+#: includes/editor.php:219
+msgid "Which day (taken from the start date)"
+msgstr ""
+
+#: includes/editor.php:222
+msgid "Same day of the month"
+msgstr ""
+
+#: includes/editor.php:223
+msgid "Same weekday of the month (e.g. second Saturday)"
+msgstr ""
+
+#: includes/editor.php:224
+msgid "Last such weekday of the month (e.g. last Sunday)"
+msgstr ""
+
+#: includes/editor.php:225
+msgid "Yearly: same weekday closest to the date"
+msgstr ""
+
+#: includes/editor.php:226
+msgid "Yearly: moves with Easter (Carnival, Corpus...)"
+msgstr ""
+
+#: includes/editor.php:230
 msgid "Until (included)"
 msgstr ""
 
-#: includes/editor.php:218
+#: includes/editor.php:231
 msgid ""
 "Exceptions: give the original date. Leave the new time empty to cancel that "
 "date."
 msgstr ""
 
-#: includes/editor.php:228
+#: includes/editor.php:241
 msgid "Original date"
 msgstr ""
 
-#: includes/editor.php:229
+#: includes/editor.php:242
 msgid "New start"
 msgstr ""
 
-#: includes/editor.php:230
+#: includes/editor.php:243
 msgid "New end"
 msgstr ""
 
-#: includes/editor.php:233
+#: includes/editor.php:246
 msgid "Add exception"
 msgstr ""
 
-#: includes/editor.php:235
+#: includes/editor.php:248
 msgid "Artists or companies"
 msgstr ""
 
-#: includes/editor.php:244 includes/setup.php:121 includes/setup.php:143
+#: includes/editor.php:257 includes/setup.php:121 includes/setup.php:143
 msgid "Name"
 msgstr ""
 
-#: includes/editor.php:245 includes/editor.php:276 includes/setup.php:145
+#: includes/editor.php:258 includes/editor.php:289 includes/setup.php:145
 msgid "Website"
 msgstr ""
 
-#: includes/editor.php:248
+#: includes/editor.php:261
 msgid "Add artist"
 msgstr ""
 
-#: includes/editor.php:250
+#: includes/editor.php:263
 msgid "Links"
 msgstr ""
 
-#: includes/editor.php:259
+#: includes/editor.php:272
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:260 includes/setup.php:146 includes/setup.php:205
+#: includes/editor.php:273 includes/setup.php:146 includes/setup.php:205
 #: includes/venues.php:31
 msgid "Address"
 msgstr ""
 
-#: includes/editor.php:263
+#: includes/editor.php:276
 msgid "Add link"
 msgstr ""
 
-#: includes/editor.php:265
+#: includes/editor.php:278
 msgid "Featured image: recommended size 1600 x 1000 px, landscape."
 msgstr ""
 
-#: includes/editor.php:269
+#: includes/editor.php:282
 msgid "Still missing:"
 msgstr ""
 
-#: includes/editor.php:275
+#: includes/editor.php:288
 msgid "Tickets"
 msgstr ""
 
-#: includes/editor.php:277
+#: includes/editor.php:290
 msgid "Social media"
 msgstr ""
 
-#: includes/editor.php:292
+#: includes/editor.php:305
 msgid "Before publishing, this is missing:"
 msgstr ""
 
-#: includes/editor.php:293
+#: includes/editor.php:306
 msgid "I will complete it"
 msgstr ""
 
-#: includes/editor.php:294
+#: includes/editor.php:307
 msgid "Publish anyway"
 msgstr ""
 

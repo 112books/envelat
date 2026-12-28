@@ -38,6 +38,7 @@ function envelat_clean_repeat( array $input ): array {
 	return array(
 		'freq'     => $freq,
 		'interval' => min( 99, max( 1, (int) ( $input['interval'] ?? 1 ) ) ),
+		'by'       => in_array( $input['by'] ?? '', array( 'nth', 'last', 'near', 'easter' ), true ) ? $input['by'] : '',
 		'until'    => $until,
 		'except'   => $except,
 	);
@@ -214,6 +215,18 @@ function envelat_meta_box( WP_Post $post ): void {
 		(string) ( $repeat['freq'] ?? '' )
 	);
 	envelat_field( __( 'Every (weeks, months, quarters or years)', 'envelat' ), 'envelat[repeat][interval]', (string) ( $repeat['interval'] ?? 1 ), 'number', 'min="1" max="99" class="small-text"' );
+	envelat_select(
+		__( 'Which day (taken from the start date)', 'envelat' ),
+		'envelat[repeat][by]',
+		array(
+			''       => __( 'Same day of the month', 'envelat' ),
+			'nth'    => __( 'Same weekday of the month (e.g. second Saturday)', 'envelat' ),
+			'last'   => __( 'Last such weekday of the month (e.g. last Sunday)', 'envelat' ),
+			'near'   => __( 'Yearly: same weekday closest to the date', 'envelat' ),
+			'easter' => __( 'Yearly: moves with Easter (Carnival, Corpus...)', 'envelat' ),
+		),
+		(string) ( $repeat['by'] ?? '' )
+	);
 	envelat_field( __( 'Until (included)', 'envelat' ), 'envelat[repeat][until]', (string) ( $repeat['until'] ?? '' ), 'date' );
 	echo '<p>' . esc_html__( 'Exceptions: give the original date. Leave the new time empty to cancel that date.', 'envelat' ) . '</p>';
 
