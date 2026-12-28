@@ -19,7 +19,7 @@ class BrandTest extends Envelat_TestCase {
 	}
 
 	private function brand( array $extra = array() ): void {
-		update_option( 'envelat_settings', $extra + array( 'org_name' => 'Ateneu <Prova>', 'address' => 'Carrer 1', 'contact_email' => 'info@example.org', 'brand_color' => '#e75112' ) );
+		update_option( 'envelat_settings', $extra + array( 'org_name' => 'Ateneu <Prova>', 'address' => 'Carrer 1', 'contact_email' => 'info@example.org', 'contact_phone' => '930000000', 'brand_color' => '#e75112' ) );
 	}
 
 	private function person(): int {

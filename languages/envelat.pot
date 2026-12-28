@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: https://linuxbcn.com\n"
-"POT-Creation-Date: 2026-12-28 02:30+0100\n"
+"POT-Creation-Date: 2026-12-28 02:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47,7 +47,7 @@ msgstr ""
 msgid "%s must have told it to you. If it does not match, do not click."
 msgstr ""
 
-#: includes/brand.php:66 includes/people-admin.php:57
+#: includes/brand.php:66 includes/people-admin.php:63
 msgid "Our trust word"
 msgstr ""
 
@@ -55,7 +55,7 @@ msgstr ""
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/brand.php:115 includes/portal.php:182
+#: includes/brand.php:129 includes/portal.php:182
 msgid "Your details"
 msgstr ""
 
@@ -166,7 +166,7 @@ msgstr ""
 msgid "All day (the times are ignored)"
 msgstr ""
 
-#: includes/editor.php:181 includes/people-admin.php:105
+#: includes/editor.php:181 includes/people-admin.php:111
 msgid "Status"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: includes/editor.php:229 includes/people-admin.php:104
+#: includes/editor.php:229 includes/people-admin.php:110
 #: includes/people.php:131
 msgid "Kind"
 msgstr ""
@@ -310,7 +310,7 @@ msgid "Duplicate"
 msgstr ""
 
 #: includes/extras.php:151 includes/import-tec.php:352
-#: includes/people-admin.php:173 includes/setup.php:123
+#: includes/people-admin.php:179 includes/setup.php:123
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -383,155 +383,161 @@ msgid "Import"
 msgstr ""
 
 #. translators: 1: qui envia, 2: entitat.
-#: includes/people-admin.php:35
+#: includes/people-admin.php:41
 #, php-format
 msgid "Sent by %1$s, from %2$s."
 msgstr ""
 
 #. translators: 1: activitat, 2: data.
-#: includes/people-admin.php:37
+#: includes/people-admin.php:43
 #, php-format
 msgid "You get it because you take part in \"%1$s\", on %2$s."
 msgstr ""
 
 #. translators: %s: nom de la persona.
-#: includes/people-admin.php:39 includes/portal.php:205
+#: includes/people-admin.php:45 includes/portal.php:205
 #, php-format
 msgid "Hello, %s"
 msgstr ""
 
-#: includes/people-admin.php:40
+#: includes/people-admin.php:46
 msgid "Check your details and see how we use them. It takes two minutes."
 msgstr ""
 
-#: includes/people-admin.php:42
+#: includes/people-admin.php:48
 msgid "Press the button below."
 msgstr ""
 
-#: includes/people-admin.php:43
+#: includes/people-admin.php:49
 msgid "On the page, ask for the code. It will arrive in a second email."
 msgstr ""
 
-#: includes/people-admin.php:44
+#: includes/people-admin.php:50
 msgid "Type the code and you are in."
 msgstr ""
 
 #. translators: %s: domini del web.
-#: includes/people-admin.php:47
+#: includes/people-admin.php:53
 #, php-format
 msgid ""
 "The button takes you to %s. The link is only yours and works for 30 days. Do "
 "not forward it."
 msgstr ""
 
-#: includes/people-admin.php:48
+#: includes/people-admin.php:54
 msgid "We will never ask you for passwords, card numbers or payments."
 msgstr ""
 
 #. translators: %s: telèfon.
-#: includes/people-admin.php:51
+#: includes/people-admin.php:57
 #, php-format
 msgid "In doubt? Do not click: call us on %s, or reply to this email."
 msgstr ""
 
-#: includes/people-admin.php:52
+#: includes/people-admin.php:58
 msgid "In doubt? Do not click: reply to this email and ask."
 msgstr ""
 
-#: includes/people-admin.php:55
+#: includes/people-admin.php:61
 msgid "Check my details"
 msgstr ""
 
 #. translators: 1: qui envia, 2: entitat, 3: activitat.
-#: includes/people-admin.php:60
+#: includes/people-admin.php:66
 #, php-format
 msgid "%1$s (%2$s): check your details for \"%3$s\""
 msgstr ""
 
 #. translators: 1: qui envia, 2: entitat.
-#: includes/people-admin.php:62
+#: includes/people-admin.php:68
 #, php-format
 msgid "%1$s (%2$s): check your details"
 msgstr ""
 
-#: includes/people-admin.php:103 includes/portal.php:213 includes/setup.php:149
+#: includes/people-admin.php:109 includes/portal.php:213 includes/setup.php:149
 #: includes/setup.php:171
 msgid "Name"
 msgstr ""
 
-#: includes/people-admin.php:118
+#: includes/people-admin.php:124
 msgid "Pending"
 msgstr ""
 
-#: includes/people-admin.php:119
+#: includes/people-admin.php:125
 msgid "Validated"
 msgstr ""
 
-#: includes/people-admin.php:120
+#: includes/people-admin.php:126
 msgid "Consent withdrawn"
 msgstr ""
 
 #. translators: %s: adreça proposada.
-#: includes/people-admin.php:126
+#: includes/people-admin.php:132
 #, php-format
 msgid "Proposes the email %s"
 msgstr ""
 
-#: includes/people-admin.php:129
+#: includes/people-admin.php:135
 msgid "Deletion requested"
 msgstr ""
 
-#: includes/people-admin.php:140
+#: includes/people-admin.php:146
 msgid "Email the link"
 msgstr ""
 
-#: includes/people-admin.php:141
+#: includes/people-admin.php:147
 msgid "Get the link"
 msgstr ""
 
-#: includes/people-admin.php:142
+#: includes/people-admin.php:148
 msgid "Revoke link"
 msgstr ""
 
-#: includes/people-admin.php:143
+#: includes/people-admin.php:149
 msgid "Export data"
 msgstr ""
 
-#: includes/people-admin.php:144
+#: includes/people-admin.php:150
 msgid "Erase"
 msgstr ""
 
-#: includes/people-admin.php:148
+#: includes/people-admin.php:154
 msgid "Erase this person for good?"
 msgstr ""
 
-#: includes/people-admin.php:160
+#: includes/people-admin.php:166
 msgid "Personal link, valid for 30 days. The previous one no longer works."
 msgstr ""
 
-#: includes/people-admin.php:160
+#: includes/people-admin.php:166
 msgid "Personal link"
 msgstr ""
 
-#: includes/people-admin.php:166
+#: includes/people-admin.php:172
 msgid "Back to the list"
 msgstr ""
 
-#: includes/people-admin.php:201
+#: includes/people-admin.php:211
 msgid "Link sent."
 msgstr ""
 
-#: includes/people-admin.php:202
+#: includes/people-admin.php:212
 msgid ""
 "The link could not be sent. Check the email address and that the site can "
 "send mail."
 msgstr ""
 
-#: includes/people-admin.php:203
+#: includes/people-admin.php:213
 msgid "Link revoked."
 msgstr ""
 
-#: includes/people-admin.php:204
+#: includes/people-admin.php:214
+msgid ""
+"Before sending links, fill in the organisation name, contact email and phone "
+"in Events, Settings."
+msgstr ""
+
+#: includes/people-admin.php:215
 msgid "Person erased. Acceptance records are kept."
 msgstr ""
 
@@ -919,11 +925,11 @@ msgid "Dark header"
 msgstr ""
 
 #: includes/setup.php:247
-msgid "Contact email shown to people"
+msgid "Contact email shown to people (required to send links)"
 msgstr ""
 
 #: includes/setup.php:249
-msgid "Phone to check an email is genuine"
+msgid "Phone to check an email is genuine (required to send links)"
 msgstr ""
 
 #: includes/setup.php:250

@@ -6,6 +6,7 @@ class PeopleAdminTest extends Envelat_TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		$this->mails = array();
+		update_option( 'envelat_settings', array( 'org_name' => 'Ateneu', 'contact_email' => 'info@example.org', 'contact_phone' => '930000000' ) );
 		add_filter( 'pre_wp_mail', array( $this, 'mail' ), 10, 2 );
 	}
 

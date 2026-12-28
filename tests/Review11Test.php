@@ -10,6 +10,7 @@ class Review11Test extends Envelat_TestCase {
 		$this->mails = array();
 		$this->fail  = false;
 		delete_option( 'envelat_default_texts' );
+		update_option( 'envelat_settings', array( 'org_name' => 'Ateneu', 'contact_email' => 'info@example.org', 'contact_phone' => '930000000' ) );
 		add_filter( 'pre_wp_mail', array( $this, 'mail' ), 10, 2 );
 	}
 

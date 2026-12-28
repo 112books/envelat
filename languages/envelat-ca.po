@@ -37,7 +37,7 @@ msgstr "taronja,far,riu,auró,àncora,cometa,llimona,port,cedre,oreneta,coure,pr
 msgid "%s must have told it to you. If it does not match, do not click."
 msgstr "%s te l'ha d'haver dit. Si no coincideix, no cliquis."
 
-#: includes/brand.php:66 includes/people-admin.php:57
+#: includes/brand.php:66 includes/people-admin.php:63
 msgid "Our trust word"
 msgstr "La nostra contrasenya de confiança"
 
@@ -45,7 +45,7 @@ msgstr "La nostra contrasenya de confiança"
 msgid "Privacy policy"
 msgstr "Política de privadesa"
 
-#: includes/brand.php:115 includes/portal.php:182
+#: includes/brand.php:129 includes/portal.php:182
 msgid "Your details"
 msgstr "Les teves dades"
 
@@ -156,7 +156,7 @@ msgstr "Acaba"
 msgid "All day (the times are ignored)"
 msgstr "Tot el dia (les hores no compten)"
 
-#: includes/editor.php:181 includes/people-admin.php:105
+#: includes/editor.php:181 includes/people-admin.php:111
 msgid "Status"
 msgstr "Estat"
 
@@ -230,7 +230,7 @@ msgstr "Afegeix una excepció"
 msgid "Links"
 msgstr "Enllaços"
 
-#: includes/editor.php:229 includes/people-admin.php:104
+#: includes/editor.php:229 includes/people-admin.php:110
 #: includes/people.php:131
 msgid "Kind"
 msgstr "Classe"
@@ -300,7 +300,7 @@ msgid "Duplicate"
 msgstr "Duplica"
 
 #: includes/extras.php:151 includes/import-tec.php:352
-#: includes/people-admin.php:173 includes/setup.php:123
+#: includes/people-admin.php:179 includes/setup.php:123
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
 
@@ -373,155 +373,161 @@ msgid "Import"
 msgstr "Importa"
 
 #. translators: 1: qui envia, 2: entitat.
-#: includes/people-admin.php:35
+#: includes/people-admin.php:41
 #, php-format
 msgid "Sent by %1$s, from %2$s."
 msgstr "T'ho envia %1$s, de %2$s."
 
 #. translators: 1: activitat, 2: data.
-#: includes/people-admin.php:37
+#: includes/people-admin.php:43
 #, php-format
 msgid "You get it because you take part in \"%1$s\", on %2$s."
 msgstr "El reps perquè participes a «%1$s», el %2$s."
 
 #. translators: %s: nom de la persona.
-#: includes/people-admin.php:39 includes/portal.php:205
+#: includes/people-admin.php:45 includes/portal.php:205
 #, php-format
 msgid "Hello, %s"
 msgstr "Hola, %s"
 
-#: includes/people-admin.php:40
+#: includes/people-admin.php:46
 msgid "Check your details and see how we use them. It takes two minutes."
 msgstr "Revisa les teves dades i mira com les fem servir. Són dos minuts."
 
-#: includes/people-admin.php:42
+#: includes/people-admin.php:48
 msgid "Press the button below."
 msgstr "Prem el botó de sota."
 
-#: includes/people-admin.php:43
+#: includes/people-admin.php:49
 msgid "On the page, ask for the code. It will arrive in a second email."
 msgstr "A la pàgina, demana el codi. T'arribarà en un segon correu."
 
-#: includes/people-admin.php:44
+#: includes/people-admin.php:50
 msgid "Type the code and you are in."
 msgstr "Escriu el codi i ja hi ets."
 
 #. translators: %s: domini del web.
-#: includes/people-admin.php:47
+#: includes/people-admin.php:53
 #, php-format
 msgid ""
 "The button takes you to %s. The link is only yours and works for 30 days. Do "
 "not forward it."
 msgstr "El botó porta a %s. L'enllaç és només teu i val 30 dies. No el reenviïs."
 
-#: includes/people-admin.php:48
+#: includes/people-admin.php:54
 msgid "We will never ask you for passwords, card numbers or payments."
 msgstr "No et demanarem mai contrasenyes, targetes ni pagaments."
 
 #. translators: %s: telèfon.
-#: includes/people-admin.php:51
+#: includes/people-admin.php:57
 #, php-format
 msgid "In doubt? Do not click: call us on %s, or reply to this email."
 msgstr "Tens dubtes? No cliquis: truca'ns al %s o respon aquest correu."
 
-#: includes/people-admin.php:52
+#: includes/people-admin.php:58
 msgid "In doubt? Do not click: reply to this email and ask."
 msgstr "Tens dubtes? No cliquis: respon aquest correu i pregunta."
 
-#: includes/people-admin.php:55
+#: includes/people-admin.php:61
 msgid "Check my details"
 msgstr "Revisa les meves dades"
 
 #. translators: 1: qui envia, 2: entitat, 3: activitat.
-#: includes/people-admin.php:60
+#: includes/people-admin.php:66
 #, php-format
 msgid "%1$s (%2$s): check your details for \"%3$s\""
 msgstr "%1$s (%2$s): revisa les teves dades per a «%3$s»"
 
 #. translators: 1: qui envia, 2: entitat.
-#: includes/people-admin.php:62
+#: includes/people-admin.php:68
 #, php-format
 msgid "%1$s (%2$s): check your details"
 msgstr "%1$s (%2$s): revisa les teves dades"
 
-#: includes/people-admin.php:103 includes/portal.php:213 includes/setup.php:149
+#: includes/people-admin.php:109 includes/portal.php:213 includes/setup.php:149
 #: includes/setup.php:171
 msgid "Name"
 msgstr "Nom"
 
-#: includes/people-admin.php:118
+#: includes/people-admin.php:124
 msgid "Pending"
 msgstr "Pendent"
 
-#: includes/people-admin.php:119
+#: includes/people-admin.php:125
 msgid "Validated"
 msgstr "Validat"
 
-#: includes/people-admin.php:120
+#: includes/people-admin.php:126
 msgid "Consent withdrawn"
 msgstr "Consentiment retirat"
 
 #. translators: %s: adreça proposada.
-#: includes/people-admin.php:126
+#: includes/people-admin.php:132
 #, php-format
 msgid "Proposes the email %s"
 msgstr "Proposa el correu %s"
 
-#: includes/people-admin.php:129
+#: includes/people-admin.php:135
 msgid "Deletion requested"
 msgstr "Demana l'esborrat"
 
-#: includes/people-admin.php:140
+#: includes/people-admin.php:146
 msgid "Email the link"
 msgstr "Envia l'enllaç per correu"
 
-#: includes/people-admin.php:141
+#: includes/people-admin.php:147
 msgid "Get the link"
 msgstr "Obtén l'enllaç"
 
-#: includes/people-admin.php:142
+#: includes/people-admin.php:148
 msgid "Revoke link"
 msgstr "Revoca l'enllaç"
 
-#: includes/people-admin.php:143
+#: includes/people-admin.php:149
 msgid "Export data"
 msgstr "Exporta les dades"
 
-#: includes/people-admin.php:144
+#: includes/people-admin.php:150
 msgid "Erase"
 msgstr "Esborra"
 
-#: includes/people-admin.php:148
+#: includes/people-admin.php:154
 msgid "Erase this person for good?"
 msgstr "Segur que voleu esborrar aquesta persona?"
 
-#: includes/people-admin.php:160
+#: includes/people-admin.php:166
 msgid "Personal link, valid for 30 days. The previous one no longer works."
 msgstr "Enllaç personal, vàlid 30 dies. L'anterior ja no funciona."
 
-#: includes/people-admin.php:160
+#: includes/people-admin.php:166
 msgid "Personal link"
 msgstr "Enllaç personal"
 
-#: includes/people-admin.php:166
+#: includes/people-admin.php:172
 msgid "Back to the list"
 msgstr "Torna a la llista"
 
-#: includes/people-admin.php:201
+#: includes/people-admin.php:211
 msgid "Link sent."
 msgstr "Enllaç enviat."
 
-#: includes/people-admin.php:202
+#: includes/people-admin.php:212
 msgid ""
 "The link could not be sent. Check the email address and that the site can "
 "send mail."
 msgstr "No s'ha pogut enviar l'enllaç. Comproveu l'adreça i que el web pugui enviar correu."
 
-#: includes/people-admin.php:203
+#: includes/people-admin.php:213
 msgid "Link revoked."
 msgstr "Enllaç revocat."
 
-#: includes/people-admin.php:204
+#: includes/people-admin.php:214
+msgid ""
+"Before sending links, fill in the organisation name, contact email and phone "
+"in Events, Settings."
+msgstr "Abans d'enviar enllaços, ompliu el nom de l'entitat, el correu i el telèfon de contacte a Activitats, Ajustos."
+
+#: includes/people-admin.php:215
 msgid "Person erased. Acceptance records are kept."
 msgstr "Persona esborrada. Els registres d'acceptació es conserven."
 
@@ -909,12 +915,12 @@ msgid "Dark header"
 msgstr "Capçalera fosca"
 
 #: includes/setup.php:247
-msgid "Contact email shown to people"
-msgstr "Correu de contacte que veuen les persones"
+msgid "Contact email shown to people (required to send links)"
+msgstr "Correu de contacte que veuen les persones (cal per enviar enllaços)"
 
 #: includes/setup.php:249
-msgid "Phone to check an email is genuine"
-msgstr "Telèfon per comprovar que un correu és autèntic"
+msgid "Phone to check an email is genuine (required to send links)"
+msgstr "Telèfon per comprovar que un correu és autèntic (cal per enviar enllaços)"
 
 #: includes/setup.php:250
 msgid ""

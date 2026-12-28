@@ -27,6 +27,7 @@ abstract class Envelat_TestCase extends PHPUnit\Framework\TestCase {
 			wp_delete_term( $term->term_id, $term->taxonomy );
 		}
 		delete_option( 'envelat_settings' );
+		delete_option( 'envelat_test_no_contact' );
 		wp_set_current_user( 1 );
 	}
 

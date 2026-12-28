@@ -9,10 +9,16 @@ function envelat_access_url( string $token ): string {
 	return add_query_arg( 'envelat_access', $token, home_url( '/' ) );
 }
 
+/** Hi ha nom d'entitat, correu i telèfon de contacte propis? Sense això no surt cap enllaç. */
+function envelat_contact_ready(): bool {
+	return '' !== (string) envelat_setting( 'org_name' ) && is_email( (string) envelat_setting( 'contact_email' ) ) && '' !== (string) envelat_setting( 'contact_phone' );
+}
+
 /** Envia un enllaç nou per correu (anul·la l'anterior). */
 function envelat_send_link( int $person ): bool {
 	$data = envelat_person( $person );
-	if ( empty( $data['email'] ) ) {
+	// Qui rep el correu ha de poder preguntar a algú de veritat.
+	if ( empty( $data['email'] ) || ! envelat_contact_ready() ) {
 		return false;
 	}
 	$name     = envelat_brand()['name'];
@@ -174,6 +180,10 @@ function envelat_handle_person(): void {
 	}
 	$do   = sanitize_key( $_GET['do'] ?? '' );
 	$done = $do;
+	if ( in_array( $do, array( 'send', 'link' ), true ) && ! envelat_contact_ready() ) {
+		wp_safe_redirect( admin_url( 'edit.php?post_type=envelat_person&envelat_done=contact' ) );
+		exit;
+	}
 	if ( 'send' === $do && ! envelat_send_link( $person ) ) {
 		$done = 'failed';
 	} elseif ( 'revoke' === $do ) {
@@ -201,6 +211,7 @@ function envelat_person_notice(): void {
 		'send'   => array( 'success', __( 'Link sent.', 'envelat' ) ),
 		'failed' => array( 'error', __( 'The link could not be sent. Check the email address and that the site can send mail.', 'envelat' ) ),
 		'revoke' => array( 'success', __( 'Link revoked.', 'envelat' ) ),
+		'contact' => array( 'error', __( 'Before sending links, fill in the organisation name, contact email and phone in Events, Settings.', 'envelat' ) ),
 		'erase'  => array( 'success', __( 'Person erased. Acceptance records are kept.', 'envelat' ) ),
 	);
 	if ( isset( $texts[ $done ] ) ) {
