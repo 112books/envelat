@@ -118,6 +118,11 @@ function envelat_save_fields( int $post_id, array $input ): void {
 
 	$start  = (string) get_post_meta( $post_id, 'envelat_start', true );
 	$repeat = envelat_clean_repeat( (array) ( $input['repeat'] ?? array() ) );
+	// Una sèrie partida no es torna a allargar: l'editor pot reenviar el final d'abans de partir-la.
+	$cut = (string) get_post_meta( $post_id, 'envelat_cut', true );
+	if ( $cut && ! empty( $repeat['freq'] ) && ( empty( $repeat['until'] ) || $repeat['until'] > $cut ) ) {
+		$repeat['until'] = $cut;
+	}
 	// Un final anterior a l'inici faria desaparèixer l'activitat.
 	if ( $start && ! empty( $repeat['until'] ) && $repeat['until'] < substr( $start, 0, 10 ) ) {
 		$repeat['until'] = substr( $start, 0, 10 );

@@ -49,4 +49,26 @@ class SplitTest extends Envelat_TestCase {
 		$this->assertCount( 2, get_posts( array( 'post_type' => 'envelat_event', 'numberposts' => -1 ) ) );
 		$this->assertSame( '2027-01-17', get_post_meta( $old, 'envelat_repeat', true )['until'] );
 	}
+
+	public function test_saving_the_same_stale_form_again_changes_nothing(): void {
+		$old  = $this->weekly();
+		$form = array( 'start' => '2027-01-04 18:00', 'end' => '2027-01-04 19:30', 'split_from' => '2027-01-18', 'repeat' => array( 'freq' => 'weekly', 'until' => '2027-01-31' ) );
+		// L'editor de blocs no refresca la caixa: torna a enviar els valors d'abans de partir.
+		foreach ( array( 1, 2, 3 ) as $time ) {
+			$_POST = array( 'envelat_nonce' => wp_create_nonce( 'envelat_save' ), 'envelat' => wp_slash( $form ) );
+			envelat_save_post( $old );
+		}
+		unset( $form['split_from'] );
+		$_POST = array( 'envelat_nonce' => wp_create_nonce( 'envelat_save' ), 'envelat' => wp_slash( $form ) );
+		envelat_save_post( $old );
+		$_POST = array();
+		$this->assertCount( 2, get_posts( array( 'post_type' => 'envelat_event', 'numberposts' => -1 ) ) );
+		$this->assertSame( '2027-01-17', get_post_meta( $old, 'envelat_repeat', true )['until'] );
+	}
+
+	public function test_a_copy_can_be_made_longer_than_where_the_original_was_cut(): void {
+		$new = envelat_split_series( $this->weekly(), '2027-01-18' );
+		envelat_save_fields( $new, array( 'start' => '2027-01-18 18:00', 'repeat' => array( 'freq' => 'weekly', 'until' => '2027-03-31' ) ) );
+		$this->assertSame( '2027-03-31', get_post_meta( $new, 'envelat_repeat', true )['until'] );
+	}
 }

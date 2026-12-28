@@ -68,3 +68,19 @@
 		warn(keys, button);
 	}, true);
 })();
+/* Després de partir una sèrie, la caixa té dades velles: cal tornar a carregar la pàgina. */
+(function () {
+	if (!window.wp || !wp.data || !wp.data.select('core/edit-post')) { return; }
+	var pending = false;
+	wp.data.subscribe(function () {
+		var store = wp.data.select('core/edit-post');
+		if (!store || !store.isSavingMetaBoxes) { return; }
+		var field = document.querySelector('[name="envelat[split_from]"]');
+		if (store.isSavingMetaBoxes()) {
+			pending = pending || !!(field && field.value);
+		} else if (pending) {
+			pending = false;
+			window.location.reload();
+		}
+	});
+})();

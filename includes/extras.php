@@ -165,6 +165,9 @@ function envelat_split_series( int $post_id, string $date ): int {
 		update_post_meta( $id, 'envelat_from', min( array_merge( array( $from ), $moved ) ) );
 		update_post_meta( $id, 'envelat_until', envelat_last_end( $from, $to, $rule ) );
 	}
+	update_post_meta( $post_id, 'envelat_cut', $old['until'] );
+	// La còpia pot heretar el tall d'una partició anterior, que no li correspon.
+	delete_post_meta( $copy, 'envelat_cut' );
 	$people = get_post_meta( $post_id, 'envelat_people', true );
 	if ( $people ) {
 		update_post_meta( $copy, 'envelat_people', $people );
@@ -195,7 +198,7 @@ function envelat_duplicate( int $post_id ): int {
 		return 0;
 	}
 	// Les marques d'importació no es copien: la còpia és una activitat nova.
-	$skip = array( 'envelat_imported_from', 'envelat_old_slug', 'envelat_people' );
+	$skip = array( 'envelat_imported_from', 'envelat_old_slug', 'envelat_people', 'envelat_cut' );
 	foreach ( get_post_meta( $post_id ) as $key => $values ) {
 		if ( ( str_starts_with( $key, 'envelat_' ) && ! in_array( $key, $skip, true ) ) || '_thumbnail_id' === $key ) {
 			update_post_meta( $copy, $key, wp_slash( maybe_unserialize( $values[0] ) ) );
