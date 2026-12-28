@@ -19,7 +19,7 @@ class SpaceNoteTest extends Envelat_TestCase {
 
 	public function test_a_space_without_a_note_is_plain_text(): void {
 		$html = $this->page( 'Aula', '' );
-		$this->assertStringContainsString( '<dd>Aula</dd>', $html );
+		$this->assertStringContainsString( 'Where:</strong> Aula</p>', $html );
 		$this->assertStringNotContainsString( 'envelat-tip', $html );
 	}
 }

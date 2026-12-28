@@ -81,7 +81,7 @@ function envelat_venue_help(): array {
 		'train'        => $lines,
 		'bikeshare'    => __( 'Example: station 120 m away, on High Street', 'envelat' ),
 		'car_parking_contact' => __( 'An email, a phone number or the address of your form. It is shown to the public as a link.', 'envelat' ),
-		'transit_note' => __( 'Empty shows: We recommend coming by public transport or by bike.', 'envelat' ),
+		'transit_note' => __( 'Empty shows: We recommend coming by public transport, by bike or on foot.', 'envelat' ),
 	);
 }
 
@@ -97,6 +97,13 @@ function envelat_access_levels(): array {
 /** El de l'activitat i, si no en diu cap, el de la seva seu. '' si no consta. */
 function envelat_access_level( int $post_id ): string {
 	$level = (string) get_post_meta( $post_id, 'envelat_access_level', true );
+	$spaces = '' === $level && ! get_post_meta( $post_id, 'envelat_venue_text', true ) ? get_the_terms( $post_id, 'envelat_space' ) : false;
+	foreach ( is_array( $spaces ) ? $spaces : array() as $space ) {
+		$level = (string) get_term_meta( $space->term_id, 'envelat_access_level', true );
+		if ( '' !== $level ) {
+			break;
+		}
+	}
 	if ( '' === $level ) {
 		$venue = envelat_event_venue( $post_id );
 		$level = $venue ? (string) get_post_meta( $venue, 'envelat_access_level', true ) : '';
@@ -264,6 +271,43 @@ function envelat_save_space_note( int $term_id ): void {
 }
 add_action( 'created_envelat_space', 'envelat_save_space_note' );
 add_action( 'edited_envelat_space', 'envelat_save_space_note' );
+
+/** Accés amb cadira de rodes de cada sala, i com és. */
+function envelat_space_access_field( $term = null ): void {
+	$level = $term instanceof WP_Term ? (string) get_term_meta( $term->term_id, 'envelat_access_level', true ) : '';
+	$text  = $term instanceof WP_Term ? (string) get_term_meta( $term->term_id, 'envelat_access', true ) : '';
+	$field = '<select id="envelat-space-level" name="envelat_space_level">';
+	foreach ( array( '' => __( 'The one of the venue', 'envelat' ) ) + envelat_access_levels() as $option => $label ) {
+		$field .= '<option value="' . esc_attr( $option ) . '"' . selected( $level, $option, false ) . '>' . esc_html( $label ) . '</option>';
+	}
+	$field .= '</select>';
+	foreach ( array(
+		array( 'envelat-space-level', __( 'Wheelchair access', 'envelat' ), $field ),
+		array( 'envelat-space-access', __( 'Accessibility details', 'envelat' ), '<textarea id="envelat-space-access" name="envelat_space_access" rows="3">' . esc_textarea( $text ) . '</textarea>' ),
+	) as list( $id, $label, $input ) ) {
+		$label = '<label for="' . $id . '">' . esc_html( $label ) . '</label>';
+		echo $term instanceof WP_Term ? '<tr class="form-field"><th>' . $label . '</th><td>' . $input . '</td></tr>' : '<div class="form-field">' . $label . $input . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escapat en construir.
+	}
+}
+add_action( 'envelat_space_add_form_fields', 'envelat_space_access_field' );
+add_action( 'envelat_space_edit_form_fields', 'envelat_space_access_field' );
+
+function envelat_save_space_access( int $term_id ): void {
+	// phpcs:disable WordPress.Security.NonceVerification -- WordPress ja ha comprovat el nonce del formulari de termes.
+	if ( ! current_user_can( 'manage_categories' ) ) {
+		return;
+	}
+	if ( isset( $_POST['envelat_space_level'] ) && is_string( $_POST['envelat_space_level'] ) ) {
+		$level = sanitize_key( $_POST['envelat_space_level'] );
+		update_term_meta( $term_id, 'envelat_access_level', array_key_exists( $level, envelat_access_levels() ) ? $level : '' );
+	}
+	if ( isset( $_POST['envelat_space_access'] ) && is_string( $_POST['envelat_space_access'] ) ) {
+		update_term_meta( $term_id, 'envelat_access', wp_slash( sanitize_textarea_field( wp_unslash( $_POST['envelat_space_access'] ) ) ) );
+	}
+	// phpcs:enable
+}
+add_action( 'created_envelat_space', 'envelat_save_space_access' );
+add_action( 'edited_envelat_space', 'envelat_save_space_access' );
 
 function envelat_save_space_venue( int $term_id ): void {
 	// WordPress ja ha comprovat el nonce del formulari de termes.

@@ -321,7 +321,7 @@ function envelat_artists_html( int $post_id ): string {
 	foreach ( (array) ( get_post_meta( $post_id, 'envelat_artists', true ) ?: array() ) as $artist ) {
 		$names[] = $artist['url'] ? '<a href="' . esc_url( $artist['url'] ) . '" rel="noopener">' . esc_html( $artist['name'] ) . '</a>' : esc_html( $artist['name'] );
 	}
-	return implode( ' · ', $names );
+	return implode( ', ', $names );
 }
 
 /** El lloc per a la pàgina: les sales amb explicació l'ensenyen en apuntar-hi, tocar-les o amb el tabulador. */
@@ -403,7 +403,7 @@ function envelat_transport_html( int $venue ): string {
 	}
 	$note = $get( 'transit_note' );
 	if ( '' === $note && $public ) {
-		$note = __( 'We recommend coming by public transport or by bike.', 'envelat' );
+		$note = __( 'We recommend coming by public transport, by bike or on foot.', 'envelat' );
 	}
 	return ( $note ? '<p class="envelat-transit-note">' . esc_html( $note ) . '</p>' : '' ) . ( $rows ? '<dl class="envelat-transport">' . $rows . '</dl>' : '' );
 }
@@ -420,16 +420,14 @@ function envelat_venue_box( int $post_id ): string {
 	$address    = $get( 'address' );
 	$coords     = '' !== $lat && '' !== $lon;
 	$directions = $get( 'directions' );
-	$access     = $get( 'access' );
 	$transport  = envelat_transport_html( $venue );
-	if ( ! $coords && ! $address && ! $directions && ! $access && ! $transport ) {
+	if ( ! $coords && ! $address && ! $directions && ! $transport ) {
 		return '';
 	}
 	$out  = '<div class="envelat-venue"><h2>' . esc_html__( 'How to get there', 'envelat' ) . '</h2>';
 	$out .= '<p><strong>' . esc_html( get_the_title( $venue ) ) . '</strong>' . ( $address ? ', ' . esc_html( $address ) : '' ) . '</p>';
 	$out .= $transport;
 	$out .= $directions ? '<p>' . nl2br( esc_html( $directions ) ) . '</p>' : '';
-	$out .= $access ? '<p>' . esc_html__( 'Accessibility', 'envelat' ) . ': ' . nl2br( esc_html( $access ) ) . '</p>' : '';
 	if ( $coords ) {
 		$box = implode( ',', array( (float) $lon - 0.004, (float) $lat - 0.0025, (float) $lon + 0.004, (float) $lat + 0.0025 ) );
 		$map = add_query_arg(
@@ -442,7 +440,7 @@ function envelat_venue_box( int $post_id ): string {
 		);
 		/* translators: %s: nom de la seu. */
 		$title = sprintf( __( 'Map of %s', 'envelat' ), get_the_title( $venue ) );
-		$out  .= '<p><button type="button" class="envelat-map" data-envelat-map="' . esc_url( $map ) . '" data-title="' . esc_attr( $title ) . '">' . esc_html__( 'Show the map', 'envelat' ) . '</button><br><small>' . esc_html__( 'The map is from OpenStreetMap and is not loaded until you ask for it.', 'envelat' ) . '</small></p>';
+		$out  .= '<p class="envelat-map-row"><button type="button" class="envelat-map" data-envelat-map="' . esc_url( $map ) . '" data-title="' . esc_attr( $title ) . '">' . esc_html__( 'Show the map', 'envelat' ) . '</button> <small>' . esc_html__( 'The map is from OpenStreetMap and is not loaded until you ask for it.', 'envelat' ) . '</small></p>';
 	}
 	if ( $coords || $address ) {
 		$url  = $coords ? 'https://www.openstreetmap.org/directions?to=' . rawurlencode( "$lat,$lon" ) : 'https://www.openstreetmap.org/search?query=' . rawurlencode( $address );
@@ -451,11 +449,71 @@ function envelat_venue_box( int $post_id ): string {
 	return $out . '</div>';
 }
 
-/** Dades de la fitxa: tipus, quan, on, preu i enllaços. */
+/** «dv, 4-12-26, 21:00 a 22:30 h»: data curta i hores en una línia. */
+function envelat_short_when( int $post_id, string $start, string $end ): string {
+	/* translators: data curta d'una activitat, amb els codis de date() de PHP. */
+	$format = _x( 'D, j M y', 'short event date', 'envelat' );
+	$day    = static fn( $date ) => str_replace( '.,', ',', envelat_date( $format, $date ) );
+	$other  = substr( $start, 0, 10 ) !== substr( $end, 0, 10 );
+	if ( get_post_meta( $post_id, 'envelat_all_day', true ) ) {
+		return $day( $start ) . ( $other ? ' – ' . $day( $end ) : '' );
+	}
+	$time = get_option( 'time_format' );
+	$from = envelat_date( $time, $start );
+	$to   = envelat_date( $time, $end );
+	if ( $other ) {
+		return $day( $start ) . ', ' . $from . ' – ' . $day( $end ) . ', ' . $to;
+	}
+	if ( $end === $start ) {
+		return $day( $start ) . ', ' . $from;
+	}
+	/* translators: 1: hora d'inici, 2: hora final. */
+	return $day( $start ) . ', ' . sprintf( __( '%1$s to %2$s', 'envelat' ), $from, $to );
+}
+
+/** L'accessibilitat: el nivell i com és cada sala; si cap sala ho explica, el que diu la seu. */
+function envelat_access_html( int $post_id ): string {
+	$level  = envelat_access_level( $post_id );
+	$texts  = array();
+	$spaces = get_post_meta( $post_id, 'envelat_venue_text', true ) ? false : get_the_terms( $post_id, 'envelat_space' );
+	foreach ( is_array( $spaces ) ? $spaces : array() as $space ) {
+		$text = trim( (string) get_term_meta( $space->term_id, 'envelat_access', true ) );
+		if ( '' !== $text ) {
+			$texts[] = '<p><strong>' . esc_html( html_entity_decode( $space->name, ENT_QUOTES, 'UTF-8' ) ) . ':</strong> ' . nl2br( esc_html( $text ) ) . '</p>';
+		}
+	}
+	$venue = envelat_event_venue( $post_id );
+	$whole = $venue ? trim( (string) get_post_meta( $venue, 'envelat_access', true ) ) : '';
+	if ( ! $texts && '' !== $whole ) {
+		$texts[] = '<p>' . nl2br( esc_html( $whole ) ) . '</p>';
+	}
+	if ( ! $level && ! $texts ) {
+		return '';
+	}
+	$line = $level ? '<p class="envelat-access envelat-access-' . esc_attr( $level ) . '">' . envelat_icon( 'access' ) . ' ' . esc_html( envelat_access_levels()[ $level ] ) . '</p>' : '';
+	return '<h2>' . esc_html__( 'Accessibility', 'envelat' ) . '</h2>' . $line . implode( '', $texts );
+}
+
+/** Edat recomanada i, a sota, la nota sobre els menors. */
+function envelat_age_html( int $post_id ): string {
+	$key    = (string) get_post_meta( $post_id, 'envelat_age', true );
+	$age    = envelat_ages()[ $key ] ?? '';
+	$always = envelat_setting( 'accompanied_always' ) && '18' !== $key;
+	$out    = $age ? '<p><strong>' . esc_html( $age ) . '</strong></p>' : '';
+	if ( $always || get_post_meta( $post_id, 'envelat_accompanied', true ) ) {
+		$out .= '<p class="envelat-minors">* ' . esc_html__( 'Minors must always be accompanied by their legal guardians', 'envelat' ) . '</p>';
+	}
+	return $out ? '<div class="envelat-age">' . $out . '</div>' : '';
+}
+
+/**
+ * La pàgina d'una activitat, en aquest ordre: preu, quan, on i artistes; descripció; vídeo; compartir;
+ * i, separats, edat, accessibilitat i com arribar-hi. La imatge i el títol els posa el tema.
+ */
 function envelat_single_data( int $post_id, string $content = '' ): string {
 	$start = (string) get_post_meta( $post_id, 'envelat_start', true );
 	if ( ! $start ) {
-		return '';
+		return $content;
 	}
 	$end    = (string) get_post_meta( $post_id, 'envelat_end', true ) ?: $start;
 	$repeat = (array) ( get_post_meta( $post_id, 'envelat_repeat', true ) ?: array() );
@@ -470,56 +528,32 @@ function envelat_single_data( int $post_id, string $content = '' ): string {
 			$end   = $next[0]['end'];
 		}
 		$notes = array(
-			'weekly'  => __( 'Repeats weekly', 'envelat' ),
-			'monthly' => __( 'Repeats monthly', 'envelat' ),
+			'weekly'    => __( 'Repeats weekly', 'envelat' ),
+			'monthly'   => __( 'Repeats monthly', 'envelat' ),
 			'quarterly' => __( 'Repeats quarterly', 'envelat' ),
-			'yearly'  => __( 'Repeats yearly', 'envelat' ),
+			'yearly'    => __( 'Repeats yearly', 'envelat' ),
 		);
 		$note  = $notes[ $freq ] ?? '';
 	}
 
-	$date_format = 'l, ' . get_option( 'date_format' );
-	$time_format = get_option( 'time_format' );
-	$all_day     = (bool) get_post_meta( $post_id, 'envelat_all_day', true );
-	$when        = envelat_date( $date_format, $start ) . ', ' . envelat_time_label( $post_id, $start );
-	if ( $all_day ) {
-		$when .= substr( $start, 0, 10 ) !== substr( $end, 0, 10 ) ? ' – ' . envelat_date( $date_format, $end ) : '';
-	} elseif ( substr( $start, 0, 10 ) !== substr( $end, 0, 10 ) ) {
-		$when .= ' – ' . envelat_date( $date_format, $end ) . ', ' . envelat_date( $time_format, $end );
-	} elseif ( $end !== $start ) {
-		$when .= ' – ' . envelat_date( $time_format, $end );
-	}
-
 	list( $type, $color ) = envelat_type_of( $post_id );
-	$out                  = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-single' ) ) . '" data-envelat-event="' . (int) $post_id . '" style="--envelat-c:' . esc_attr( $color ) . '">';
+	$style                = '" style="--envelat-c:' . esc_attr( $color ) . '">';
+	$fact                 = static fn( string $label, string $value ) => '<p class="envelat-fact"><strong>' . esc_html( $label ) . ':</strong> ' . $value . '</p>';
+
+	$out = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-single' ) ) . '" data-envelat-event="' . (int) $post_id . $style;
 	if ( $type ) {
 		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 	}
 	$out  .= envelat_status_label( $post_id );
-	$out  .= '<dl><dt>' . esc_html__( 'When', 'envelat' ) . '</dt><dd>' . esc_html( $when );
-	$out  .= $note ? '<br>' . esc_html( $note ) : '';
-	$out  .= '</dd>';
-	$place = envelat_place( $post_id );
-	if ( $place ) {
-		$out .= '<dt>' . esc_html__( 'Where', 'envelat' ) . '</dt><dd>' . envelat_place_html( $post_id ) . '</dd>';
-	}
-	$access = envelat_access_level( $post_id );
-	if ( $access ) {
-		$out .= '<dt>' . esc_html__( 'Accessibility', 'envelat' ) . '</dt><dd class="envelat-access envelat-access-' . esc_attr( $access ) . '">' . envelat_icon( 'access' ) . ' ' . esc_html( envelat_access_levels()[ $access ] ) . '</dd>';
-	}
-	$age  = envelat_ages()[ (string) get_post_meta( $post_id, 'envelat_age', true ) ] ?? '';
-	$with = get_post_meta( $post_id, 'envelat_accompanied', true ) ? __( 'Minors must be accompanied by an adult', 'envelat' ) : '';
-	if ( '' !== $age . $with ) {
-		$out .= '<dt>' . esc_html__( 'Age', 'envelat' ) . '</dt><dd>' . implode( '<br>', array_map( 'esc_html', array_filter( array( $age, $with ) ) ) ) . '</dd>';
-	}
 	$price = envelat_price_label( $post_id );
-	$out  .= $price ? '<dt>' . esc_html__( 'Price', 'envelat' ) . '</dt><dd>' . esc_html( $price ) . '</dd>' : '';
+	$out  .= $price ? $fact( __( 'Price', 'envelat' ), esc_html( $price ) ) : '';
+	$out  .= $fact( __( 'When', 'envelat' ), esc_html( envelat_short_when( $post_id, $start, $end ) . ( $note ? ' · ' . $note : '' ) ) );
+	$place = envelat_place( $post_id );
+	$out  .= $place ? $fact( __( 'Where', 'envelat' ), envelat_place_html( $post_id ) ) : '';
 	$artists = envelat_artists_html( $post_id );
-	$out    .= $artists ? '<dt>' . esc_html__( 'Artists', 'envelat' ) . '</dt><dd>' . $artists . '</dd>' : '';
-	$out    .= '</dl>';
+	$out    .= $artists ? $fact( __( 'Artists', 'envelat' ), $artists ) : '';
+
 	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
-	// Afegir al calendari només té sentit si encara s'ha de fer.
-	$upcoming = 'cancelled' !== envelat_status_of( $post_id ) && (string) get_post_meta( $post_id, 'envelat_until', true ) >= current_datetime()->format( 'Y-m-d H:i' );
 	if ( $links ) {
 		$kinds = envelat_link_kinds();
 		$out  .= '<p class="envelat-links">';
@@ -529,14 +563,19 @@ function envelat_single_data( int $post_id, string $content = '' ): string {
 		}
 		$out .= '</p>';
 	}
-	$out .= envelat_reach_html( $post_id, $upcoming );
-	$after = envelat_video_html( $post_id ) . envelat_venue_box( $post_id );
-	// El text de l'activitat va després de les dades i abans del vídeo i de com arribar-hi, fora de la caixa
-	// perquè els estils de l'agenda no toquin el que hi ha escrit l'entitat.
+	$out .= '</div>';
+
+	// El text va fora de les caixes perquè els estils de l'agenda no toquin el que ha escrit l'entitat.
 	if ( '' !== trim( $content ) ) {
-		$out .= '</div><div class="envelat-description">' . $content . '</div><div class="' . esc_attr( envelat_wrap_class( 'envelat-after' ) ) . '" style="--envelat-c:' . esc_attr( $color ) . '">';
+		$out .= '<div class="envelat-description">' . $content . '</div>';
 	}
-	return $out . $after . '</div>';
+
+	// Afegir al calendari només té sentit si encara s'ha de fer.
+	$upcoming = 'cancelled' !== envelat_status_of( $post_id ) && (string) get_post_meta( $post_id, 'envelat_until', true ) >= current_datetime()->format( 'Y-m-d H:i' );
+	$out     .= '<div class="' . esc_attr( envelat_wrap_class( 'envelat-after' ) ) . $style . envelat_video_html( $post_id ) . '<div class="envelat-band">' . envelat_reach_html( $post_id, $upcoming ) . '</div>';
+	$practical = envelat_age_html( $post_id ) . envelat_access_html( $post_id ) . envelat_venue_box( $post_id );
+	$out      .= $practical;
+	return $out . '</div>';
 }
 
 /** L'adreça del reproductor d'un vídeo de YouTube o Vimeo, sense galetes de seguiment; '' si no ho és. */

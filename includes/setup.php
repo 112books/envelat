@@ -20,6 +20,7 @@ function envelat_setting( string $key ): mixed {
 		'look'        => '',
 		'list_view'   => 'columns',
 		'week_start'  => '',
+		'accompanied_always' => false,
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -77,7 +78,7 @@ function envelat_apply_setup( array $input ): void {
 		$settings['week_start'] = preg_match( '/^[0-6]$/', (string) $input['week_start'] ) ? (string) $input['week_start'] : '';
 	}
 	// Són caselles: si no arriben, és que estan desmarcades.
-	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
+	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data', 'accompanied_always' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
 	}
 	if ( isset( $input['contact_email'] ) ) {
@@ -275,6 +276,7 @@ function envelat_setup_page(): void {
 		(string) envelat_setting( 'look' )
 	);
 	echo '</p>';
+	envelat_check( 'accompanied_always', __( 'Say on every event that minors must come with their legal guardians (not on adults-only events).', 'envelat' ) );
 	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );
 	envelat_check( 'for_profit', __( 'We are a for-profit organisation.', 'envelat' ) );

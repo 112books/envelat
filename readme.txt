@@ -59,6 +59,8 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Choose the first day of the week in the calendar.
 * Wheelchair access level per venue, which each event can override.
 * Public transport, bike and car parking details per venue, and directions to each space.
+* A clearer event page: facts, synopsis, video, sharing, then age, access and directions.
+* Wheelchair access and description per space.
 * A link to request parking or loading (email, phone or your own form).
 * Recommended age per event and an "accompanied minors" notice.
 * A compact, single-row search and filter bar.

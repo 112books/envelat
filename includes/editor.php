@@ -220,7 +220,7 @@ function envelat_meta_box( WP_Post $post ): void {
 	envelat_field( __( 'Price (empty means free)', 'envelat' ), 'envelat[price]', $get( 'envelat_price' ) );
 	envelat_select( __( 'Wheelchair access', 'envelat' ), 'envelat[access_level]', array( '' => __( 'The one of the venue', 'envelat' ) ) + envelat_access_levels(), $get( 'envelat_access_level' ) );
 	envelat_select( __( 'Recommended age', 'envelat' ), 'envelat[age]', array( '' => __( 'Not stated', 'envelat' ) ) + envelat_ages(), $get( 'envelat_age' ) );
-	echo '<label style="display:inline-block;margin:0 1em .5em 0"><input type="checkbox" name="envelat[accompanied]" value="1"' . checked( (bool) $get( 'envelat_accompanied' ), true, false ) . '> ' . esc_html__( 'Minors must be accompanied by an adult', 'envelat' ) . '</label>';
+	echo '<label style="display:inline-block;margin:0 1em .5em 0"><input type="checkbox" name="envelat[accompanied]" value="1"' . checked( (bool) $get( 'envelat_accompanied' ), true, false ) . '> ' . esc_html__( 'Minors must always be accompanied by their legal guardians', 'envelat' ) . '</label>';
 	echo '</p>';
 
 	echo '<p><label>' . esc_html__( 'Conditions for the people in this event (empty uses the general ones)', 'envelat' ) . '<br><textarea name="envelat[terms]" rows="3" class="large-text">' . esc_textarea( $get( 'envelat_terms' ) ) . '</textarea></label></p>';

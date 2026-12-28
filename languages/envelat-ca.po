@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:07+0100\n"
+"POT-Creation-Date: 2026-12-28 19:02+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -261,7 +261,7 @@ msgstr "Tipus d'activitat"
 msgid "Event type"
 msgstr "Tipus d'activitat"
 
-#: includes/data.php:78 includes/setup.php:241
+#: includes/data.php:78 includes/setup.php:242
 msgid "Spaces"
 msgstr "Espais"
 
@@ -322,11 +322,11 @@ msgstr "Lloc extern (si no és un dels vostres espais)"
 msgid "Price (empty means free)"
 msgstr "Preu (buit vol dir gratuït)"
 
-#: includes/editor.php:221 includes/venues.php:48
+#: includes/editor.php:221 includes/venues.php:48 includes/venues.php:285
 msgid "Wheelchair access"
 msgstr "Accés amb cadira de rodes"
 
-#: includes/editor.php:221
+#: includes/editor.php:221 includes/venues.php:280
 msgid "The one of the venue"
 msgstr "El de la seu"
 
@@ -334,13 +334,13 @@ msgstr "El de la seu"
 msgid "Recommended age"
 msgstr "Edat recomanada"
 
-#: includes/editor.php:222 includes/venues.php:198
+#: includes/editor.php:222 includes/venues.php:205
 msgid "Not stated"
 msgstr "No consta"
 
-#: includes/editor.php:223 includes/views.php:511
-msgid "Minors must be accompanied by an adult"
-msgstr "Els menors han d'anar acompanyats d'una persona adulta"
+#: includes/editor.php:223 includes/views.php:504
+msgid "Minors must always be accompanied by their legal guardians"
+msgstr "Els menors sempre hauran d'anar acompanyats dels seus tutors legals"
 
 #: includes/editor.php:226
 msgid "Conditions for the people in this event (empty uses the general ones)"
@@ -452,11 +452,11 @@ msgid "Artists or companies"
 msgstr "Artistes o companyies"
 
 #: includes/editor.php:290 includes/ics.php:174 includes/ics.php:182
-#: includes/setup.php:155 includes/setup.php:177
+#: includes/setup.php:156 includes/setup.php:178
 msgid "Name"
 msgstr "Nom"
 
-#: includes/editor.php:291 includes/editor.php:322 includes/setup.php:179
+#: includes/editor.php:291 includes/editor.php:322 includes/setup.php:180
 msgid "Website"
 msgstr "Web"
 
@@ -472,8 +472,8 @@ msgstr "Enllaços"
 msgid "Kind"
 msgstr "Classe"
 
-#: includes/editor.php:306 includes/reach.php:87 includes/setup.php:180
-#: includes/setup.php:239 includes/venues.php:34
+#: includes/editor.php:306 includes/reach.php:87 includes/setup.php:181
+#: includes/setup.php:240 includes/venues.php:34
 msgid "Address"
 msgstr "Adreça"
 
@@ -534,7 +534,7 @@ msgid "Duplicate"
 msgstr "Duplica"
 
 #: includes/extras.php:247 includes/ics.php:192 includes/import-tec.php:352
-#: includes/reach.php:128 includes/setup.php:133
+#: includes/reach.php:128 includes/setup.php:134
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
 
@@ -542,7 +542,7 @@ msgstr "No teniu permís per fer això."
 msgid "Upcoming events"
 msgstr "Properes activitats"
 
-#: includes/holidays.php:92 includes/views.php:586
+#: includes/holidays.php:92 includes/views.php:625
 msgid "Public holiday"
 msgstr "Festiu"
 
@@ -573,7 +573,7 @@ msgstr ""
 "No s’ha pogut afegir el calendari: poseu un nom i una adreça o un "
 "fitxer .ics vàlid."
 
-#: includes/ics.php:168 includes/setup.php:169
+#: includes/ics.php:168 includes/setup.php:170
 msgid "Saved."
 msgstr "Desat."
 
@@ -605,7 +605,7 @@ msgstr "Adreça del calendari (.ics)"
 msgid "Or upload a file"
 msgstr "O pugeu un fitxer"
 
-#: includes/ics.php:185 includes/setup.php:158
+#: includes/ics.php:185 includes/setup.php:159
 msgid "Colour"
 msgstr "Color"
 
@@ -716,11 +716,11 @@ msgstr "Baixa les activitats (.ics)"
 msgid "Title"
 msgstr "Títol"
 
-#: includes/reach.php:87 includes/views.php:504
+#: includes/reach.php:87 includes/views.php:552
 msgid "Where"
 msgstr "On"
 
-#: includes/reach.php:87 includes/views.php:516
+#: includes/reach.php:87 includes/views.php:549
 msgid "Price"
 msgstr "Preu"
 
@@ -732,63 +732,63 @@ msgstr "Exporta"
 msgid "All events (CSV)"
 msgstr "Totes les activitats (CSV)"
 
-#: includes/setup.php:166 includes/setup.php:293
+#: includes/setup.php:167 includes/setup.php:295
 msgid "Envelat settings"
 msgstr "Ajustos d'Envelat"
 
-#: includes/setup.php:166
+#: includes/setup.php:167
 msgid "Set up Envelat"
 msgstr "Configura Envelat"
 
-#: includes/setup.php:171
+#: includes/setup.php:172
 msgid "Everything here is optional and can be changed later."
 msgstr "Tot és opcional i es pot canviar després."
 
-#: includes/setup.php:175
+#: includes/setup.php:176
 msgid "1. Your organisation"
 msgstr "1. La vostra entitat"
 
-#: includes/setup.php:178
+#: includes/setup.php:179
 msgid "Slogan"
 msgstr "Eslògan"
 
-#: includes/setup.php:181
+#: includes/setup.php:182
 msgid "Latitude (only for the weather)"
 msgstr "Latitud (només per al temps)"
 
-#: includes/setup.php:182
+#: includes/setup.php:183
 msgid "Longitude (only for the weather)"
 msgstr "Longitud (només per al temps)"
 
-#: includes/setup.php:194
+#: includes/setup.php:195
 msgid "Contact email"
 msgstr "Correu de contacte"
 
-#: includes/setup.php:199
+#: includes/setup.php:200
 msgid "Contact phone"
 msgstr "Telèfon de contacte"
 
-#: includes/setup.php:204
+#: includes/setup.php:205
 msgid "Services you offer"
 msgstr "Serveis que oferiu"
 
-#: includes/setup.php:206 includes/setup.php:225
+#: includes/setup.php:207 includes/setup.php:226
 msgid "One per line."
 msgstr "Un per línia."
 
-#: includes/setup.php:210
+#: includes/setup.php:211
 msgid "2. Event types"
 msgstr "2. Tipus d'activitat"
 
-#: includes/setup.php:225
+#: includes/setup.php:226
 msgid "3. Spaces"
 msgstr "3. Espais"
 
-#: includes/setup.php:235
+#: includes/setup.php:236
 msgid "4. Venues"
 msgstr "4. Seus"
 
-#: includes/setup.php:235
+#: includes/setup.php:236
 msgid ""
 "If you have more than one address, or want to say how to get there. Their "
 "spaces go one per line. Existing venues are edited under Events > Venues."
@@ -796,23 +796,23 @@ msgstr ""
 "Si teniu més d’una adreça, o voleu explicar com arribar-hi. Els seus espais, "
 "un per línia. Les seus ja creades s’editen a Activitats > Seus."
 
-#: includes/setup.php:238
+#: includes/setup.php:239
 msgid "Venue name"
 msgstr "Nom de la seu"
 
-#: includes/setup.php:240 includes/views.php:428
+#: includes/setup.php:241 includes/views.php:427
 msgid "How to get there"
 msgstr "Com arribar-hi"
 
-#: includes/setup.php:244
+#: includes/setup.php:245
 msgid "5. Holidays and celebrations"
 msgstr "5. Festius i celebracions"
 
-#: includes/setup.php:244
+#: includes/setup.php:245
 msgid "Choose the calendars that matter to you."
 msgstr "Trieu els calendaris que us interessen."
 
-#: includes/setup.php:248
+#: includes/setup.php:249
 msgid ""
 "Download the official public holidays. The year and the town are sent to the "
 "Catalan open data portal and, outside Catalonia or if the year is not there "
@@ -822,23 +822,23 @@ msgstr ""
 "de la Generalitat i, fora de Catalunya o si l’any encara no hi és, l’any i "
 "el país a date.nager.at."
 
-#: includes/setup.php:250 includes/venues.php:53
+#: includes/setup.php:251 includes/venues.php:53
 msgid "Country (two letters)"
 msgstr "País (dues lletres)"
 
-#: includes/setup.php:251 includes/venues.php:52
+#: includes/setup.php:252 includes/venues.php:52
 msgid "Region code (Catalonia: ES-CT)"
 msgstr "Codi de la regió (Catalunya: ES-CT)"
 
-#: includes/setup.php:252 includes/venues.php:51
+#: includes/setup.php:253 includes/venues.php:51
 msgid "Town, as in the official list"
 msgstr "Municipi, tal com surt a la llista oficial"
 
-#: includes/setup.php:257
+#: includes/setup.php:258
 msgid "A venue with its own town uses it instead."
 msgstr "Una seu amb municipi propi fa servir el seu."
 
-#: includes/setup.php:258
+#: includes/setup.php:259
 msgid ""
 "Local holidays and your own days, one per line: 09-24 | Name (every year) or "
 "2027-05-17 | Name (that year only)"
@@ -846,35 +846,43 @@ msgstr ""
 "Festes locals i dies propis, un per línia: 09-24 | Nom (cada any) o "
 "2027-05-17 | Nom (només aquell any)"
 
-#: includes/setup.php:260
+#: includes/setup.php:261
 msgid "6. Optional"
 msgstr "6. Opcional"
 
-#: includes/setup.php:262
+#: includes/setup.php:263
 msgid "How event lists are shown by default"
 msgstr "Com es mostren les llistes d’activitats per defecte"
 
-#: includes/setup.php:265
+#: includes/setup.php:266
 msgid "First day of the week in the calendar"
 msgstr "Primer dia de la setmana al calendari"
 
-#: includes/setup.php:268
+#: includes/setup.php:269
 msgid "Look of the agenda"
 msgstr "Aspecte de l’agenda"
 
-#: includes/setup.php:271
+#: includes/setup.php:272
 msgid "Same as the theme"
 msgstr "El del tema"
 
-#: includes/setup.php:272
+#: includes/setup.php:273
 msgid "White"
 msgstr "Blanc"
 
-#: includes/setup.php:273
+#: includes/setup.php:274
 msgid "Dark"
 msgstr "Fosc"
 
-#: includes/setup.php:278
+#: includes/setup.php:279
+msgid ""
+"Say on every event that minors must come with their legal guardians (not on "
+"adults-only events)."
+msgstr ""
+"Dir a totes les activitats que els menors han d'anar acompanyats dels tutors "
+"legals (no a les de només adults)."
+
+#: includes/setup.php:280
 msgid ""
 "Show the weather forecast. The coordinates are sent to Open-Meteo, whose "
 "free service is only for non-commercial use."
@@ -882,19 +890,19 @@ msgstr ""
 "Mostra la previsió del temps. Les coordenades s'envien a Open-Meteo, que té "
 "el servei gratuït només per a ús no comercial."
 
-#: includes/setup.php:279
+#: includes/setup.php:281
 msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
 msgstr "Mostra \"Powered by LinuxBCN.com\" sota el calendari i les llistes."
 
-#: includes/setup.php:280
+#: includes/setup.php:282
 msgid "We are a for-profit organisation."
 msgstr "Som una entitat amb ànim de lucre."
 
-#: includes/setup.php:281
+#: includes/setup.php:283
 msgid "Delete all Envelat data when the plugin is deleted."
 msgstr "Esborra totes les dades d'Envelat quan s'esborri l'extensió."
 
-#: includes/setup.php:283
+#: includes/setup.php:285
 msgid ""
 "Envelat is free software. If you make a profit, please consider a yearly "
 "contribution:"
@@ -902,15 +910,15 @@ msgstr ""
 "Envelat és programari lliure. Si hi teniu ànim de lucre, penseu en una "
 "aportació anual:"
 
-#: includes/setup.php:288
+#: includes/setup.php:290
 msgid "Save"
 msgstr "Desa"
 
-#: includes/setup.php:293
+#: includes/setup.php:295
 msgid "Settings"
 msgstr "Ajustos"
 
-#: includes/venues.php:14 includes/venues.php:243
+#: includes/venues.php:14 includes/venues.php:250
 msgid "Venue"
 msgstr "Seu"
 
@@ -974,7 +982,7 @@ msgstr "Missatge sobre el transport públic"
 msgid "Other directions"
 msgstr "Altres indicacions"
 
-#: includes/venues.php:49
+#: includes/venues.php:49 includes/venues.php:286
 msgid "Accessibility details"
 msgstr "Detalls d'accessibilitat"
 
@@ -1024,12 +1032,14 @@ msgstr "Exemple: estació a 120 m, al carrer Major"
 msgid ""
 "An email, a phone number or the address of your form. It is shown to the "
 "public as a link."
-msgstr "Un correu, un telèfon o l'adreça del vostre formulari. El públic el veu com un enllaç."
+msgstr ""
+"Un correu, un telèfon o l'adreça del vostre formulari. El públic el veu com "
+"un enllaç."
 
 #: includes/venues.php:84
-msgid "Empty shows: We recommend coming by public transport or by bike."
-msgstr ""
-"Si es deixa buit surt: Us recomanem venir en transport públic o en bicicleta."
+msgid ""
+"Empty shows: We recommend coming by public transport, by bike or on foot."
+msgstr "Si es deixa buit surt: Us recomanem venir en transport públic, en bicicleta o a peu."
 
 #: includes/venues.php:91
 msgid "Wheelchair accessible"
@@ -1043,7 +1053,7 @@ msgstr "Accessible amb ajuda"
 msgid "Not wheelchair accessible"
 msgstr "No accessible amb cadira de rodes"
 
-#: includes/venues.php:213
+#: includes/venues.php:220
 msgid ""
 "Find the coordinates from the address when saving (sends the address to "
 "OpenStreetMap)"
@@ -1051,11 +1061,11 @@ msgstr ""
 "Cerca les coordenades a partir de l’adreça en desar (envia l’adreça a "
 "OpenStreetMap)"
 
-#: includes/venues.php:219
+#: includes/venues.php:226
 msgid "Venue details"
 msgstr "Dades de la seu"
 
-#: includes/venues.php:252
+#: includes/venues.php:259
 msgid ""
 "Shown when someone points at or touches the name of the space. Example: "
 "enter through the main building, on the right."
@@ -1063,7 +1073,7 @@ msgstr ""
 "Surt en apuntar o tocar el nom de la sala. Exemple: s'hi accedeix des de "
 "l'edifici central, a la dreta."
 
-#: includes/venues.php:253
+#: includes/venues.php:260
 msgid "How to find this space"
 msgstr "Com trobar aquest espai"
 
@@ -1096,7 +1106,7 @@ msgstr "Targetes"
 msgid "Carousel"
 msgstr "Carrusel"
 
-#: includes/views.php:145 includes/views.php:687
+#: includes/views.php:145 includes/views.php:726
 msgid "View"
 msgstr "Vista"
 
@@ -1122,125 +1132,131 @@ msgid "Request it"
 msgstr "Demaneu-ho"
 
 #: includes/views.php:406
-msgid "We recommend coming by public transport or by bike."
-msgstr "Us recomanem venir en transport públic o en bicicleta."
+msgid "We recommend coming by public transport, by bike or on foot."
+msgstr "Us recomanem venir en transport públic, en bicicleta o a peu."
 
-#: includes/views.php:432 includes/views.php:508
-msgid "Accessibility"
-msgstr "Accessibilitat"
-
-#: includes/views.php:444
+#: includes/views.php:442
 #, php-format
 msgid "Map of %s"
 msgstr "Mapa de %s"
 
-#: includes/views.php:445
+#: includes/views.php:443
 msgid "Show the map"
 msgstr "Mostra el mapa"
 
-#: includes/views.php:445
+#: includes/views.php:443
 msgid "The map is from OpenStreetMap and is not loaded until you ask for it."
 msgstr "El mapa és d’OpenStreetMap i no es carrega fins que el demaneu."
 
-#: includes/views.php:449
+#: includes/views.php:447
 msgid "Directions on openstreetmap.org"
 msgstr "Indicacions a openstreetmap.org"
 
-#: includes/views.php:473
+#: includes/views.php:455
+msgctxt "short event date"
+msgid "D, j M y"
+msgstr "D, j-n-y"
+
+#: includes/views.php:471
+#, php-format
+msgid "%1$s to %2$s"
+msgstr "%1$s a %2$s h"
+
+#: includes/views.php:494
+msgid "Accessibility"
+msgstr "Accessibilitat"
+
+#: includes/views.php:531
 msgid "Repeats weekly"
 msgstr "Es repeteix cada setmana"
 
-#: includes/views.php:474
+#: includes/views.php:532
 msgid "Repeats monthly"
 msgstr "Es repeteix cada mes"
 
-#: includes/views.php:475
+#: includes/views.php:533
 msgid "Repeats quarterly"
 msgstr "Es repeteix cada trimestre"
 
-#: includes/views.php:476
+#: includes/views.php:534
 msgid "Repeats yearly"
 msgstr "Es repeteix cada any"
 
-#: includes/views.php:499
+#: includes/views.php:550
 msgid "When"
 msgstr "Quan"
 
-#: includes/views.php:513
-msgid "Age"
-msgstr "Edat"
-
-#: includes/views.php:518
+#: includes/views.php:554
 msgid "Artists"
 msgstr "Artistes"
 
-#: includes/views.php:571
+#: includes/views.php:610
 #, php-format
 msgid "Video: %s"
 msgstr "Vídeo: %s"
 
-#: includes/views.php:586
+#: includes/views.php:625
 msgid "Celebration"
 msgstr "Celebració"
 
-#: includes/views.php:612
+#: includes/views.php:651
 #, php-format
 msgid "Load video from %s"
 msgstr "Carrega el vídeo de %s"
 
-#: includes/views.php:676
+#: includes/views.php:715
 msgid "Events calendar"
 msgstr "Calendari d'activitats"
 
-#: includes/views.php:677
+#: includes/views.php:716
 msgid "Events list"
 msgstr "Llista d'activitats"
 
-#: includes/views.php:678 includes/weather.php:87
+#: includes/views.php:717 includes/weather.php:87
 msgid "Weather forecast"
 msgstr "Previsió del temps"
 
-#: includes/views.php:679
+#: includes/views.php:718
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr "Primer mes (AAAA-MM, buit per a l'actual)"
 
-#: includes/views.php:680
+#: includes/views.php:719
 msgid "Which events"
 msgstr "Quines activitats"
 
-#: includes/views.php:681
+#: includes/views.php:720
 msgid "Upcoming"
 msgstr "Properes"
 
-#: includes/views.php:682
+#: includes/views.php:721
 msgid "Past"
 msgstr "Passades"
 
-#: includes/views.php:683
+#: includes/views.php:722
 msgid "Event type (slug)"
 msgstr "Tipus d'activitat (identificador)"
 
-#: includes/views.php:684
+#: includes/views.php:723
 msgid "Space (slug)"
 msgstr "Espai (identificador)"
 
-#: includes/views.php:685
+#: includes/views.php:724
 msgid "How many"
 msgstr "Quantes"
 
-#: includes/views.php:686
+#: includes/views.php:725
 msgid "Search and filters for visitors"
 msgstr "Cercador i filtres per al visitant"
 
-#: includes/views.php:688
+#: includes/views.php:727
 msgid "The one in Settings"
 msgstr "La dels Ajustos"
 
-#: includes/views.php:690
+#: includes/views.php:729
 msgid "Visitors can change the view"
 msgstr "Qui visita pot canviar la vista"
 
-#: includes/views.php:691
+#: includes/views.php:730
 msgid "One-line strip"
 msgstr "Franja d'una sola línia"
 

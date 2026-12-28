@@ -86,7 +86,7 @@ class ViewsTest extends Envelat_TestCase {
 			'envelat_links'      => array( array( 'kind' => 'tickets', 'url' => 'https://example.org/e' ) ),
 		) );
 		$html = envelat_single_data( $id );
-		foreach ( array( 'January 9, 2027', '19:00', '21:00', 'Sala gran', 'Free', 'href="https://example.org/e"', 'Tickets' ) as $text ) {
+		foreach ( array( 'Sat, 9 Jan 27', '19:00', '21:00', 'Sala gran', 'Free', 'href="https://example.org/e"', 'Tickets' ) as $text ) {
 			$this->assertStringContainsString( $text, str_replace( array( '7:00 pm', '9:00 pm' ), array( '19:00', '21:00' ), $html ), $text );
 		}
 	}

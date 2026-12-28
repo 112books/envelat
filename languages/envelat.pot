@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 18:07+0100\n"
+"POT-Creation-Date: 2026-12-28 19:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -269,7 +269,7 @@ msgstr ""
 msgid "Event type"
 msgstr ""
 
-#: includes/data.php:78 includes/setup.php:241
+#: includes/data.php:78 includes/setup.php:242
 msgid "Spaces"
 msgstr ""
 
@@ -330,11 +330,11 @@ msgstr ""
 msgid "Price (empty means free)"
 msgstr ""
 
-#: includes/editor.php:221 includes/venues.php:48
+#: includes/editor.php:221 includes/venues.php:48 includes/venues.php:285
 msgid "Wheelchair access"
 msgstr ""
 
-#: includes/editor.php:221
+#: includes/editor.php:221 includes/venues.php:280
 msgid "The one of the venue"
 msgstr ""
 
@@ -342,12 +342,12 @@ msgstr ""
 msgid "Recommended age"
 msgstr ""
 
-#: includes/editor.php:222 includes/venues.php:198
+#: includes/editor.php:222 includes/venues.php:205
 msgid "Not stated"
 msgstr ""
 
-#: includes/editor.php:223 includes/views.php:511
-msgid "Minors must be accompanied by an adult"
+#: includes/editor.php:223 includes/views.php:504
+msgid "Minors must always be accompanied by their legal guardians"
 msgstr ""
 
 #: includes/editor.php:226
@@ -455,11 +455,11 @@ msgid "Artists or companies"
 msgstr ""
 
 #: includes/editor.php:290 includes/ics.php:174 includes/ics.php:182
-#: includes/setup.php:155 includes/setup.php:177
+#: includes/setup.php:156 includes/setup.php:178
 msgid "Name"
 msgstr ""
 
-#: includes/editor.php:291 includes/editor.php:322 includes/setup.php:179
+#: includes/editor.php:291 includes/editor.php:322 includes/setup.php:180
 msgid "Website"
 msgstr ""
 
@@ -475,8 +475,8 @@ msgstr ""
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:306 includes/reach.php:87 includes/setup.php:180
-#: includes/setup.php:239 includes/venues.php:34
+#: includes/editor.php:306 includes/reach.php:87 includes/setup.php:181
+#: includes/setup.php:240 includes/venues.php:34
 msgid "Address"
 msgstr ""
 
@@ -537,7 +537,7 @@ msgid "Duplicate"
 msgstr ""
 
 #: includes/extras.php:247 includes/ics.php:192 includes/import-tec.php:352
-#: includes/reach.php:128 includes/setup.php:133
+#: includes/reach.php:128 includes/setup.php:134
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -545,7 +545,7 @@ msgstr ""
 msgid "Upcoming events"
 msgstr ""
 
-#: includes/holidays.php:92 includes/views.php:586
+#: includes/holidays.php:92 includes/views.php:625
 msgid "Public holiday"
 msgstr ""
 
@@ -571,7 +571,7 @@ msgid ""
 "file."
 msgstr ""
 
-#: includes/ics.php:168 includes/setup.php:169
+#: includes/ics.php:168 includes/setup.php:170
 msgid "Saved."
 msgstr ""
 
@@ -603,7 +603,7 @@ msgstr ""
 msgid "Or upload a file"
 msgstr ""
 
-#: includes/ics.php:185 includes/setup.php:158
+#: includes/ics.php:185 includes/setup.php:159
 msgid "Colour"
 msgstr ""
 
@@ -709,11 +709,11 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/reach.php:87 includes/views.php:504
+#: includes/reach.php:87 includes/views.php:552
 msgid "Where"
 msgstr ""
 
-#: includes/reach.php:87 includes/views.php:516
+#: includes/reach.php:87 includes/views.php:549
 msgid "Price"
 msgstr ""
 
@@ -725,174 +725,180 @@ msgstr ""
 msgid "All events (CSV)"
 msgstr ""
 
-#: includes/setup.php:166 includes/setup.php:293
+#: includes/setup.php:167 includes/setup.php:295
 msgid "Envelat settings"
 msgstr ""
 
-#: includes/setup.php:166
+#: includes/setup.php:167
 msgid "Set up Envelat"
 msgstr ""
 
-#: includes/setup.php:171
+#: includes/setup.php:172
 msgid "Everything here is optional and can be changed later."
 msgstr ""
 
-#: includes/setup.php:175
+#: includes/setup.php:176
 msgid "1. Your organisation"
 msgstr ""
 
-#: includes/setup.php:178
+#: includes/setup.php:179
 msgid "Slogan"
 msgstr ""
 
-#: includes/setup.php:181
+#: includes/setup.php:182
 msgid "Latitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:182
+#: includes/setup.php:183
 msgid "Longitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:194
+#: includes/setup.php:195
 msgid "Contact email"
 msgstr ""
 
-#: includes/setup.php:199
+#: includes/setup.php:200
 msgid "Contact phone"
 msgstr ""
 
-#: includes/setup.php:204
+#: includes/setup.php:205
 msgid "Services you offer"
 msgstr ""
 
-#: includes/setup.php:206 includes/setup.php:225
+#: includes/setup.php:207 includes/setup.php:226
 msgid "One per line."
 msgstr ""
 
-#: includes/setup.php:210
+#: includes/setup.php:211
 msgid "2. Event types"
 msgstr ""
 
-#: includes/setup.php:225
+#: includes/setup.php:226
 msgid "3. Spaces"
 msgstr ""
 
-#: includes/setup.php:235
+#: includes/setup.php:236
 msgid "4. Venues"
 msgstr ""
 
-#: includes/setup.php:235
+#: includes/setup.php:236
 msgid ""
 "If you have more than one address, or want to say how to get there. Their "
 "spaces go one per line. Existing venues are edited under Events > Venues."
 msgstr ""
 
-#: includes/setup.php:238
+#: includes/setup.php:239
 msgid "Venue name"
 msgstr ""
 
-#: includes/setup.php:240 includes/views.php:428
+#: includes/setup.php:241 includes/views.php:427
 msgid "How to get there"
 msgstr ""
 
-#: includes/setup.php:244
+#: includes/setup.php:245
 msgid "5. Holidays and celebrations"
 msgstr ""
 
-#: includes/setup.php:244
+#: includes/setup.php:245
 msgid "Choose the calendars that matter to you."
 msgstr ""
 
-#: includes/setup.php:248
+#: includes/setup.php:249
 msgid ""
 "Download the official public holidays. The year and the town are sent to the "
 "Catalan open data portal and, outside Catalonia or if the year is not there "
 "yet, the year and country to date.nager.at."
 msgstr ""
 
-#: includes/setup.php:250 includes/venues.php:53
+#: includes/setup.php:251 includes/venues.php:53
 msgid "Country (two letters)"
 msgstr ""
 
-#: includes/setup.php:251 includes/venues.php:52
+#: includes/setup.php:252 includes/venues.php:52
 msgid "Region code (Catalonia: ES-CT)"
 msgstr ""
 
-#: includes/setup.php:252 includes/venues.php:51
+#: includes/setup.php:253 includes/venues.php:51
 msgid "Town, as in the official list"
 msgstr ""
 
-#: includes/setup.php:257
+#: includes/setup.php:258
 msgid "A venue with its own town uses it instead."
 msgstr ""
 
-#: includes/setup.php:258
+#: includes/setup.php:259
 msgid ""
 "Local holidays and your own days, one per line: 09-24 | Name (every year) or "
 "2027-05-17 | Name (that year only)"
 msgstr ""
 
-#: includes/setup.php:260
+#: includes/setup.php:261
 msgid "6. Optional"
 msgstr ""
 
-#: includes/setup.php:262
+#: includes/setup.php:263
 msgid "How event lists are shown by default"
 msgstr ""
 
-#: includes/setup.php:265
+#: includes/setup.php:266
 msgid "First day of the week in the calendar"
 msgstr ""
 
-#: includes/setup.php:268
+#: includes/setup.php:269
 msgid "Look of the agenda"
 msgstr ""
 
-#: includes/setup.php:271
+#: includes/setup.php:272
 msgid "Same as the theme"
 msgstr ""
 
-#: includes/setup.php:272
+#: includes/setup.php:273
 msgid "White"
 msgstr ""
 
-#: includes/setup.php:273
+#: includes/setup.php:274
 msgid "Dark"
 msgstr ""
 
-#: includes/setup.php:278
+#: includes/setup.php:279
+msgid ""
+"Say on every event that minors must come with their legal guardians (not on "
+"adults-only events)."
+msgstr ""
+
+#: includes/setup.php:280
 msgid ""
 "Show the weather forecast. The coordinates are sent to Open-Meteo, whose "
 "free service is only for non-commercial use."
 msgstr ""
 
-#: includes/setup.php:279
+#: includes/setup.php:281
 msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
 msgstr ""
 
-#: includes/setup.php:280
+#: includes/setup.php:282
 msgid "We are a for-profit organisation."
 msgstr ""
 
-#: includes/setup.php:281
+#: includes/setup.php:283
 msgid "Delete all Envelat data when the plugin is deleted."
 msgstr ""
 
-#: includes/setup.php:283
+#: includes/setup.php:285
 msgid ""
 "Envelat is free software. If you make a profit, please consider a yearly "
 "contribution:"
 msgstr ""
 
-#: includes/setup.php:288
+#: includes/setup.php:290
 msgid "Save"
 msgstr ""
 
-#: includes/setup.php:293
+#: includes/setup.php:295
 msgid "Settings"
 msgstr ""
 
-#: includes/venues.php:14 includes/venues.php:243
+#: includes/venues.php:14 includes/venues.php:250
 msgid "Venue"
 msgstr ""
 
@@ -956,7 +962,7 @@ msgstr ""
 msgid "Other directions"
 msgstr ""
 
-#: includes/venues.php:49
+#: includes/venues.php:49 includes/venues.php:286
 msgid "Accessibility details"
 msgstr ""
 
@@ -1007,7 +1013,8 @@ msgid ""
 msgstr ""
 
 #: includes/venues.php:84
-msgid "Empty shows: We recommend coming by public transport or by bike."
+msgid ""
+"Empty shows: We recommend coming by public transport, by bike or on foot."
 msgstr ""
 
 #: includes/venues.php:91
@@ -1022,23 +1029,23 @@ msgstr ""
 msgid "Not wheelchair accessible"
 msgstr ""
 
-#: includes/venues.php:213
+#: includes/venues.php:220
 msgid ""
 "Find the coordinates from the address when saving (sends the address to "
 "OpenStreetMap)"
 msgstr ""
 
-#: includes/venues.php:219
+#: includes/venues.php:226
 msgid "Venue details"
 msgstr ""
 
-#: includes/venues.php:252
+#: includes/venues.php:259
 msgid ""
 "Shown when someone points at or touches the name of the space. Example: "
 "enter through the main building, on the right."
 msgstr ""
 
-#: includes/venues.php:253
+#: includes/venues.php:260
 msgid "How to find this space"
 msgstr ""
 
@@ -1071,7 +1078,7 @@ msgstr ""
 msgid "Carousel"
 msgstr ""
 
-#: includes/views.php:145 includes/views.php:687
+#: includes/views.php:145 includes/views.php:726
 msgid "View"
 msgstr ""
 
@@ -1097,125 +1104,131 @@ msgid "Request it"
 msgstr ""
 
 #: includes/views.php:406
-msgid "We recommend coming by public transport or by bike."
+msgid "We recommend coming by public transport, by bike or on foot."
 msgstr ""
 
-#: includes/views.php:432 includes/views.php:508
-msgid "Accessibility"
-msgstr ""
-
-#: includes/views.php:444
+#: includes/views.php:442
 #, php-format
 msgid "Map of %s"
 msgstr ""
 
-#: includes/views.php:445
+#: includes/views.php:443
 msgid "Show the map"
 msgstr ""
 
-#: includes/views.php:445
+#: includes/views.php:443
 msgid "The map is from OpenStreetMap and is not loaded until you ask for it."
 msgstr ""
 
-#: includes/views.php:449
+#: includes/views.php:447
 msgid "Directions on openstreetmap.org"
 msgstr ""
 
-#: includes/views.php:473
+#: includes/views.php:455
+msgctxt "short event date"
+msgid "D, j M y"
+msgstr ""
+
+#: includes/views.php:471
+#, php-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: includes/views.php:494
+msgid "Accessibility"
+msgstr ""
+
+#: includes/views.php:531
 msgid "Repeats weekly"
 msgstr ""
 
-#: includes/views.php:474
+#: includes/views.php:532
 msgid "Repeats monthly"
 msgstr ""
 
-#: includes/views.php:475
+#: includes/views.php:533
 msgid "Repeats quarterly"
 msgstr ""
 
-#: includes/views.php:476
+#: includes/views.php:534
 msgid "Repeats yearly"
 msgstr ""
 
-#: includes/views.php:499
+#: includes/views.php:550
 msgid "When"
 msgstr ""
 
-#: includes/views.php:513
-msgid "Age"
-msgstr ""
-
-#: includes/views.php:518
+#: includes/views.php:554
 msgid "Artists"
 msgstr ""
 
-#: includes/views.php:571
+#: includes/views.php:610
 #, php-format
 msgid "Video: %s"
 msgstr ""
 
-#: includes/views.php:586
+#: includes/views.php:625
 msgid "Celebration"
 msgstr ""
 
-#: includes/views.php:612
+#: includes/views.php:651
 #, php-format
 msgid "Load video from %s"
 msgstr ""
 
-#: includes/views.php:676
+#: includes/views.php:715
 msgid "Events calendar"
 msgstr ""
 
-#: includes/views.php:677
+#: includes/views.php:716
 msgid "Events list"
 msgstr ""
 
-#: includes/views.php:678 includes/weather.php:87
+#: includes/views.php:717 includes/weather.php:87
 msgid "Weather forecast"
 msgstr ""
 
-#: includes/views.php:679
+#: includes/views.php:718
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr ""
 
-#: includes/views.php:680
+#: includes/views.php:719
 msgid "Which events"
 msgstr ""
 
-#: includes/views.php:681
+#: includes/views.php:720
 msgid "Upcoming"
 msgstr ""
 
-#: includes/views.php:682
+#: includes/views.php:721
 msgid "Past"
 msgstr ""
 
-#: includes/views.php:683
+#: includes/views.php:722
 msgid "Event type (slug)"
 msgstr ""
 
-#: includes/views.php:684
+#: includes/views.php:723
 msgid "Space (slug)"
 msgstr ""
 
-#: includes/views.php:685
+#: includes/views.php:724
 msgid "How many"
 msgstr ""
 
-#: includes/views.php:686
+#: includes/views.php:725
 msgid "Search and filters for visitors"
 msgstr ""
 
-#: includes/views.php:688
+#: includes/views.php:727
 msgid "The one in Settings"
 msgstr ""
 
-#: includes/views.php:690
+#: includes/views.php:729
 msgid "Visitors can change the view"
 msgstr ""
 
-#: includes/views.php:691
+#: includes/views.php:730
 msgid "One-line strip"
 msgstr ""
 
