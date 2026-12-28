@@ -116,3 +116,27 @@ document.addEventListener('click', function (e) {
 		});
 	});
 })();
+/* Imprimir la pàgina d'una activitat, amb les preguntes obertes. */
+(function () {
+	var opened = [];
+	window.addEventListener('beforeprint', function () {
+		opened = Array.prototype.filter.call(document.querySelectorAll('.envelat-faq details'), function (d) { return !d.open; });
+		opened.forEach(function (d) { d.open = true; });
+	});
+	window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); });
+	document.addEventListener('click', function (e) {
+		if (e.target.closest('[data-envelat-print]')) { window.print(); }
+	});
+})();
+/* Avís de darrera hora: surt si no s'ha tancat, i es recorda quan es tanca. */
+(function () {
+	var box = document.querySelector('[data-envelat-promo]');
+	if (!box) { return; }
+	var key = 'envelat-promo', id = box.getAttribute('data-envelat-promo');
+	try { if (localStorage.getItem(key) === id) { return; } } catch (e) {}
+	box.hidden = false;
+	box.querySelector('[data-envelat-promo-close]').addEventListener('click', function () {
+		box.hidden = true;
+		try { localStorage.setItem(key, id); } catch (e) {}
+	});
+})();

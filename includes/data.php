@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function envelat_slugs(): array {
 	$saved = get_option( 'envelat_slugs' );
-	if ( is_array( $saved ) ) {
+	if ( is_array( $saved ) && isset( $saved['tag'] ) ) {
 		return $saved;
 	}
 	$locale = get_locale();
@@ -25,10 +25,16 @@ function envelat_slugs(): array {
 		'events' => array( 'events', _x( 'events', 'URL slug', 'envelat' ) ),
 		'type'   => array( 'event-type', _x( 'event-type', 'URL slug', 'envelat' ) ),
 		'space'  => array( 'space', _x( 'space', 'URL slug', 'envelat' ) ),
+		'tag'    => array( 'event-tag', _x( 'event-tag', 'URL slug', 'envelat' ) ),
 	);
 	$slugs = array();
 	foreach ( $words as $key => list( $original ) ) {
 		$slugs[ $key ] = sanitize_title( $mo->translate( $original, 'URL slug' ) );
+	}
+	if ( is_array( $saved ) ) {
+		// Les que ja estaven publicades no canvien; les noves demanen refer les adreces.
+		$slugs = $saved + $slugs;
+		delete_option( 'rewrite_rules' );
 	}
 	update_option( 'envelat_slugs', $slugs );
 	return $slugs;
@@ -51,6 +57,23 @@ add_action( 'save_post', 'envelat_page_changed', 10, 2 );
 
 function envelat_register_data(): void {
 	$slugs = envelat_slugs();
+
+	register_taxonomy(
+		'envelat_tag',
+		'envelat_event',
+		array(
+			'labels'            => array(
+				'name'          => __( 'Tags', 'envelat' ),
+				'singular_name' => __( 'Tag', 'envelat' ),
+				'add_new_item'  => __( 'Add New Tag', 'envelat' ),
+			),
+			'public'            => true,
+			'hierarchical'      => false,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => $slugs['tag'] ),
+		)
+	);
 
 	register_post_type(
 		'envelat_event',
@@ -118,6 +141,7 @@ function envelat_register_data(): void {
 		'envelat_access_level' => 'string',
 		'envelat_age'        => 'string',
 		'envelat_access_extras' => 'array',
+		'envelat_faq'        => 'string',
 		'envelat_accompanied' => 'string',
 		'envelat_price'      => 'string',
 		'envelat_links'      => 'array',

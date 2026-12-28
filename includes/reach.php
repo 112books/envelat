@@ -18,6 +18,7 @@ function envelat_track( string $action, int $post_id ): string {
 /** Icones pròpies, dibuixades aquí: cap logotip de tercers. */
 function envelat_icon( string $name ): string {
 	$paths = array(
+		'print'    => '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
 		'info'     => '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5h.01"/>',
 		'metro'    => '<path d="M6 3h12v14H6zM6 11h12M9 14h.01M15 14h.01M9 17l-3 4M15 17l3 4"/>',
 		'bus'      => '<path d="M4 5h16v12H4zM4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>',
@@ -57,6 +58,7 @@ function envelat_reach_html( int $post_id, bool $upcoming ): string {
 		. $item( 'https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $title ), 'send', 'Telegram', 'share-telegram' )
 		. $item( 'mailto:?subject=' . rawurlencode( $title ) . '&body=' . rawurlencode( $url ), 'mail', __( 'Email', 'envelat' ), 'share-email' )
 		. '<button type="button" class="envelat-ico" title="' . esc_attr__( 'Copy link', 'envelat' ) . '" data-envelat-copy="' . esc_url( $url ) . '" data-done="' . esc_attr__( 'Link copied', 'envelat' ) . '"' . envelat_track( 'share-copy', $post_id ) . '>' . envelat_icon( 'link' ) . '<span class="envelat-sr">' . esc_html__( 'Copy link', 'envelat' ) . '</span></button>'
+		. '<button type="button" class="envelat-ico" title="' . esc_attr__( 'Print', 'envelat' ) . '" data-envelat-print' . envelat_track( 'print', $post_id ) . '>' . envelat_icon( 'print' ) . '<span class="envelat-sr">' . esc_html__( 'Print', 'envelat' ) . '</span></button>'
 		. '</div>';
 	return $out;
 }

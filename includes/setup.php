@@ -23,6 +23,13 @@ function envelat_setting( string $key ): mixed {
 		'accompanied_always' => false,
 		'required'    => array(),
 		'accent'      => '',
+		'faq'         => '',
+		'related_off' => false,
+		'weather_footer_off' => false,
+		'promo_text'  => '',
+		'promo_link'  => '',
+		'promo_from'  => '',
+		'promo_until' => '',
 		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
@@ -86,8 +93,18 @@ function envelat_apply_setup( array $input ): void {
 	if ( isset( $input['accent'] ) ) {
 		$settings['accent'] = empty( $input['own_accent'] ) ? '' : (string) sanitize_hex_color( (string) $input['accent'] );
 	}
+	if ( isset( $input['faq'] ) ) {
+		$settings['faq'] = sanitize_textarea_field( (string) $input['faq'] );
+	}
+	if ( isset( $input['promo_text'] ) ) {
+		$settings['promo_text'] = sanitize_text_field( (string) $input['promo_text'] );
+		$settings['promo_link'] = esc_url_raw( trim( (string) ( $input['promo_link'] ?? '' ) ), array( 'http', 'https' ) );
+		foreach ( array( 'promo_from', 'promo_until' ) as $key ) {
+			$settings[ $key ] = envelat_clean_date( $input[ $key ] ?? '' );
+		}
+	}
 	// Són caselles: si no arriben, és que estan desmarcades.
-	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data', 'accompanied_always' ) as $key ) {
+	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data', 'accompanied_always', 'related_off', 'weather_footer_off' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
 	}
 	if ( isset( $input['contact_email'] ) ) {
@@ -95,6 +112,12 @@ function envelat_apply_setup( array $input ): void {
 	}
 	if ( isset( $input['contact_phone'] ) ) {
 		$settings['contact_phone'] = sanitize_text_field( $input['contact_phone'] );
+	}
+	// Amb el temps activat i només l'adreça, se'n busquen les coordenades (una consulta a OpenStreetMap).
+	if ( ! empty( $settings['weather'] ) && '' === $settings['lat'] && '' !== $settings['address'] ) {
+		$found           = envelat_geocode( $settings['address'] );
+		$settings['lat'] = $found['lat'] ?? '';
+		$settings['lon'] = $found['lon'] ?? '';
 	}
 	$settings['setup_done'] = true;
 	$settings             = (array) apply_filters( 'envelat_apply_settings', $settings, $input );
@@ -285,6 +308,14 @@ function envelat_setup_page(): void {
 		(string) envelat_setting( 'look' )
 	);
 	echo '</p>';
+	echo '<p><label for="envelat-faq">' . esc_html__( 'Frequently asked questions, shown on every event: question on one line, answer below, a blank line between them', 'envelat' ) . '</label><br><textarea id="envelat-faq" name="envelat[faq]" rows="8" class="large-text" placeholder="' . esc_attr__( 'Can I bring food or drink?', 'envelat' ) . '">' . esc_textarea( (string) envelat_setting( 'faq' ) ) . '</textarea></p>';
+	echo '<fieldset><legend><strong>' . esc_html__( 'Last-minute notice: a small closable box on the whole website', 'envelat' ) . '</strong></legend><p>';
+	envelat_field( __( 'Text (empty: no notice)', 'envelat' ), 'envelat[promo_text]', (string) envelat_setting( 'promo_text' ), 'text', 'class="large-text"' );
+	envelat_field( __( 'Link', 'envelat' ), 'envelat[promo_link]', (string) envelat_setting( 'promo_link' ), 'url', 'class="regular-text"' );
+	envelat_field( __( 'From', 'envelat' ), 'envelat[promo_from]', (string) envelat_setting( 'promo_from' ), 'date' );
+	envelat_field( __( 'Until (included)', 'envelat' ), 'envelat[promo_until]', (string) envelat_setting( 'promo_until' ), 'date' );
+	echo '</p></fieldset>';
+	envelat_check( 'related_off', __( 'Do not suggest other events on the event page.', 'envelat' ) );
 	$accent = (string) envelat_setting( 'accent' );
 	echo '<p><label><input type="checkbox" name="envelat[own_accent]" value="1"' . checked( '' !== $accent, true, false ) . '> ' . esc_html__( 'Use our own accent colour for buttons and bands', 'envelat' ) . '</label> <input type="color" name="envelat[accent]" value="' . esc_attr( $accent ?: '#ff7a00' ) . '" aria-label="' . esc_attr__( 'Accent colour', 'envelat' ) . '"></p>';
 	echo '<fieldset><legend><strong>' . esc_html__( 'Required fields: without them an event cannot be published', 'envelat' ) . '</strong></legend><input type="hidden" name="envelat[required][]" value="">';
@@ -294,6 +325,7 @@ function envelat_setup_page(): void {
 	echo '</fieldset>';
 	envelat_check( 'accompanied_always', __( 'Say on every event that minors must come with their legal guardians (not on adults-only events).', 'envelat' ) );
 	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
+	envelat_check( 'weather_footer_off', __( 'Do not add the weather strip at the foot of the website. Without coordinates, they are looked up from the address in OpenStreetMap.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );
 	envelat_check( 'for_profit', __( 'We are a for-profit organisation.', 'envelat' ) );
 	envelat_check( 'delete_data', __( 'Delete all Envelat data when the plugin is deleted.', 'envelat' ) );

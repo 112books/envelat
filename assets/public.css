@@ -72,7 +72,7 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 .envelat-access .envelat-icon { vertical-align: -3px; }
 .envelat-tip { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; cursor: help; text-decoration: underline dotted; text-underline-offset: 4px; }
 .envelat-tip [role="tooltip"] { visibility: hidden; opacity: 0; position: absolute; left: 0; top: 100%; z-index: 5; box-sizing: border-box; width: max-content; max-width: min(20em, 80vw); padding: 8px 12px; background: #111110; color: #fff; font-size: .9em; line-height: 1.4; text-decoration: none; }
-.envelat-tip:hover [role="tooltip"], .envelat-tip:focus [role="tooltip"] { visibility: visible; opacity: 1; }
+.envelat-tip:hover [role="tooltip"], .envelat-tip:focus [role="tooltip"], .envelat-tip:focus-within [role="tooltip"] { visibility: visible; opacity: 1; }
 .envelat-tip.envelat-tip-off [role="tooltip"] { visibility: hidden; }
 .envelat-description { margin: 24px 0; }
 .envelat-single .envelat-fact { margin: 0 0 6px; }
@@ -162,3 +162,45 @@ form.envelat-filters :focus-visible { outline: 2px solid currentColor; outline-o
 	.envelat .envelat-month-list { display: block; }
 	.envelat-thumb { width: 72px; height: 48px; }
 }
+
+.envelat-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; font-size: .85em; }
+.envelat-tags li { margin: 0; }
+.envelat-tags a { display: inline-block; padding: 2px 10px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); color: inherit; text-decoration: none; }
+.envelat-faq details { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+.envelat-faq summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.envelat-faq details p { margin: 0 0 12px; }
+.envelat-print-url { display: none; }
+
+/* En paper: l'activitat sense menús, botons ni vídeo. */
+@media print {
+	body.single-envelat_event > header, body.single-envelat_event > footer, body.single-envelat_event nav, body.single-envelat_event aside,
+	body.single-envelat_event .site-header, body.single-envelat_event .site-footer, body.single-envelat_event #wpadminbar,
+	.envelat-band, .envelat-video, .envelat-video-frame, .envelat-map-row, .envelat-map-frame, .envelat-filters, .envelat-links, .envelat-weather-bar { display: none !important; }
+	.envelat-tip [role="tooltip"] { position: static; visibility: visible; opacity: 1; display: inline; background: none; color: inherit; padding: 0 0 0 .4em; }
+	.envelat-tip .envelat-icon { display: none; }
+	.envelat-print-url { display: block; font-size: 10pt; margin-top: 16px; }
+	.envelat-venue { break-inside: avoid; }
+}
+
+.envelat-related { margin-top: 32px; }
+.envelat-promo { position: fixed; right: 16px; bottom: 16px; z-index: 999; box-sizing: border-box; width: min(22em, calc(100vw - 32px)); padding: 16px 48px 12px 16px; background: #fff; color: #111110; border: 1px solid #111110; border-top: 4px solid var(--envelat-accent, #ff7a00); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.envelat-promo[hidden] { display: none; }
+.envelat-promo p { margin: 0 0 6px; }
+.envelat-promo a { color: inherit; font-weight: 700; }
+.envelat .envelat-promo-close, .envelat-promo button { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+@media print { .envelat-promo, .envelat-related { display: none !important; } }
+
+.envelat-space { margin: 0 0 28px; }
+.envelat-space-photo { display: block; width: 100%; height: auto; margin: 0 0 16px; }
+.envelat-space dl { display: grid; grid-template-columns: minmax(9em, max-content) 1fr; margin: 0; }
+.envelat-space dt, .envelat-space dd { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); margin: 0; padding: 10px 12px 10px 0; }
+.envelat-space dt { font-weight: 600; }
+.envelat-space dd p { margin: 0 0 4px; }
+@media (max-width: 600px) { .envelat-space dl { grid-template-columns: 1fr; } .envelat-space dd { border-top: 0; padding-top: 0; } }
+
+.envelat-weather-footer .envelat-weather-bar { margin: 0; }
+.envelat-weather-bar > strong { font-weight: 700; }
+.envelat-weather-alert { margin: 8px 0; padding: 8px 14px; border-left: 4px solid #c2410c; background: color-mix(in srgb, #c2410c 10%, transparent); font-weight: 600; }
+.envelat-weather-footer .envelat-weather-alert { margin: 0; text-align: center; }
+@media print { .envelat-weather-footer { display: none !important; } }
+.envelat-weather-day { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }

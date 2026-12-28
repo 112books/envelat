@@ -92,6 +92,10 @@ function envelat_schema_script( int $post_id ): string {
 			);
 		}
 	}
+	$tags = get_the_terms( $post_id, 'envelat_tag' );
+	if ( is_array( $tags ) ) {
+		$data['keywords'] = html_entity_decode( implode( ', ', wp_list_pluck( $tags, 'name' ) ), ENT_QUOTES, 'UTF-8' );
+	}
 	$age = (string) get_post_meta( $post_id, 'envelat_age', true );
 	if ( isset( envelat_ages()[ $age ] ) ) {
 		$data['typicalAgeRange'] = "$age-";

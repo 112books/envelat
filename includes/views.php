@@ -334,9 +334,15 @@ function envelat_place_html( int $post_id ): string {
 	foreach ( $spaces as $space ) {
 		$name = esc_html( html_entity_decode( $space->name, ENT_QUOTES, 'UTF-8' ) );
 		$note = trim( (string) get_term_meta( $space->term_id, 'envelat_note', true ) );
+		// Si la sala té fitxa, el nom hi porta; l'explicació surt igualment en apuntar-hi.
+		$link = envelat_space_has_sheet( $space->term_id ) ? get_term_link( $space ) : '';
+		$link = is_string( $link ) ? $link : '';
 		if ( '' !== $note ) {
-			$id   = 'envelat-tip-' . $post_id . '-' . $space->term_id;
-			$name = '<span class="envelat-tip" tabindex="0" aria-describedby="' . esc_attr( $id ) . '">' . $name . envelat_icon( 'info' ) . '<span role="tooltip" id="' . esc_attr( $id ) . '">' . esc_html( $note ) . '</span></span>';
+			$id    = 'envelat-tip-' . $post_id . '-' . $space->term_id;
+			$inner = $link ? '<a href="' . esc_url( $link ) . '" aria-describedby="' . esc_attr( $id ) . '">' . $name . '</a>' : $name;
+			$name  = '<span class="envelat-tip"' . ( $link ? '' : ' tabindex="0" aria-describedby="' . esc_attr( $id ) . '"' ) . '>' . $inner . envelat_icon( 'info' ) . '<span role="tooltip" id="' . esc_attr( $id ) . '">' . esc_html( $note ) . '</span></span>';
+		} elseif ( $link ) {
+			$name = '<a href="' . esc_url( $link ) . '">' . $name . '</a>';
 		}
 		$out[] = $name;
 	}
@@ -512,6 +518,33 @@ function envelat_access_html( int $post_id ): string {
 	return '<h2>' . esc_html__( 'Accessibility', 'envelat' ) . '</h2>' . $line . implode( '', $texts );
 }
 
+/** Text amb una pregunta per bloc (primera línia) i la resposta a sota; una línia en blanc entre blocs. */
+function envelat_faq_parse( string $text ): array {
+	$out = array();
+	foreach ( preg_split( '/\R\s*\R/', trim( $text ) ) as $block ) {
+		$parts = preg_split( '/\R/', trim( $block ), 2 );
+		if ( 2 === count( $parts ) && '' !== trim( $parts[1] ) ) {
+			$out[] = array( trim( $parts[0] ), trim( $parts[1] ) );
+		}
+	}
+	return $out;
+}
+
+/** Preguntes freqüents plegades: primer les de l'activitat i després les de l'entitat. */
+function envelat_faq_html( string $own = '' ): string {
+	$out = '';
+	foreach ( array_merge( envelat_faq_parse( $own ), envelat_faq_parse( (string) envelat_setting( 'faq' ) ) ) as list( $question, $answer ) ) {
+		$out .= '<details><summary>' . esc_html( $question ) . '</summary><p>' . nl2br( esc_html( $answer ) ) . '</p></details>';
+	}
+	return $out ? '<div class="envelat-faq"><h2>' . esc_html__( 'Frequently asked questions', 'envelat' ) . '</h2>' . $out . '</div>' : '';
+}
+
+function envelat_faq_view(): string {
+	envelat_enqueue_assets();
+	$faq = envelat_faq_html();
+	return $faq ? '<div class="' . esc_attr( envelat_wrap_class() ) . '">' . $faq . '</div>' : '';
+}
+
 /** Edat recomanada i, a sota, la nota sobre els menors. */
 function envelat_age_html( int $post_id ): string {
 	$key    = (string) get_post_meta( $post_id, 'envelat_age', true );
@@ -563,6 +596,7 @@ function envelat_single_data( int $post_id, string $content = '' ): string {
 		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
 	}
 	$out  .= envelat_status_label( $post_id );
+	$out  .= envelat_event_alert( $post_id, $start );
 	$price = envelat_price_label( $post_id );
 	$out  .= $price ? $fact( __( 'Price', 'envelat' ), esc_html( $price ) ) : '';
 	$out  .= $fact( __( 'When', 'envelat' ), esc_html( envelat_short_when( $post_id, $start, $end ) . ( $note ? ' · ' . $note : '' ) ) );
@@ -570,6 +604,16 @@ function envelat_single_data( int $post_id, string $content = '' ): string {
 	$out  .= $place ? $fact( __( 'Where', 'envelat' ), envelat_place_html( $post_id ) ) : '';
 	$artists = envelat_artists_html( $post_id );
 	$out    .= $artists ? $fact( __( 'Artists', 'envelat' ), $artists ) : '';
+
+	$tags = get_the_terms( $post_id, 'envelat_tag' );
+	if ( is_array( $tags ) ) {
+		$out .= '<ul class="envelat-tags" aria-label="' . esc_attr__( 'Tags', 'envelat' ) . '">';
+		foreach ( $tags as $tag ) {
+			$link = get_term_link( $tag );
+			$out .= is_wp_error( $link ) ? '' : '<li><a href="' . esc_url( $link ) . '">' . esc_html( html_entity_decode( $tag->name, ENT_QUOTES, 'UTF-8' ) ) . '</a></li>';
+		}
+		$out .= '</ul>';
+	}
 
 	$links = (array) ( get_post_meta( $post_id, 'envelat_links', true ) ?: array() );
 	if ( $links ) {
@@ -591,9 +635,10 @@ function envelat_single_data( int $post_id, string $content = '' ): string {
 	// Afegir al calendari només té sentit si encara s'ha de fer.
 	$upcoming = 'cancelled' !== envelat_status_of( $post_id ) && (string) get_post_meta( $post_id, 'envelat_until', true ) >= current_datetime()->format( 'Y-m-d H:i' );
 	$out     .= '<div class="' . esc_attr( envelat_wrap_class( 'envelat-after' ) ) . $style . envelat_video_html( $post_id ) . '<div class="envelat-band">' . envelat_reach_html( $post_id, $upcoming ) . '</div>';
-	$practical = envelat_age_html( $post_id ) . envelat_access_html( $post_id ) . envelat_venue_box( $post_id );
-	$out      .= $practical;
-	return $out . '</div>';
+	$practical = envelat_age_html( $post_id ) . envelat_access_html( $post_id ) . envelat_venue_box( $post_id ) . envelat_faq_html( (string) get_post_meta( $post_id, 'envelat_faq', true ) );
+	$out      .= $practical . envelat_related_html( $post_id );
+	// Al paper, l'adreça de l'activitat.
+	return $out . '<p class="envelat-print-url">' . esc_html( (string) get_permalink( $post_id ) ) . '</p></div>';
 }
 
 /** L'adreça del reproductor d'un vídeo de YouTube o Vimeo, sense galetes de seguiment; '' si no ho és. */
@@ -703,7 +748,7 @@ add_filter( 'render_block_core/group', 'envelat_hide_date_group', 10, 2 );
 
 /** L'arxiu d'activitats mostra les que encara no han passat, per data. */
 function envelat_archive_order( WP_Query $query ): void {
-	if ( is_admin() || ! $query->is_main_query() || $query->is_feed() || ! ( $query->is_post_type_archive( 'envelat_event' ) || $query->is_tax( array( 'envelat_type', 'envelat_space' ) ) ) ) {
+	if ( is_admin() || ! $query->is_main_query() || $query->is_feed() || ! ( $query->is_post_type_archive( 'envelat_event' ) || $query->is_tax( array( 'envelat_type', 'envelat_space', 'envelat_tag' ) ) ) ) {
 		return;
 	}
 	$query->set( 'meta_key', 'envelat_start' );
@@ -771,6 +816,7 @@ function envelat_register_views(): void {
 
 	add_shortcode( 'envelat_calendar', 'envelat_calendar_view' );
 	add_shortcode( 'envelat_list', 'envelat_list_view' );
+	add_shortcode( 'envelat_faq', 'envelat_faq_view' );
 
 	$string = static fn( $default ) => array(
 		'type'    => 'string',

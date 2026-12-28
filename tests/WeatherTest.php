@@ -6,7 +6,8 @@ class WeatherTest extends Envelat_TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
-		delete_option( 'envelat_forecast_last' );
+		delete_option( 'envelat_forecast_last_' . md5( '41.4,2.2' ) );
+		delete_option( 'envelat_settings' );
 		$this->forget();
 		$this->requests = array();
 		$today          = current_datetime()->format( 'Y-m-d' );

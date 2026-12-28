@@ -59,6 +59,10 @@ Only if you tick "Delete all Envelat data" in the settings.
 * Choose the first day of the week in the calendar.
 * Wheelchair access level per venue, which each event can override.
 * Public transport, bike and car parking details per venue, and directions to each space.
+* Weather strip in the footer for the main venue, the weather of other venues on their event pages, with own notices for strong wind, heavy rain, storm, snow, heat and frost.
+* A public page for each space: capacity, history, equipment, rules and photograph.
+* Similar events suggested on each page, and a last-minute notice with dates.
+* Event tags, printable event page and frequently asked questions.
 * Your own accent colour, and fields you can make required before publishing.
 * A clearer event page: facts, synopsis, video, sharing, then age, access and directions.
 * Wheelchair access, concrete access features and description per space, plus sign language, subtitles,

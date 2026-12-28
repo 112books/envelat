@@ -64,7 +64,7 @@ function envelat_archive_line( int $post_id ): string {
 
 function envelat_archive_text( string $text ): string {
 	// El resum automàtic es fa a partir del contingut: la línia no hi ha d'entrar.
-	if ( doing_filter( 'get_the_excerpt' ) || is_admin() || 'envelat_event' !== get_post_type() || ! ( is_post_type_archive( 'envelat_event' ) || is_tax( array( 'envelat_type', 'envelat_space' ) ) ) || str_contains( $text, 'envelat-archive-line' ) ) {
+	if ( doing_filter( 'get_the_excerpt' ) || is_admin() || 'envelat_event' !== get_post_type() || ! ( is_post_type_archive( 'envelat_event' ) || is_tax( array( 'envelat_type', 'envelat_space', 'envelat_tag' ) ) ) || str_contains( $text, 'envelat-archive-line' ) ) {
 		return $text;
 	}
 	envelat_enqueue_assets();

@@ -62,6 +62,7 @@ function envelat_save_fields( int $post_id, array $input ): void {
 	$age = (string) ( $input['age'] ?? '' );
 	$set( 'envelat_age', array_key_exists( $age, envelat_ages() ) ? $age : '' );
 	$set( 'envelat_accompanied', empty( $input['accompanied'] ) ? '' : '1' );
+	$set( 'envelat_faq', sanitize_textarea_field( $input['faq'] ?? '' ) );
 	$set( 'envelat_access_extras', array_values( array_intersect( array_keys( envelat_access_extras() ), (array) ( $input['access_extras'] ?? array() ) ) ) );
 	$level = (string) ( $input['access_level'] ?? '' );
 	$set( 'envelat_access_level', array_key_exists( $level, envelat_access_levels() ) ? $level : '' );
@@ -357,6 +358,8 @@ function envelat_meta_box( WP_Post $post ): void {
 		echo '</div>';
 	}
 	echo '</div><p><button type="button" class="button" data-envelat-add>' . esc_html__( 'Add link', 'envelat' ) . '</button></p></fieldset>';
+
+	echo '<p><label>' . esc_html__( 'Questions about this event (question on one line, answer below, a blank line between them)', 'envelat' ) . '<br><textarea name="envelat[faq]" rows="4" class="large-text">' . esc_textarea( $get( 'envelat_faq' ) ) . '</textarea></label></p>';
 
 	echo '<p class="description">' . esc_html__( 'Featured image: recommended size 1600 x 1000 px, landscape.', 'envelat' ) . '</p>';
 

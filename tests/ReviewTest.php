@@ -40,7 +40,7 @@ class ReviewTest extends Envelat_TestCase {
 	public function test_url_slugs_follow_the_site_language_and_stay(): void {
 		$ca = static fn() => 'ca';
 		add_filter( 'locale', $ca );
-		$this->assertSame( array( 'events' => 'events', 'type' => 'tipus', 'space' => 'espai' ), envelat_slugs() );
+		$this->assertSame( array( 'events' => 'events', 'type' => 'tipus', 'space' => 'espai', 'tag' => 'etiqueta' ), envelat_slugs() );
 		remove_filter( 'locale', $ca );
 		$this->assertSame( 'tipus', envelat_slugs()['type'] );
 	}

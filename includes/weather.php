@@ -6,20 +6,21 @@
 defined( 'ABSPATH' ) || exit;
 
 /** @return array<string,array{min:int,max:int,rain:int,code:int}> previsió per dia 'Y-m-d'. */
-function envelat_forecast(): array {
-	$lat = (string) envelat_setting( 'lat' );
-	$lon = (string) envelat_setting( 'lon' );
+function envelat_forecast( string $lat = '', string $lon = '' ): array {
+	$lat = '' !== $lat ? $lat : (string) envelat_setting( 'lat' );
+	$lon = '' !== $lon ? $lon : (string) envelat_setting( 'lon' );
 	if ( ! envelat_setting( 'weather' ) || '' === $lat || '' === $lon ) {
 		return array();
 	}
-	$key    = 'envelat_forecast_' . md5( "$lat,$lon" );
+	$hash   = md5( "$lat,$lon" );
+	$key    = "envelat_forecast_$hash";
 	$cached = get_transient( $key );
 	if ( is_array( $cached ) ) {
 		return $cached;
 	}
 
 	$response = wp_remote_get(
-		"https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7",
+		"https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max&timezone=auto&forecast_days=7",
 		array( 'timeout' => 4 )
 	);
 	$data     = 200 === wp_remote_retrieve_response_code( $response ) ? json_decode( wp_remote_retrieve_body( $response ), true ) : null;
@@ -33,17 +34,23 @@ function envelat_forecast(): array {
 				'rain' => (int) ( $daily['precipitation_probability_max'][ $i ] ?? 0 ),
 				'code' => (int) $daily['weather_code'][ $i ],
 			);
+			// Només per als avisos; si el servei no els dona, no n'hi ha.
+			foreach ( array( 'mm' => 'precipitation_sum', 'gust' => 'wind_gusts_10m_max' ) as $extra => $field ) {
+				if ( isset( $daily[ $field ][ $i ] ) ) {
+					$days[ $day ][ $extra ] = (int) round( $daily[ $field ][ $i ] );
+				}
+			}
 		}
 	}
 
 	if ( $days ) {
-		update_option( 'envelat_forecast_last', $days, false );
+		update_option( "envelat_forecast_last_$hash", $days, false );
 		set_transient( $key, $days, 3 * HOUR_IN_SECONDS );
 		return $days;
 	}
 	// Ha fallat: es mostra l'última bona (sense dies passats) i es torna a provar d'aquí a un quart.
 	$today = current_datetime()->format( 'Y-m-d' );
-	$last  = array_filter( (array) get_option( 'envelat_forecast_last', array() ), static fn( $day ) => $day >= $today, ARRAY_FILTER_USE_KEY );
+	$last  = array_filter( (array) get_option( "envelat_forecast_last_$hash", array() ), static fn( $day ) => $day >= $today, ARRAY_FILTER_USE_KEY );
 	set_transient( $key, $last, 15 * MINUTE_IN_SECONDS );
 	return $last;
 }
@@ -76,6 +83,103 @@ function envelat_sky_icon( int $code ): string {
 	};
 	return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' . $paths . '</svg>';
 }
+
+/**
+ * Avisos propis a partir de la previsió. No són els oficials: serveixen per preparar-se.
+ *
+ * @return string[]
+ */
+function envelat_weather_alerts( array $day ): array {
+	$snow   = ( $day['code'] >= 71 && $day['code'] <= 77 ) || 85 === $day['code'] || 86 === $day['code'];
+	$alerts = array(
+		__( 'Strong wind', 'envelat' )  => ( $day['gust'] ?? 0 ) >= 70,
+		__( 'Heavy rain', 'envelat' )   => ( $day['mm'] ?? 0 ) >= 30,
+		__( 'Thunderstorm', 'envelat' ) => $day['code'] >= 95,
+		__( 'Snow', 'envelat' )         => $snow,
+		__( 'Extreme heat', 'envelat' ) => $day['max'] >= 35,
+		__( 'Frost', 'envelat' )        => $day['min'] <= 0,
+	);
+	return array_keys( array_filter( $alerts ) );
+}
+
+/**
+ * Els llocs amb previsió: les seus amb coordenades o, si no n'hi ha cap, l'adreça de l'entitat.
+ *
+ * @return array<int,array{0:string,1:string,2:string}> seu (0: l'entitat) => nom, latitud, longitud.
+ */
+function envelat_weather_places(): array {
+	$places = array();
+	foreach ( get_posts( array( 'post_type' => 'envelat_venue', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'ID', 'order' => 'ASC' ) ) as $venue ) {
+		$lat = (string) get_post_meta( $venue->ID, 'envelat_lat', true );
+		$lon = (string) get_post_meta( $venue->ID, 'envelat_lon', true );
+		if ( '' !== $lat && '' !== $lon ) {
+			$places[ $venue->ID ] = array( html_entity_decode( $venue->post_title, ENT_QUOTES, 'UTF-8' ), $lat, $lon );
+		}
+	}
+	if ( ! $places && '' !== (string) envelat_setting( 'lat' ) && '' !== (string) envelat_setting( 'lon' ) ) {
+		$places[0] = array( '', (string) envelat_setting( 'lat' ), (string) envelat_setting( 'lon' ) );
+	}
+	return $places;
+}
+
+function envelat_alert_html( array $alerts, string $when ): string {
+	/* translators: 1: dia, 2: avisos separats per comes. */
+	$text = sprintf( __( 'Weather forecast for %1$s: %2$s. It is not an official warning.', 'envelat' ), $when, implode( ', ', array_map( 'mb_strtolower', $alerts ) ) );
+	return '<p class="envelat-weather-alert" role="note">' . esc_html( $text ) . '</p>';
+}
+
+/**
+ * A la pàgina d'un esdeveniment dels pròxims dies: els avisos de la seva seu i, si no és la central, el temps
+ * d'aquell dia allà (el de la central ja és al peu).
+ */
+function envelat_event_alert( int $post_id, string $start ): string {
+	if ( ! envelat_setting( 'weather' ) || get_post_meta( $post_id, 'envelat_venue_text', true ) ) {
+		return '';
+	}
+	$places = envelat_weather_places();
+	$venue  = envelat_event_venue( $post_id );
+	$main   = array_key_first( $places );
+	$key    = isset( $places[ $venue ] ) ? $venue : $main;
+	$date   = substr( $start, 0, 10 );
+	if ( null === $key || $date < current_datetime()->format( 'Y-m-d' ) ) {
+		return '';
+	}
+	$day = envelat_forecast( $places[ $key ][1], $places[ $key ][2] )[ $date ] ?? null;
+	if ( ! $day ) {
+		return '';
+	}
+	$out = '';
+	if ( $key !== $main ) {
+		/* translators: 1: seu, 2: dia, 3: cel, 4: mínima, 5: màxima, 6: probabilitat de pluja. */
+		$out = '<p class="envelat-weather-day">' . envelat_sky_icon( $day['code'] ) . ' ' . esc_html( sprintf( __( 'Weather at %1$s on %2$s: %3$s, %4$d° / %5$d°, rain %6$d%%', 'envelat' ), $places[ $key ][0], envelat_date( 'l j', "$date 12:00" ), mb_strtolower( envelat_sky( $day['code'] ) ), $day['min'], $day['max'], $day['rain'] ) ) . '</p>';
+	}
+	$alerts = envelat_weather_alerts( $day );
+	return $out . ( $alerts ? envelat_alert_html( $alerts, envelat_date( 'l j', "$date 12:00" ) ) : '' );
+}
+
+/** Al peu de tot el web, sense haver de posar res enlloc: el temps i els avisos de la seu central (la primera). */
+function envelat_weather_footer(): void {
+	if ( ! envelat_setting( 'weather' ) || envelat_setting( 'weather_footer_off' ) ) {
+		return;
+	}
+	$places = envelat_weather_places();
+	$place  = reset( $places );
+	$days   = $place ? envelat_forecast( $place[1], $place[2] ) : array();
+	$out    = envelat_weather_bar( $days );
+	if ( ! $out ) {
+		return;
+	}
+	$soon = 0;
+	foreach ( $days as $date => $day ) {
+		$alerts = $date >= current_datetime()->format( 'Y-m-d' ) && $soon++ < 3 ? envelat_weather_alerts( $day ) : array();
+		if ( $alerts ) {
+			$out .= envelat_alert_html( $alerts, envelat_date( 'l j', "$date 12:00" ) );
+		}
+	}
+	envelat_enqueue_assets();
+	echo '<div class="envelat-weather-footer">' . $out . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escapat en construir.
+}
+add_action( 'wp_footer', 'envelat_weather_footer', 3 );
 
 /** Franja d'una línia: avui amb detall i els cinc dies següents, per posar al peu. */
 function envelat_weather_bar( array $days ): string {
