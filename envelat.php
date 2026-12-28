@@ -19,7 +19,7 @@ define( 'ENVELAT_VERSION', '1.1.0' );
 define( 'ENVELAT_FILE', __FILE__ );
 define( 'ENVELAT_DIR', plugin_dir_path( __FILE__ ) );
 
-foreach ( array( 'data', 'venues', 'recurrence', 'calendars', 'holidays', 'ics', 'query', 'editor', 'feeds', 'reach', 'views', 'setup', 'import-tec', 'promo', 'spaces', 'weather', 'extras', 'visitor', 'share', 'dashboard' ) as $envelat_file ) {
+foreach ( array( 'data', 'venues', 'recurrence', 'calendars', 'holidays', 'ics', 'query', 'editor', 'feeds', 'reach', 'views', 'setup', 'import-tec', 'promo', 'spaces', 'weather', 'weather-sources', 'extras', 'visitor', 'share', 'dashboard' ) as $envelat_file ) {
 	require_once ENVELAT_DIR . "includes/$envelat_file.php";
 }
 

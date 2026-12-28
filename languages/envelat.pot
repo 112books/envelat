@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 00:04+0100\n"
+"POT-Creation-Date: 2026-12-29 00:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -229,7 +229,7 @@ msgstr ""
 msgid "Calendars"
 msgstr ""
 
-#: includes/dashboard.php:17 includes/setup.php:343
+#: includes/dashboard.php:17 includes/setup.php:365
 msgid "Settings"
 msgstr ""
 
@@ -311,7 +311,7 @@ msgstr ""
 msgid "Event type"
 msgstr ""
 
-#: includes/data.php:101 includes/setup.php:274
+#: includes/data.php:101 includes/setup.php:286
 msgid "Spaces"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 msgid "Yearly: moves with Easter (Carnival, Corpus...)"
 msgstr ""
 
-#: includes/editor.php:321 includes/setup.php:316
+#: includes/editor.php:321 includes/setup.php:328
 msgid "Until (included)"
 msgstr ""
 
@@ -513,11 +513,11 @@ msgid "Video: a taste of the show (YouTube or Vimeo address)"
 msgstr ""
 
 #: includes/editor.php:357 includes/ics.php:174 includes/ics.php:182
-#: includes/setup.php:188 includes/setup.php:210
+#: includes/setup.php:200 includes/setup.php:222
 msgid "Name"
 msgstr ""
 
-#: includes/editor.php:358 includes/editor.php:391 includes/setup.php:212
+#: includes/editor.php:358 includes/editor.php:391 includes/setup.php:224
 msgid "Website"
 msgstr ""
 
@@ -533,8 +533,8 @@ msgstr ""
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:373 includes/reach.php:89 includes/setup.php:213
-#: includes/setup.php:272 includes/venues.php:34
+#: includes/editor.php:373 includes/reach.php:89 includes/setup.php:225
+#: includes/setup.php:284 includes/venues.php:34
 msgid "Address"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgid "Duplicate"
 msgstr ""
 
 #: includes/extras.php:251 includes/ics.php:192 includes/import-tec.php:352
-#: includes/reach.php:130 includes/setup.php:166
+#: includes/reach.php:130 includes/setup.php:178
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -635,7 +635,7 @@ msgid ""
 "file."
 msgstr ""
 
-#: includes/ics.php:168 includes/setup.php:202
+#: includes/ics.php:168 includes/setup.php:214
 msgid "Saved."
 msgstr ""
 
@@ -667,7 +667,7 @@ msgstr ""
 msgid "Or upload a file"
 msgstr ""
 
-#: includes/ics.php:185 includes/setup.php:191
+#: includes/ics.php:185 includes/setup.php:203
 msgid "Colour"
 msgstr ""
 
@@ -805,220 +805,238 @@ msgstr ""
 msgid "All events (CSV)"
 msgstr ""
 
-#: includes/setup.php:199 includes/setup.php:343
+#: includes/setup.php:211 includes/setup.php:365
 msgid "Envelat settings"
 msgstr ""
 
-#: includes/setup.php:199
+#: includes/setup.php:211
 msgid "Set up Envelat"
 msgstr ""
 
-#: includes/setup.php:204
+#: includes/setup.php:216
 msgid "Everything here is optional and can be changed later."
 msgstr ""
 
-#: includes/setup.php:208
+#: includes/setup.php:220
 msgid "1. Your organisation"
 msgstr ""
 
-#: includes/setup.php:211
+#: includes/setup.php:223
 msgid "Slogan"
 msgstr ""
 
-#: includes/setup.php:214
+#: includes/setup.php:226
 msgid "Latitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:215
+#: includes/setup.php:227
 msgid "Longitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:227
+#: includes/setup.php:239
 msgid "Contact email"
 msgstr ""
 
-#: includes/setup.php:232
+#: includes/setup.php:244
 msgid "Contact phone"
 msgstr ""
 
-#: includes/setup.php:237
+#: includes/setup.php:249
 msgid "Services you offer"
 msgstr ""
 
-#: includes/setup.php:239 includes/setup.php:258
+#: includes/setup.php:251 includes/setup.php:270
 msgid "One per line."
 msgstr ""
 
-#: includes/setup.php:243
+#: includes/setup.php:255
 msgid "2. Event types"
 msgstr ""
 
-#: includes/setup.php:258
+#: includes/setup.php:270
 msgid "3. Spaces"
 msgstr ""
 
-#: includes/setup.php:268
+#: includes/setup.php:280
 msgid "4. Venues"
 msgstr ""
 
-#: includes/setup.php:268
+#: includes/setup.php:280
 msgid ""
 "If you have more than one address, or want to say how to get there. Their "
 "spaces go one per line. Existing venues are edited under Events > Venues."
 msgstr ""
 
-#: includes/setup.php:271
+#: includes/setup.php:283
 msgid "Venue name"
 msgstr ""
 
-#: includes/setup.php:273 includes/views.php:435
+#: includes/setup.php:285 includes/views.php:435
 msgid "How to get there"
 msgstr ""
 
-#: includes/setup.php:277
+#: includes/setup.php:289
 msgid "5. Holidays and celebrations"
 msgstr ""
 
-#: includes/setup.php:277
+#: includes/setup.php:289
 msgid "Choose the calendars that matter to you."
 msgstr ""
 
-#: includes/setup.php:281
+#: includes/setup.php:293
 msgid ""
 "Download the official public holidays. The year and the town are sent to the "
 "Catalan open data portal and, outside Catalonia or if the year is not there "
 "yet, the year and country to date.nager.at."
 msgstr ""
 
-#: includes/setup.php:283 includes/venues.php:54
+#: includes/setup.php:295 includes/venues.php:54
 msgid "Country (two letters)"
 msgstr ""
 
-#: includes/setup.php:284 includes/venues.php:53
+#: includes/setup.php:296 includes/venues.php:53
 msgid "Region code (Catalonia: ES-CT)"
 msgstr ""
 
-#: includes/setup.php:285 includes/venues.php:52
+#: includes/setup.php:297 includes/venues.php:52
 msgid "Town, as in the official list"
 msgstr ""
 
-#: includes/setup.php:290
+#: includes/setup.php:302
 msgid "A venue with its own town uses it instead."
 msgstr ""
 
-#: includes/setup.php:291
+#: includes/setup.php:303
 msgid ""
 "Local holidays and your own days, one per line: 09-24 | Name (every year) or "
 "2027-05-17 | Name (that year only)"
 msgstr ""
 
-#: includes/setup.php:293
+#: includes/setup.php:305
 msgid "6. Optional"
 msgstr ""
 
-#: includes/setup.php:295
+#: includes/setup.php:307
 msgid "How event lists are shown by default"
 msgstr ""
 
-#: includes/setup.php:298
+#: includes/setup.php:310
 msgid "First day of the week in the calendar"
 msgstr ""
 
-#: includes/setup.php:301
+#: includes/setup.php:313
 msgid "Look of the agenda"
 msgstr ""
 
-#: includes/setup.php:304
+#: includes/setup.php:316
 msgid "Same as the theme"
 msgstr ""
 
-#: includes/setup.php:305
+#: includes/setup.php:317
 msgid "White"
 msgstr ""
 
-#: includes/setup.php:306
+#: includes/setup.php:318
 msgid "Dark"
 msgstr ""
 
-#: includes/setup.php:311
+#: includes/setup.php:323
 msgid ""
 "Frequently asked questions, shown on every event: question on one line, "
 "answer below, a blank line between them"
 msgstr ""
 
-#: includes/setup.php:311
+#: includes/setup.php:323
 msgid "Can I bring food or drink?"
 msgstr ""
 
-#: includes/setup.php:312
+#: includes/setup.php:324
 msgid "Last-minute notice: a small closable box on the whole website"
 msgstr ""
 
-#: includes/setup.php:313
+#: includes/setup.php:325
 msgid "Text (empty: no notice)"
 msgstr ""
 
-#: includes/setup.php:314
+#: includes/setup.php:326
 msgid "Link"
 msgstr ""
 
-#: includes/setup.php:315
+#: includes/setup.php:327
 msgid "From"
 msgstr ""
 
-#: includes/setup.php:318
+#: includes/setup.php:330
 msgid "Do not suggest other events on the event page."
 msgstr ""
 
-#: includes/setup.php:320
+#: includes/setup.php:332
 msgid "Use our own accent colour for buttons and bands"
 msgstr ""
 
-#: includes/setup.php:320
+#: includes/setup.php:332
 msgid "Accent colour"
 msgstr ""
 
-#: includes/setup.php:321
+#: includes/setup.php:333
 msgid "Required fields: without them an event cannot be published"
 msgstr ""
 
-#: includes/setup.php:326
+#: includes/setup.php:338
 msgid ""
 "Say on every event that minors must come with their legal guardians (not on "
 "adults-only events)."
 msgstr ""
 
-#: includes/setup.php:327
+#: includes/setup.php:339
 msgid ""
-"Show the weather forecast. The coordinates are sent to Open-Meteo, whose "
-"free service is only for non-commercial use."
+"Show the weather forecast. Your server sends the coordinates of your venues "
+"to the service chosen below."
 msgstr ""
 
-#: includes/setup.php:328
+#: includes/setup.php:340
+msgid "Where the forecast comes from"
+msgstr ""
+
+#: includes/setup.php:344
+msgid "Meteocat key (ask for it at apidocs.meteocat.gencat.cat)"
+msgstr ""
+
+#: includes/setup.php:345
+msgid "Open-Meteo key (only for the paid service)"
+msgstr ""
+
+#: includes/setup.php:347
+msgid ""
+"You have marked your organisation as for-profit: the free Open-Meteo service "
+"is not for you. Choose another option."
+msgstr ""
+
+#: includes/setup.php:350
 msgid ""
 "Do not add the weather strip at the foot of the website. Without "
 "coordinates, they are looked up from the address in OpenStreetMap."
 msgstr ""
 
-#: includes/setup.php:329
+#: includes/setup.php:351
 msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
 msgstr ""
 
-#: includes/setup.php:330
+#: includes/setup.php:352
 msgid "We are a for-profit organisation."
 msgstr ""
 
-#: includes/setup.php:331
+#: includes/setup.php:353
 msgid "Delete all Envelat data when the plugin is deleted."
 msgstr ""
 
-#: includes/setup.php:333
+#: includes/setup.php:355
 msgid ""
 "Envelat is free software. If you make a profit, please consider a yearly "
 "contribution:"
 msgstr ""
 
-#: includes/setup.php:338
+#: includes/setup.php:360
 msgid "Save"
 msgstr ""
 
@@ -1414,7 +1432,7 @@ msgstr ""
 msgid "Events list"
 msgstr ""
 
-#: includes/views.php:802 includes/weather.php:191
+#: includes/views.php:802 includes/weather.php:173
 msgid "Weather forecast"
 msgstr ""
 
@@ -1478,82 +1496,134 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-#: includes/weather.php:60
-msgid "Clear"
+#: includes/weather-sources.php:12
+msgid ""
+"Automatic (recommended): Meteocat for venues in Catalonia if you have a key, "
+"AEMET in the rest of Spain, MET Norway everywhere else."
 msgstr ""
 
-#: includes/weather.php:61
-msgid "Partly cloudy"
+#: includes/weather-sources.php:13
+msgid ""
+"Meteocat (Meteorological Service of Catalonia). Catalonia only, with your "
+"own key. Free for public administrations, research and personal use; "
+"organisations with economic activity pay a monthly fee (from about 67 "
+"euros). Gives chance of rain, not millimetres or wind gusts."
 msgstr ""
 
-#: includes/weather.php:62
-msgid "Cloudy"
+#: includes/weather-sources.php:14
+msgid ""
+"AEMET (Spanish State Meteorological Agency). Spain only. Free, also for "
+"commercial use, quoting the source. Gives chance of rain and wind gusts, not "
+"millimetres of rain."
 msgstr ""
 
-#: includes/weather.php:63
-msgid "Fog"
+#: includes/weather-sources.php:15
+msgid ""
+"MET Norway (Norwegian Meteorological Institute). Free, also for commercial "
+"use, credited under CC BY 4.0. Outside the Nordic countries it gives no "
+"chance of rain or wind gusts: rain is shown in millimetres."
 msgstr ""
 
-#: includes/weather.php:64 includes/weather.php:97
-msgid "Thunderstorm"
+#: includes/weather-sources.php:16
+msgid ""
+"DWD (German Weather Service) through Bright Sky. Free for any use, stations "
+"worldwide. Gives chance of rain, millimetres and wind gusts. Bright Sky is a "
+"community service with no guarantee."
 msgstr ""
 
-#: includes/weather.php:65 includes/weather.php:98
-msgid "Snow"
+#: includes/weather-sources.php:17
+msgid ""
+"Open-Meteo, free service. Gives chance of rain and wind gusts, but it is "
+"only for non-commercial use: no subscriptions, advertising or commercial "
+"products."
 msgstr ""
 
-#: includes/weather.php:66
-msgid "Rain"
+#: includes/weather-sources.php:18
+msgid "Open-Meteo with your own paid key. For commercial use."
 msgstr ""
 
-#: includes/weather.php:95
-msgid "Strong wind"
-msgstr ""
-
-#: includes/weather.php:96
-msgid "Heavy rain"
-msgstr ""
-
-#: includes/weather.php:99
-msgid "Extreme heat"
-msgstr ""
-
-#: includes/weather.php:100
-msgid "Frost"
-msgstr ""
-
-#: includes/weather.php:127
-#, php-format
-msgid "Weather forecast for %1$s: %2$s. It is not an official warning."
-msgstr ""
-
-#: includes/weather.php:154
-#, php-format
-msgid "Weather at %1$s on %2$s: %3$s, %4$d° / %5$d°, rain %6$d%%"
-msgstr ""
-
-#: includes/weather.php:180
-msgid "Weather"
-msgstr ""
-
-#: includes/weather.php:193
-msgid "min."
-msgstr ""
-
-#: includes/weather.php:193
-msgid "max."
-msgstr ""
-
-#: includes/weather.php:195
+#: includes/weather-sources.php:373
 #, php-format
 msgid "%s chance of rain"
 msgstr ""
 
-#: includes/weather.php:215
+#: includes/weather-sources.php:376
 #, php-format
-msgid "%1$s: %2$s, %3$d° / %4$d°, rain %5$d%%"
+msgid "%d mm of rain"
 msgstr ""
 
-#: includes/weather.php:217
-msgid "Weather data by Open-Meteo.com"
+#: includes/weather.php:41
+msgid "Clear"
+msgstr ""
+
+#: includes/weather.php:42
+msgid "Partly cloudy"
+msgstr ""
+
+#: includes/weather.php:43
+msgid "Cloudy"
+msgstr ""
+
+#: includes/weather.php:44
+msgid "Fog"
+msgstr ""
+
+#: includes/weather.php:45 includes/weather.php:79
+msgid "Thunderstorm"
+msgstr ""
+
+#: includes/weather.php:46 includes/weather.php:80
+msgid "Snow"
+msgstr ""
+
+#: includes/weather.php:47
+msgid "Rain"
+msgstr ""
+
+#: includes/weather.php:77
+msgid "Strong wind"
+msgstr ""
+
+#: includes/weather.php:78
+msgid "Heavy rain"
+msgstr ""
+
+#: includes/weather.php:81
+msgid "Extreme heat"
+msgstr ""
+
+#: includes/weather.php:82
+msgid "Frost"
+msgstr ""
+
+#: includes/weather.php:109
+#, php-format
+msgid "Weather forecast for %1$s: %2$s. It is not an official warning."
+msgstr ""
+
+#: includes/weather.php:136
+#, php-format
+msgid "Weather at %1$s on %2$s: %3$s, %4$d° / %5$d°, %6$s"
+msgstr ""
+
+#: includes/weather.php:162
+msgid "Weather"
+msgstr ""
+
+#: includes/weather.php:175
+msgid "min."
+msgstr ""
+
+#: includes/weather.php:175
+msgid "max."
+msgstr ""
+
+#: includes/weather.php:196
+#, php-format
+msgid "%1$s: %2$s, %3$d° / %4$d°, %5$s"
+msgstr ""
+
+#: includes/weather.php:199
+#, php-format
+msgid "Weather data: %s"
 msgstr ""

@@ -1,6 +1,6 @@
 <?php
 /**
- * El temps, opcional i apagat per defecte. Dades d'Open-Meteo.
+ * El temps, opcional i apagat per defecte. La font es tria als ajustos.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -12,35 +12,16 @@ function envelat_forecast( string $lat = '', string $lon = '' ): array {
 	if ( ! envelat_setting( 'weather' ) || '' === $lat || '' === $lon ) {
 		return array();
 	}
-	$hash   = md5( "$lat,$lon" );
+	// Cada font té la seva memòria: en canviar-la no es barregen.
+	$hash   = md5( envelat_weather_source() . ":$lat,$lon" );
 	$key    = "envelat_forecast_$hash";
 	$cached = get_transient( $key );
 	if ( is_array( $cached ) ) {
 		return $cached;
 	}
-
-	$response = wp_remote_get(
-		"https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max&timezone=auto&forecast_days=7",
-		array( 'timeout' => 4 )
-	);
-	$data     = 200 === wp_remote_retrieve_response_code( $response ) ? json_decode( wp_remote_retrieve_body( $response ), true ) : null;
-	$days     = array();
-	foreach ( (array) ( $data['daily']['time'] ?? array() ) as $i => $day ) {
-		$daily = $data['daily'];
-		if ( isset( $daily['weather_code'][ $i ], $daily['temperature_2m_max'][ $i ], $daily['temperature_2m_min'][ $i ] ) ) {
-			$days[ $day ] = array(
-				'min'  => (int) round( $daily['temperature_2m_min'][ $i ] ),
-				'max'  => (int) round( $daily['temperature_2m_max'][ $i ] ),
-				'rain' => (int) ( $daily['precipitation_probability_max'][ $i ] ?? 0 ),
-				'code' => (int) $daily['weather_code'][ $i ],
-			);
-			// Només per als avisos; si el servei no els dona, no n'hi ha.
-			foreach ( array( 'mm' => 'precipitation_sum', 'gust' => 'wind_gusts_10m_max' ) as $extra => $field ) {
-				if ( isset( $daily[ $field ][ $i ] ) ) {
-					$days[ $day ][ $extra ] = (int) round( $daily[ $field ][ $i ] );
-				}
-			}
-		}
+	$days = envelat_fetch_forecast( $lat, $lon );
+	if ( null === $days && 'openmeteo_key' === envelat_weather_source() && '' === trim( (string) envelat_setting( 'weather_key' ) ) ) {
+		return array();
 	}
 
 	if ( $days ) {
@@ -92,7 +73,8 @@ function envelat_sky_icon( int $code ): string {
 function envelat_weather_alerts( array $day ): array {
 	$snow   = ( $day['code'] >= 71 && $day['code'] <= 77 ) || 85 === $day['code'] || 86 === $day['code'];
 	$alerts = array(
-		__( 'Strong wind', 'envelat' )  => ( $day['gust'] ?? 0 ) >= 70,
+		// Amb ratxes, a partir de 70 km/h; amb vent sostingut (MET), a partir de 50.
+		__( 'Strong wind', 'envelat' )  => ( $day['gust'] ?? 0 ) >= 70 || ( $day['wind'] ?? 0 ) >= 50,
 		__( 'Heavy rain', 'envelat' )   => ( $day['mm'] ?? 0 ) >= 30,
 		__( 'Thunderstorm', 'envelat' ) => $day['code'] >= 95,
 		__( 'Snow', 'envelat' )         => $snow,
@@ -150,8 +132,8 @@ function envelat_event_alert( int $post_id, string $start ): string {
 	}
 	$out = '';
 	if ( $key !== $main ) {
-		/* translators: 1: seu, 2: dia, 3: cel, 4: mínima, 5: màxima, 6: probabilitat de pluja. */
-		$out = '<p class="envelat-weather-day">' . envelat_sky_icon( $day['code'] ) . ' ' . esc_html( sprintf( __( 'Weather at %1$s on %2$s: %3$s, %4$d° / %5$d°, rain %6$d%%', 'envelat' ), $places[ $key ][0], envelat_date( 'l j', "$date 12:00" ), mb_strtolower( envelat_sky( $day['code'] ) ), $day['min'], $day['max'], $day['rain'] ) ) . '</p>';
+		/* translators: 1: seu, 2: dia, 3: cel, 4: mínima, 5: màxima, 6: pluja. */
+		$out = '<p class="envelat-weather-day">' . envelat_sky_icon( $day['code'] ) . ' ' . esc_html( sprintf( __( 'Weather at %1$s on %2$s: %3$s, %4$d° / %5$d°, %6$s', 'envelat' ), $places[ $key ][0], envelat_date( 'l j', "$date 12:00" ), mb_strtolower( envelat_sky( $day['code'] ) ), $day['min'], $day['max'], envelat_rain_text( $day ) ) ) . '</p>';
 	}
 	$alerts = envelat_weather_alerts( $day );
 	return $out . ( $alerts ? envelat_alert_html( $alerts, envelat_date( 'l j', "$date 12:00" ) ) : '' );
@@ -191,13 +173,12 @@ function envelat_weather_bar( array $days ): string {
 	$out  = '<div class="envelat envelat-weather-bar" role="group" aria-label="' . esc_attr__( 'Weather forecast', 'envelat' ) . '">';
 	$out .= '<span>' . envelat_sky_icon( $f['code'] ) . esc_html( envelat_date( 'l, ' . get_option( 'date_format' ), "$today 12:00" ) ) . '</span><span>' . esc_html( envelat_sky( $f['code'] ) ) . '</span>';
 	$out .= '<span><b>' . (int) $f['min'] . '°</b> ' . esc_html__( 'min.', 'envelat' ) . '</span><span><b>' . (int) $f['max'] . '°</b> ' . esc_html__( 'max.', 'envelat' ) . '</span>';
-	/* translators: %s: probabilitat de pluja, p. ex. 80%. */
-	$out .= '<span>' . esc_html( sprintf( __( '%s chance of rain', 'envelat' ), (int) $f['rain'] . '%' ) ) . '</span>';
+	$out .= '<span>' . esc_html( envelat_rain_text( $f ) ) . '</span>';
 	$next = '';
 	foreach ( array_slice( array_filter( $days, static fn( $day ) => $day > $today, ARRAY_FILTER_USE_KEY ), 0, 5, true ) as $day => $n ) {
 		$next .= '<li>' . envelat_sky_icon( $n['code'] ) . '<b aria-hidden="true">' . esc_html( envelat_date( 'j', "$day 12:00" ) ) . '</b><span class="envelat-sr">' . esc_html( envelat_date( 'l j', "$day 12:00" ) . ': ' . envelat_sky( $n['code'] ) . ', ' . $n['min'] . '° / ' . $n['max'] . '°' ) . '</span></li>';
 	}
-	return $out . ( $next ? '<ul>' . $next . '</ul>' : '' ) . '<a href="https://open-meteo.com/">Open-Meteo</a></div>';
+	return $out . ( $next ? '<ul>' . $next . '</ul>' : '' ) . '<a href="' . esc_url( envelat_weather_credit( $days )[1] ) . '" rel="noopener">' . esc_html( envelat_weather_credit( $days )[0] ) . '</a></div>';
 }
 
 function envelat_weather_view( $atts = array() ): string {
@@ -211,10 +192,11 @@ function envelat_weather_view( $atts = array() ): string {
 	}
 	$out = '<div class="envelat-weather"><ul>';
 	foreach ( $days as $day => $f ) {
-		/* translators: 1: dia, 2: cel, 3: mínima, 4: màxima, 5: probabilitat de pluja. */
-		$out .= '<li>' . esc_html( sprintf( __( '%1$s: %2$s, %3$d° / %4$d°, rain %5$d%%', 'envelat' ), envelat_date( 'D j', "$day 12:00" ), envelat_sky( $f['code'] ), $f['min'], $f['max'], $f['rain'] ) ) . '</li>';
+		/* translators: 1: dia, 2: cel, 3: mínima, 4: màxima, 5: pluja. */
+		$out .= '<li>' . esc_html( sprintf( __( '%1$s: %2$s, %3$d° / %4$d°, %5$s', 'envelat' ), envelat_date( 'D j', "$day 12:00" ), envelat_sky( $f['code'] ), $f['min'], $f['max'], envelat_rain_text( $f ) ) ) . '</li>';
 	}
-	return $out . '</ul><p><small><a href="https://open-meteo.com/">' . esc_html__( 'Weather data by Open-Meteo.com', 'envelat' ) . '</a></small></p></div>';
+	/* translators: %s: nom del servei meteorològic. */
+	return $out . '</ul><p><small><a href="' . esc_url( envelat_weather_credit( $days )[1] ) . '" rel="noopener">' . esc_html( sprintf( __( 'Weather data: %s', 'envelat' ), envelat_weather_credit( $days )[0] ) ) . '</a></small></p></div>';
 }
 
 function envelat_register_weather(): void {

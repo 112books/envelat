@@ -6,7 +6,7 @@ class WeatherTest extends Envelat_TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
-		delete_option( 'envelat_forecast_last_' . md5( '41.4,2.2' ) );
+		delete_option( 'envelat_forecast_last_' . md5( 'openmeteo:41.4,2.2' ) );
 		delete_option( 'envelat_settings' );
 		$this->forget();
 		$this->requests = array();
@@ -34,11 +34,11 @@ class WeatherTest extends Envelat_TestCase {
 	}
 
 	private function forget(): void {
-		delete_transient( 'envelat_forecast_' . md5( '41.4,2.2' ) );
+		delete_transient( 'envelat_forecast_' . md5( 'openmeteo:41.4,2.2' ) );
 	}
 
 	private function enable(): void {
-		envelat_apply_setup( array( 'weather' => '1', 'lat' => '41.4', 'lon' => '2.2' ) );
+		envelat_apply_setup( array( 'weather' => '1', 'lat' => '41.4', 'lon' => '2.2', 'weather_source' => 'openmeteo' ) );
 	}
 
 	public function test_off_or_without_coordinates_makes_no_request(): void {

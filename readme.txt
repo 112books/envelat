@@ -37,7 +37,13 @@ Public holidays: off by default. If you turn it on, your server asks the open da
 
 Maps: the map of a venue is loaded from openstreetmap.org only when the visitor clicks "Show the map". Coordinates are searched on nominatim.openstreetmap.org only when an administrator ticks the box while saving a venue; the address is sent. [Usage policy](https://operations.osmfoundation.org/policies/nominatim/) and [privacy policy](https://osmfoundation.org/wiki/Privacy_Policy).
 
-The weather forecast is off by default. Only if you turn it on and give coordinates, your server asks Open-Meteo (api.open-meteo.com) for the forecast, sending the latitude and longitude of your venue. No visitor data is sent. The free Open-Meteo service is only for non-commercial use: [terms](https://open-meteo.com/en/terms) and [privacy policy](https://open-meteo.com/en/terms#privacy).
+The weather forecast is off by default. Only if you turn it on, your server asks a weather service for the forecast of your venues. No visitor data is sent; the address of your website goes in the request. The service is chosen in the settings. In automatic mode, your server first asks OpenStreetMap (nominatim.openstreetmap.org), once per venue, which town the coordinates are in.
+
+* AEMET, Spain (www.aemet.es): the town code is sent. [Legal notice](https://www.aemet.es/es/nota_legal).
+* MET Norway (api.met.no): coordinates; CC BY 4.0. [Terms](https://api.met.no/doc/TermsOfService), [privacy](https://www.met.no/en/About-us/privacy).
+* Meteocat, Catalonia, only with your own key (api.meteo.cat): town code and key. [API](https://apidocs.meteocat.gencat.cat/).
+* DWD through Bright Sky (api.brightsky.dev): coordinates. [Terms](https://brightsky.dev/), [DWD terms](https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html).
+* Open-Meteo (api.open-meteo.com, free for non-commercial use only, or customer-api.open-meteo.com with your paid key): coordinates. [Terms](https://open-meteo.com/en/terms).
 
 Videos: if an event has a YouTube or Vimeo address, the player is loaded from youtube-nocookie.com or player.vimeo.com only when the visitor clicks it. [YouTube privacy](https://policies.google.com/privacy), [Vimeo privacy](https://vimeo.com/privacy).
 

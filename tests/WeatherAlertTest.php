@@ -59,7 +59,7 @@ class WeatherAlertTest extends Envelat_TestCase {
 		envelat_weather_footer();
 		$this->assertSame( '', ob_get_clean(), 'apagat per defecte' );
 		$this->assertSame( array(), $this->requests );
-		envelat_apply_setup( array( 'weather' => '1' ) );
+		envelat_apply_setup( array( 'weather' => '1', 'weather_source' => 'openmeteo' ) );
 		ob_start();
 		envelat_weather_footer();
 		$html = ob_get_clean();
@@ -73,7 +73,7 @@ class WeatherAlertTest extends Envelat_TestCase {
 	public function test_an_event_elsewhere_shows_the_weather_there(): void {
 		$this->venue( 'Centre', '41' );
 		$other = $this->venue( 'Muntanya', '42' );
-		envelat_apply_setup( array( 'weather' => '1' ) );
+		envelat_apply_setup( array( 'weather' => '1', 'weather_source' => 'openmeteo' ) );
 		$term = term_exists( 'Refugi', 'envelat_space' ) ?: wp_insert_term( 'Refugi', 'envelat_space' );
 		update_term_meta( (int) $term['term_id'], 'envelat_venue', $other );
 		$day = current_datetime()->format( 'Y-m-d' );
@@ -86,7 +86,7 @@ class WeatherAlertTest extends Envelat_TestCase {
 
 	public function test_the_event_of_an_affected_day_carries_the_alert(): void {
 		$this->venue( 'Centre', '41' );
-		envelat_apply_setup( array( 'weather' => '1' ) );
+		envelat_apply_setup( array( 'weather' => '1', 'weather_source' => 'openmeteo' ) );
 		$day = current_datetime()->modify( '+1 day' )->format( 'Y-m-d' );
 		$id  = $this->event( array( 'envelat_start' => "$day 19:00", 'envelat_end' => "$day 20:00", 'envelat_until' => "$day 20:00" ) );
 		$this->assertStringContainsString( 'envelat-weather-alert', envelat_single_data( $id ) );

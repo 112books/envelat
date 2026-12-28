@@ -35,6 +35,9 @@ function envelat_setting( string $key ): mixed {
 		'lon'         => '',
 		'for_profit'  => false,
 		'weather'     => false,
+		'weather_source' => 'auto',
+		'meteocat_key' => '',
+		'weather_key' => '',
 		'credit'      => false,
 		'delete_data' => false,
 		'setup_done'  => false,
@@ -106,6 +109,15 @@ function envelat_apply_setup( array $input ): void {
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data', 'accompanied_always', 'related_off', 'weather_footer_off' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
+	}
+	if ( isset( $input['weather_source'] ) ) {
+		$settings['weather_source'] = array_key_exists( $input['weather_source'], envelat_weather_sources() ) ? $input['weather_source'] : 'auto';
+	}
+	if ( isset( $input['meteocat_key'] ) ) {
+		$settings['meteocat_key'] = sanitize_text_field( $input['meteocat_key'] );
+	}
+	if ( isset( $input['weather_key'] ) ) {
+		$settings['weather_key'] = sanitize_text_field( $input['weather_key'] );
 	}
 	if ( isset( $input['contact_email'] ) ) {
 		$settings['contact_email'] = sanitize_email( $input['contact_email'] );
@@ -324,7 +336,17 @@ function envelat_setup_page(): void {
 	}
 	echo '</fieldset>';
 	envelat_check( 'accompanied_always', __( 'Say on every event that minors must come with their legal guardians (not on adults-only events).', 'envelat' ) );
-	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
+	envelat_check( 'weather', __( 'Show the weather forecast. Your server sends the coordinates of your venues to the service chosen below.', 'envelat' ) );
+	echo '<fieldset style="margin:0 0 1em 1.8em"><legend>' . esc_html__( 'Where the forecast comes from', 'envelat' ) . '</legend>';
+	foreach ( envelat_weather_sources() as $key => $label ) {
+		echo '<p><label><input type="radio" name="envelat[weather_source]" value="' . esc_attr( $key ) . '"' . checked( envelat_weather_source(), $key, false ) . '> ' . esc_html( $label ) . '</label></p>';
+	}
+	echo '<p><label>' . esc_html__( 'Meteocat key (ask for it at apidocs.meteocat.gencat.cat)', 'envelat' ) . ' <input type="password" autocomplete="off" name="envelat[meteocat_key]" value="' . esc_attr( (string) envelat_setting( 'meteocat_key' ) ) . '"></label></p>';
+	echo '<p><label>' . esc_html__( 'Open-Meteo key (only for the paid service)', 'envelat' ) . ' <input type="password" autocomplete="off" name="envelat[weather_key]" value="' . esc_attr( (string) envelat_setting( 'weather_key' ) ) . '"></label></p>';
+	if ( 'openmeteo' === envelat_weather_source() && envelat_setting( 'for_profit' ) ) {
+		echo '<p><strong>' . esc_html__( 'You have marked your organisation as for-profit: the free Open-Meteo service is not for you. Choose another option.', 'envelat' ) . '</strong></p>';
+	}
+	echo '</fieldset>';
 	envelat_check( 'weather_footer_off', __( 'Do not add the weather strip at the foot of the website. Without coordinates, they are looked up from the address in OpenStreetMap.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );
 	envelat_check( 'for_profit', __( 'We are a for-profit organisation.', 'envelat' ) );
