@@ -17,6 +17,9 @@ function envelat_register_venues(): void {
 				'all_items'     => __( 'Venues', 'envelat' ),
 			),
 			'public'       => false,
+			// Com les pàgines: només editors i administradors.
+			'capability_type' => 'page',
+			'map_meta_cap'    => true,
 			'show_ui'      => true,
 			'show_in_menu' => 'edit.php?post_type=envelat_event',
 			'supports'     => array( 'title' ),

@@ -21,7 +21,8 @@ document.addEventListener('click', function (e) {
 	var button = e.target.closest('[data-envelat-map]');
 	if (!button) { return; }
 	var url = new URL(button.getAttribute('data-envelat-map'), location.href);
-	if (url.protocol !== 'https:') { return; }
+	// L'atribut el pot haver escrit qualsevol autor: només s'accepta el mapa d'OpenStreetMap.
+	if (url.protocol !== 'https:' || url.host !== 'www.openstreetmap.org' || url.pathname !== '/export/embed.html') { return; }
 	var frame = document.createElement('iframe');
 	frame.src = url.href;
 	frame.title = button.getAttribute('data-title');
