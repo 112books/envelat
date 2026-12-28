@@ -66,7 +66,7 @@ function envelat_register_data(): void {
 			),
 			'public'       => true,
 			'show_in_rest' => true,
-			'menu_icon'    => 'dashicons-calendar-alt',
+			'menu_icon'    => 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( ENVELAT_DIR . 'assets/menu-icon.svg' ) ),
 			'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', ),
 			'has_archive'  => envelat_archive_slug(),
 			'rewrite'      => array( 'slug' => $slugs['events'] ),

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="calendari">
+
+  <style>path,rect{fill:none}</style>
+  <g stroke="#a7aaad" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="22" y="30" width="84" height="82" rx="10"/>
+  <path d="M22 51h84M43 20v20M85 20v20"/>
+  <path d="M64 65l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z"/>
+  <path d="M33 66h6M33 82h6M33 98h6M89 66h6M89 82h6M89 98h6"/>
+</g>
+</svg>
