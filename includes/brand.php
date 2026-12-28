@@ -106,11 +106,25 @@ function envelat_email_button( string $url, string $label ): string {
 	return '<a href="' . esc_url( $url ) . '" style="display:block;margin:18px 0;padding:14px;text-align:center;text-decoration:none;font-weight:bold;font-size:19px;background:' . $b['color'] . ';color:' . $b['on_color'] . '">' . esc_html( $label ) . '</a>';
 }
 
+/**
+ * Alguns allotjaments passen les adreces i el remitent per l'intèrpret d'ordres: només lletres, xifres i . _ % + -
+ */
+function envelat_safe_address( string $email ): bool {
+	return (bool) preg_match( '/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/', $email );
+}
+
+function envelat_safe_name( string $name ): string {
+	return trim( (string) preg_replace( '/\s+/', ' ', str_replace( array( '`', '$', '"', "'", '\\', '(', ')', ';', '&', '|', '<', '>', "\r", "\n" ), '', $name ) ) );
+}
+
 /** Envia un correu amb la imatge de l'entitat i una còpia en text pla. $body ja ha d'anar escapat. */
 function envelat_mail( string $to, string $subject, string $title, string $body, string $plain ): bool {
+	if ( ! envelat_safe_address( $to ) ) {
+		return false;
+	}
 	$brand = envelat_brand();
 	// El remitent és l'entitat, i les respostes van a la seva bústia.
-	$from = static fn() => $brand['name'];
+	$from = static fn() => envelat_safe_name( $brand['name'] );
 	$html  = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#ecebe7;padding:14px;font-family:\'Open Sans\',system-ui,Arial,sans-serif;font-size:16px;line-height:1.55;color:#14120f">'
 		. '<div style="max-width:480px;margin:0 auto;background:#fff">' . envelat_brand_header( __( 'Your details', 'envelat' ) )
 		. '<div style="padding:22px 20px"><h1 style="margin:0 0 10px;font-family:\'Barlow Condensed\',\'Arial Narrow\',Arial,sans-serif;font-size:28px;line-height:1.15">' . esc_html( $title ) . '</h1>' . $body . '</div>'
@@ -120,7 +134,7 @@ function envelat_mail( string $to, string $subject, string $title, string $body,
 	};
 	add_action( 'phpmailer_init', $alt );
 	add_filter( 'wp_mail_from_name', $from );
-	$sent = wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . $brand['email'] ) );
+	$sent = wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . ( envelat_safe_address( $brand['email'] ) ? $brand['email'] : get_option( 'admin_email' ) ) ) );
 	remove_filter( 'wp_mail_from_name', $from );
 	remove_action( 'phpmailer_init', $alt );
 	return $sent;
