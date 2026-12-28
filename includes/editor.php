@@ -225,10 +225,26 @@ function envelat_save_post( int $post_id ): void {
 }
 add_action( 'save_post_envelat_event', 'envelat_save_post' );
 
+/*
+ * L'editor de blocs amaga els camps propis en un calaix a baix de tot. Els esdeveniments fan servir
+ * la pantalla clàssica: títol, fitxa i, a sota, la descripció.
+ */
+function envelat_block_editor( $use, $post_type ) {
+	return 'envelat_event' === $post_type ? false : $use;
+}
+add_filter( 'use_block_editor_for_post_type', 'envelat_block_editor', 10, 2 );
+
 function envelat_add_meta_box(): void {
-	add_meta_box( 'envelat-data', __( 'When, where and price', 'envelat' ), 'envelat_meta_box', 'envelat_event', 'normal', 'high' );
+	add_meta_box( 'envelat-data', __( 'Event sheet', 'envelat' ), 'envelat_meta_box', 'envelat_event', 'envelat_after_title', 'high' );
 }
 add_action( 'add_meta_boxes', 'envelat_add_meta_box' );
+
+function envelat_after_title( WP_Post $post ): void {
+	if ( 'envelat_event' === $post->post_type ) {
+		do_meta_boxes( get_current_screen(), 'envelat_after_title', $post );
+	}
+}
+add_action( 'edit_form_after_title', 'envelat_after_title' );
 
 /** Un camp amb la seva etiqueta. */
 function envelat_field( string $label, string $name, string $value, string $type = 'text', string $attr = '' ): void {
@@ -381,8 +397,7 @@ function envelat_editor_assets( string $hook ): void {
 	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || 'envelat_event' !== get_current_screen()->post_type ) {
 		return;
 	}
-	$deps = get_current_screen()->is_block_editor() ? array( 'wp-data' ) : array();
-	wp_enqueue_script( 'envelat-editor', plugins_url( 'assets/editor.js', ENVELAT_FILE ), $deps, ENVELAT_VERSION, true );
+	wp_enqueue_script( 'envelat-editor', plugins_url( 'assets/editor.js', ENVELAT_FILE ), array(), (string) filemtime( ENVELAT_DIR . 'assets/editor.js' ), true );
 	wp_localize_script(
 		'envelat-editor',
 		'envelatEditor',

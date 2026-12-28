@@ -15,25 +15,25 @@
 		rows.appendChild(row);
 	});
 
-	if (!window.wp || !wp.data || !wp.data.select('core/editor')) { return; }
-
 	var goAhead = false;
+	var value = function (selector) { var el = document.querySelector(selector); return el ? el.value.trim() : ''; };
+	var field = function (name) { return value('[name="envelat[' + name + ']"]'); };
+	var ticked = function (taxonomy) { return !!document.querySelector('#' + taxonomy + 'checklist input:checked'); };
+	var description = function () {
+		var visual = window.tinymce && window.tinymce.get('content');
+		return (visual && !visual.isHidden() ? visual.getContent() : value('#content')).replace(/<[^>]*>|&nbsp;/g, '').trim();
+	};
 
 	function missing() {
-		var editor = wp.data.select('core/editor');
-		var empty = function (name) { var v = editor.getEditedPostAttribute(name); return !v || !v.length; };
-		var start = document.getElementById('envelat-start');
-		var venue = document.getElementById('envelat-venue');
 		var keys = [];
-		if (start && !start.value) { keys.push('date'); }
-		if (empty('envelat_space') && !(venue && venue.value.trim())) { keys.push('space'); }
-		if (empty('envelat_type')) { keys.push('type'); }
-		if (!editor.getEditedPostAttribute('featured_media')) { keys.push('image'); }
+		if (!field('start')) { keys.push('date'); }
+		if (!ticked('envelat_space') && !field('venue_text')) { keys.push('space'); }
+		if (!ticked('envelat_type')) { keys.push('type'); }
+		if (!(Number(value('#_thumbnail_id')) > 0)) { keys.push('image'); }
 		// La resta només es miren si l'entitat els ha marcat com a obligatoris.
-		var field = function (name) { var el = document.querySelector('[name="envelat[' + name + ']"]'); return el ? el.value.trim() : ''; };
 		var checks = {
-			title: function () { return !String(editor.getEditedPostAttribute('title') || '').trim(); },
-			description: function () { return !String(editor.getEditedPostContent() || '').replace(/<[^>]*>/g, '').trim(); },
+			title: function () { return !value('#title'); },
+			description: function () { return !description(); },
 			price: function () { return !field('price'); },
 			age: function () { return !field('age'); },
 			artists: function () { return !Array.prototype.some.call(document.querySelectorAll('[name^="envelat[artists]"][name$="[name]"]'), function (el) { return el.value.trim(); }); }
@@ -53,13 +53,15 @@
 		dialog.setAttribute('aria-labelledby', heading.id);
 		var list = dialog.appendChild(document.createElement('ul'));
 		list.className = 'ul-disc';
+		list.style.marginLeft = '1.5em';
 		(blocked.length ? blocked : keys).forEach(function (key) {
 			list.appendChild(document.createElement('li')).textContent = t.labels[key];
 		});
-		(blocked.length ? [[t.back, 'is-primary', false]] : [[t.back, 'is-primary', false], [t.publish, 'is-tertiary', true]]).forEach(function (option) {
+		(blocked.length ? [[t.back, 'button-primary', false]] : [[t.back, 'button-primary', false], [t.publish, 'button-link', true]]).forEach(function (option) {
 			var b = dialog.appendChild(document.createElement('button'));
 			b.type = 'button';
-			b.className = 'components-button ' + option[1];
+			b.className = 'button ' + option[1];
+			b.style.marginRight = '1em';
 			b.textContent = option[0];
 			b.addEventListener('click', function () {
 				dialog.close();
@@ -72,31 +74,14 @@
 	}
 
 	document.addEventListener('click', function (e) {
-		var button = e.target.closest('.editor-post-publish-panel__toggle, .editor-post-publish-button');
+		var button = e.target.closest('#publish');
 		if (!button) { return; }
-		var published = wp.data.select('core/editor').isCurrentPostPublished();
 		var keys = missing();
-		// Publicada o amb l'avís ja acceptat, només atura el que és obligatori.
-		if (goAhead || published) { keys = keys.filter(function (key) { return (t.required || []).indexOf(key) !== -1; }); }
+		// Publicat o amb l'avís ja acceptat, només atura el que és obligatori.
+		if (goAhead || value('#original_post_status') === 'publish') { keys = keys.filter(function (key) { return (t.required || []).indexOf(key) !== -1; }); }
 		if (!keys.length) { return; }
 		e.preventDefault();
-		e.stopPropagation();
+		e.stopImmediatePropagation();
 		warn(keys, button);
 	}, true);
-})();
-/* Després de partir una sèrie, la caixa té dades velles: cal tornar a carregar la pàgina. */
-(function () {
-	if (!window.wp || !wp.data || !wp.data.select('core/edit-post')) { return; }
-	var pending = false;
-	wp.data.subscribe(function () {
-		var store = wp.data.select('core/edit-post');
-		if (!store || !store.isSavingMetaBoxes) { return; }
-		var field = document.querySelector('[name="envelat[split_from]"]');
-		if (store.isSavingMetaBoxes()) {
-			pending = pending || !!(field && field.value);
-		} else if (pending) {
-			pending = false;
-			window.location.reload();
-		}
-	});
 })();

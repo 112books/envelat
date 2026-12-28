@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 22:21+0100\n"
+"POT-Creation-Date: 2026-12-28 22:34+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -347,11 +347,11 @@ msgstr "Descripció"
 msgid "Price (0 if free)"
 msgstr "Preu (0 si és gratuït)"
 
-#: includes/editor.php:180 includes/editor.php:332
+#: includes/editor.php:180 includes/editor.php:348
 msgid "Artists or companies"
 msgstr "Artistes o companyies"
 
-#: includes/editor.php:181 includes/editor.php:273
+#: includes/editor.php:181 includes/editor.php:289
 msgid "Recommended age"
 msgstr "Edat recomanada"
 
@@ -359,116 +359,116 @@ msgstr "Edat recomanada"
 msgid "Saved as a draft. To publish, fill in:"
 msgstr "S'ha desat com a esborrany. Per publicar-lo, ompliu:"
 
-#: includes/editor.php:229
-msgid "When, where and price"
-msgstr "Quan, on i preu"
+#: includes/editor.php:238
+msgid "Event sheet"
+msgstr "Fitxa de l’esdeveniment"
 
-#: includes/editor.php:261 includes/reach.php:89
+#: includes/editor.php:277 includes/reach.php:89
 msgid "Starts"
 msgstr "Comença"
 
-#: includes/editor.php:262 includes/reach.php:89
+#: includes/editor.php:278 includes/reach.php:89
 msgid "Ends"
 msgstr "Acaba"
 
-#: includes/editor.php:263
+#: includes/editor.php:279
 msgid "All day (the times are ignored)"
 msgstr "Tot el dia (les hores no compten)"
 
-#: includes/editor.php:264
+#: includes/editor.php:280
 msgid "Status"
 msgstr "Estat"
 
-#: includes/editor.php:266
+#: includes/editor.php:282
 msgid "External venue (if it is not one of your spaces)"
 msgstr "Lloc extern (si no és un dels vostres espais)"
 
-#: includes/editor.php:267
+#: includes/editor.php:283
 msgid "Price (empty means free)"
 msgstr "Preu (buit vol dir gratuït)"
 
-#: includes/editor.php:268 includes/venues.php:48 includes/venues.php:316
+#: includes/editor.php:284 includes/venues.php:48 includes/venues.php:316
 msgid "Wheelchair access"
 msgstr "Accés amb cadira de rodes"
 
-#: includes/editor.php:268 includes/venues.php:304
+#: includes/editor.php:284 includes/venues.php:304
 msgid "The one of the venue"
 msgstr "El de la seu"
 
-#: includes/editor.php:273 includes/venues.php:229
+#: includes/editor.php:289 includes/venues.php:229
 msgid "Not stated"
 msgstr "No consta"
 
-#: includes/editor.php:274 includes/views.php:555
+#: includes/editor.php:290 includes/views.php:555
 msgid "Minors must always be accompanied by their legal guardians"
 msgstr "Els menors sempre hauran d'anar acompanyats dels seus tutors legals"
 
-#: includes/editor.php:277
+#: includes/editor.php:293
 msgid "Conditions for the people in this event (empty uses the general ones)"
 msgstr ""
 "Condicions per a les persones d'aquest esdeveniment (buit: les generals)"
 
-#: includes/editor.php:279 includes/reach.php:89
+#: includes/editor.php:295 includes/reach.php:89
 msgid "Repeats"
 msgstr "Es repeteix"
 
-#: includes/editor.php:281
+#: includes/editor.php:297
 msgid "Frequency"
 msgstr "Freqüència"
 
-#: includes/editor.php:284
+#: includes/editor.php:300
 msgid "Does not repeat"
 msgstr "No es repeteix"
 
-#: includes/editor.php:285
+#: includes/editor.php:301
 msgid "Weekly"
 msgstr "Setmanal"
 
-#: includes/editor.php:286
+#: includes/editor.php:302
 msgid "Monthly"
 msgstr "Mensual"
 
-#: includes/editor.php:287
+#: includes/editor.php:303
 msgid "Quarterly"
 msgstr "Trimestral"
 
-#: includes/editor.php:288
+#: includes/editor.php:304
 msgid "Yearly"
 msgstr "Anual"
 
-#: includes/editor.php:292
+#: includes/editor.php:308
 msgid "Every (weeks, months, quarters or years)"
 msgstr "Cada (setmanes, mesos, trimestres o anys)"
 
-#: includes/editor.php:294
+#: includes/editor.php:310
 msgid "Which day (taken from the start date)"
 msgstr "Quin dia (segons la data d’inici)"
 
-#: includes/editor.php:297
+#: includes/editor.php:313
 msgid "Same day of the month"
 msgstr "El mateix dia del mes"
 
-#: includes/editor.php:298
+#: includes/editor.php:314
 msgid "Same weekday of the month (e.g. second Saturday)"
 msgstr "El mateix dia de la setmana del mes (p. ex. segon dissabte)"
 
-#: includes/editor.php:299
+#: includes/editor.php:315
 msgid "Last such weekday of the month (e.g. last Sunday)"
 msgstr "El darrer d’aquell dia de la setmana al mes (p. ex. darrer diumenge)"
 
-#: includes/editor.php:300
+#: includes/editor.php:316
 msgid "Yearly: same weekday closest to the date"
 msgstr "Anual: el mateix dia de la setmana més proper a la data"
 
-#: includes/editor.php:301
+#: includes/editor.php:317
 msgid "Yearly: moves with Easter (Carnival, Corpus...)"
 msgstr "Anual: es mou amb Pasqua (Carnaval, Corpus...)"
 
-#: includes/editor.php:305 includes/setup.php:316
+#: includes/editor.php:321 includes/setup.php:316
 msgid "Until (included)"
 msgstr "Fins al (inclòs)"
 
-#: includes/editor.php:306
+#: includes/editor.php:322
 msgid ""
 "Exceptions: give the original date. Leave the new time empty to cancel that "
 "date."
@@ -476,23 +476,23 @@ msgstr ""
 "Excepcions: poseu la data original. Deixeu el nou horari buit per anul·lar "
 "aquella data."
 
-#: includes/editor.php:316
+#: includes/editor.php:332
 msgid "Original date"
 msgstr "Data original"
 
-#: includes/editor.php:317
+#: includes/editor.php:333
 msgid "New start"
 msgstr "Nou inici"
 
-#: includes/editor.php:318
+#: includes/editor.php:334
 msgid "New end"
 msgstr "Nou final"
 
-#: includes/editor.php:321
+#: includes/editor.php:337
 msgid "Add exception"
 msgstr "Afegeix una excepció"
 
-#: includes/editor.php:323
+#: includes/editor.php:339
 msgid ""
 "To change the day or time without rewriting past sessions, give the first "
 "date that changes and save: a second event starts there, ready to edit."
@@ -501,45 +501,45 @@ msgstr ""
 "primera data que canvia i deseu: hi comença un segon esdeveniment, a punt "
 "per editar."
 
-#: includes/editor.php:324
+#: includes/editor.php:340
 msgid "Start a new series from"
 msgstr "Comença una sèrie nova a partir de"
 
-#: includes/editor.php:329
+#: includes/editor.php:345
 msgid "Video: a taste of the show (YouTube or Vimeo address)"
 msgstr "Vídeo: un tast de l’espectacle (adreça de YouTube o Vimeo)"
 
-#: includes/editor.php:341 includes/ics.php:174 includes/ics.php:182
+#: includes/editor.php:357 includes/ics.php:174 includes/ics.php:182
 #: includes/setup.php:188 includes/setup.php:210
 msgid "Name"
 msgstr "Nom"
 
-#: includes/editor.php:342 includes/editor.php:375 includes/setup.php:212
+#: includes/editor.php:358 includes/editor.php:391 includes/setup.php:212
 msgid "Website"
 msgstr "Web"
 
-#: includes/editor.php:345
+#: includes/editor.php:361
 msgid "Add artist"
 msgstr "Afegeix un artista"
 
-#: includes/editor.php:347
+#: includes/editor.php:363
 msgid "Links"
 msgstr "Enllaços"
 
-#: includes/editor.php:356
+#: includes/editor.php:372
 msgid "Kind"
 msgstr "Classe"
 
-#: includes/editor.php:357 includes/reach.php:89 includes/setup.php:213
+#: includes/editor.php:373 includes/reach.php:89 includes/setup.php:213
 #: includes/setup.php:272 includes/venues.php:34
 msgid "Address"
 msgstr "Adreça"
 
-#: includes/editor.php:360
+#: includes/editor.php:376
 msgid "Add link"
 msgstr "Afegeix un enllaç"
 
-#: includes/editor.php:362
+#: includes/editor.php:378
 msgid ""
 "Questions about this event (question on one line, answer below, a blank line "
 "between them)"
@@ -547,35 +547,35 @@ msgstr ""
 "Preguntes sobre aquest esdeveniment (la pregunta en una línia, la resposta a "
 "sota i una línia en blanc entre elles)"
 
-#: includes/editor.php:364
+#: includes/editor.php:380
 msgid "Featured image: recommended size 1600 x 1000 px, landscape."
 msgstr "Imatge destacada: mida recomanada 1600 x 1000 px, apaïsada."
 
-#: includes/editor.php:368
+#: includes/editor.php:384
 msgid "Still missing:"
 msgstr "Encara falta:"
 
-#: includes/editor.php:374
+#: includes/editor.php:390
 msgid "Tickets"
 msgstr "Entrades"
 
-#: includes/editor.php:376
+#: includes/editor.php:392
 msgid "Social media"
 msgstr "Xarxes socials"
 
-#: includes/editor.php:392
+#: includes/editor.php:407
 msgid "These fields are required. Fill them in to publish:"
 msgstr "Aquests camps són obligatoris. Ompliu-los per publicar:"
 
-#: includes/editor.php:393
+#: includes/editor.php:408
 msgid "Before publishing, this is missing:"
 msgstr "Abans de publicar, falta:"
 
-#: includes/editor.php:394
+#: includes/editor.php:409
 msgid "I will complete it"
 msgstr "Ho completo"
 
-#: includes/editor.php:395
+#: includes/editor.php:410
 msgid "Publish anyway"
 msgstr "Publica igualment"
 
