@@ -94,6 +94,14 @@ function envelat_reach_html( int $post_id, bool $upcoming ): string {
 
 /** Subscripcions i descàrregues, sota les llistes. */
 function envelat_subscribe_html(): string {
+	// Amb calendari i llista a la mateixa pàgina, la barra només surt una vegada.
+	static $shown = false;
+	if ( in_the_loop() && ! doing_filter( 'get_the_excerpt' ) ) {
+		if ( $shown ) {
+			return '';
+		}
+		$shown = true;
+	}
 	$ical = home_url( '/?feed=envelat-ical' );
 	$link = static fn( string $href, string $icon, string $text ) => '<a href="' . esc_url( $href, array( 'http', 'https', 'webcal' ) ) . '" data-envelat-track="subscribe" data-goatcounter-click="envelat/subscribe">' . envelat_icon( $icon ) . '<span>' . esc_html( $text ) . '</span></a>';
 	return '<div class="envelat-row envelat-subscribe"><strong>' . esc_html__( 'Follow the agenda', 'envelat' ) . '</strong>'
