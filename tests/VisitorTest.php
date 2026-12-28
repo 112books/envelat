@@ -126,4 +126,17 @@ class VisitorTest extends Envelat_TestCase {
 		$this->assertStringContainsString( 'envelat-archive-line', $html );
 		$this->assertStringContainsString( 'Resum', $html );
 	}
+
+	public function test_archive_line_is_not_repeated_inside_the_automatic_excerpt(): void {
+		global $wp_query, $post;
+		$id = $this->at( '2027-01-09 19:00', '2027-01-09 21:00', array( 'post_content' => 'Text.' ) );
+		$keep = $wp_query;
+		$wp_query = new WP_Query( array( 'post_type' => 'envelat_event' ) );
+		$post = get_post( $id );
+		setup_postdata( $post );
+		$excerpt = get_the_excerpt( $post );
+		$wp_query = $keep;
+		wp_reset_postdata();
+		$this->assertSame( 'Text.', $excerpt );
+	}
 }

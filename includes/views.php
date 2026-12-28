@@ -200,7 +200,7 @@ function envelat_calendar_view( $atts ): string {
 			list( , $color ) = envelat_type_of( $event['id'] );
 			// Els dies següents d'una activitat llarga només en recorden el nom.
 			$later = substr( $event['start'], 0, 10 ) < $date;
-			$out  .= '<a class="envelat-event' . ( $later ? ' envelat-cont' : '' ) . '" style="--envelat-c:' . esc_attr( $color ) . '" href="' . esc_url( get_permalink( $event['id'] ) ) . '">';
+			$out  .= '<a class="envelat-event' . ( $later ? ' envelat-cont' : '' ) . '" style="--envelat-c:' . esc_attr( $color ) . '" href="' . esc_url( get_permalink( $event['id'] ) ) . '"' . ( $later ? ' title="' . esc_attr( get_post_field( 'post_title', $event['id'] ) ) . '"' : '' ) . '>';
 			$out  .= $later ? '' : '<b>' . esc_html( envelat_time_label( $event['id'], $event['start'] ) ) . '</b> ';
 			$out  .= '<span>' . esc_html( get_post_field( 'post_title', $event['id'] ) ) . '</span></a>';
 		}
