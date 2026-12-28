@@ -44,6 +44,7 @@ Only if you tick "Delete all Envelat data" in the settings.
 == Changelog ==
 
 = 1.1.0 =
+* Multi-day events shown properly, optional search and filters for visitors, date on event archives, category mapping when importing.
 * People you work with: personal link, email code, acceptance records, rights and automatic deletion.
 * Event status (cancelled, postponed, sold out), all-day events, structured data, duplicate and "Add to my calendar".
 
