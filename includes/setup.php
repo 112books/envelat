@@ -12,6 +12,8 @@ function envelat_setting( string $key ): mixed {
 		'slogan'      => '',
 		'website'     => '',
 		'services'    => '',
+		'calendars'   => array(),
+		'custom_days' => '',
 		'lat'         => '',
 		'lon'         => '',
 		'for_profit'  => false,
@@ -42,6 +44,11 @@ function envelat_apply_setup( array $input ): void {
 	$settings['slogan']   = sanitize_text_field( $input['slogan'] ?? envelat_setting( 'slogan' ) );
 	$settings['website']  = esc_url_raw( $input['website'] ?? envelat_setting( 'website' ), array( 'http', 'https' ) );
 	$settings['services'] = sanitize_textarea_field( $input['services'] ?? envelat_setting( 'services' ) );
+	// El formulari envia sempre una entrada buida: així es poden desmarcar tots.
+	if ( isset( $input['calendars'] ) ) {
+		$settings['calendars'] = array_values( array_intersect( array_keys( envelat_calendars() ), (array) $input['calendars'] ) );
+	}
+	$settings['custom_days'] = sanitize_textarea_field( $input['custom_days'] ?? envelat_setting( 'custom_days' ) );
 	// Són caselles: si no arriben, és que estan desmarcades.
 	foreach ( array( 'for_profit', 'weather', 'credit', 'delete_data' ) as $key ) {
 		$settings[ $key ] = ! empty( $input[ $key ] );
@@ -207,7 +214,13 @@ function envelat_setup_page(): void {
 		printf( '<br><label>%s<br><textarea name="envelat[venues][%d][spaces]" rows="3" class="large-text"></textarea></label></fieldset>', esc_html__( 'Spaces', 'envelat' ), (int) $row );
 	}
 
-	echo '<h2>' . esc_html__( '5. Optional', 'envelat' ) . '</h2>';
+	echo '<h2>' . esc_html__( '5. Holidays and celebrations', 'envelat' ) . '</h2><p>' . esc_html__( 'Choose the calendars that matter to you.', 'envelat' ) . '</p><input type="hidden" name="envelat[calendars][]" value="">';
+	foreach ( envelat_calendars() as $id => $calendar ) {
+		printf( '<p><label><input type="checkbox" name="envelat[calendars][]" value="%s"%s> %s</label></p>', esc_attr( $id ), checked( in_array( $id, (array) envelat_setting( 'calendars' ), true ), true, false ), esc_html( $calendar['label'] ) );
+	}
+	echo '<p><label for="envelat-custom_days">' . esc_html__( 'Local holidays and your own days, one per line: 09-24 | Name (every year) or 2027-05-17 | Name (that year only)', 'envelat' ) . '</label><br><textarea id="envelat-custom_days" name="envelat[custom_days]" rows="4" class="large-text">' . esc_textarea( (string) envelat_setting( 'custom_days' ) ) . '</textarea></p>';
+
+	echo '<h2>' . esc_html__( '6. Optional', 'envelat' ) . '</h2>';
 	envelat_check( 'weather', __( 'Show the weather forecast. The coordinates are sent to Open-Meteo, whose free service is only for non-commercial use.', 'envelat' ) );
 	envelat_check( 'credit', __( 'Show "Powered by LinuxBCN.com" under the calendar and the lists.', 'envelat' ) );
 	envelat_check( 'for_profit', __( 'We are a for-profit organisation.', 'envelat' ) );

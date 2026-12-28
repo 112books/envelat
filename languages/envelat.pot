@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 03:24+0100\n"
+"POT-Creation-Date: 2026-12-28 03:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,206 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: includes/calendars.php:16
+msgid "Public holidays in Catalonia (check the official calendar every year)"
+msgstr ""
+
+#: includes/calendars.php:18
+msgid "New Year's Day"
+msgstr ""
+
+#: includes/calendars.php:19
+msgid "Epiphany"
+msgstr ""
+
+#: includes/calendars.php:20
+msgid "Good Friday"
+msgstr ""
+
+#: includes/calendars.php:21
+msgid "Easter Monday"
+msgstr ""
+
+#: includes/calendars.php:22 includes/calendars.php:42
+msgid "International Workers' Day"
+msgstr ""
+
+#: includes/calendars.php:23
+msgid "Saint John's Day"
+msgstr ""
+
+#: includes/calendars.php:24
+msgid "Assumption Day"
+msgstr ""
+
+#: includes/calendars.php:25
+msgid "National Day of Catalonia"
+msgstr ""
+
+#: includes/calendars.php:26
+msgid "12 October holiday"
+msgstr ""
+
+#: includes/calendars.php:27
+msgid "All Saints' Day"
+msgstr ""
+
+#: includes/calendars.php:28
+msgid "Constitution Day"
+msgstr ""
+
+#: includes/calendars.php:29
+msgid "Immaculate Conception"
+msgstr ""
+
+#: includes/calendars.php:30
+msgid "Christmas Day"
+msgstr ""
+
+#: includes/calendars.php:31
+msgid "Saint Stephen's Day"
+msgstr ""
+
+#: includes/calendars.php:35
+msgid "Social and civic days"
+msgstr ""
+
+#: includes/calendars.php:37
+msgid "School Day of Non-violence and Peace"
+msgstr ""
+
+#: includes/calendars.php:38
+msgid "Women and Girls in Science Day"
+msgstr ""
+
+#: includes/calendars.php:39
+msgid "International Women's Day"
+msgstr ""
+
+#: includes/calendars.php:40
+msgid "Day against Racial Discrimination"
+msgstr ""
+
+#: includes/calendars.php:41
+msgid "World Health Day"
+msgstr ""
+
+#: includes/calendars.php:43
+msgid "Day against LGBTI-phobia"
+msgstr ""
+
+#: includes/calendars.php:44
+msgid "World Environment Day"
+msgstr ""
+
+#: includes/calendars.php:45
+msgid "LGBTI Pride Day"
+msgstr ""
+
+#: includes/calendars.php:46
+msgid "International Day of Older Persons"
+msgstr ""
+
+#: includes/calendars.php:47
+msgid "Universal Children's Day"
+msgstr ""
+
+#: includes/calendars.php:48
+msgid "Day for the Elimination of Violence against Women"
+msgstr ""
+
+#: includes/calendars.php:49
+msgid "Day of Persons with Disabilities"
+msgstr ""
+
+#: includes/calendars.php:50
+msgid "Human Rights Day"
+msgstr ""
+
+#: includes/calendars.php:54
+msgid "Cultural and artistic celebrations"
+msgstr ""
+
+#: includes/calendars.php:56
+msgid "World Poetry Day"
+msgstr ""
+
+#: includes/calendars.php:57
+msgid "World Theatre Day"
+msgstr ""
+
+#: includes/calendars.php:58
+msgid "Saint George's Day (books and roses)"
+msgstr ""
+
+#: includes/calendars.php:59
+msgid "Worldwide Pinhole Photography Day"
+msgstr ""
+
+#: includes/calendars.php:60
+msgid "International Dance Day"
+msgstr ""
+
+#: includes/calendars.php:61
+msgid "International Jazz Day"
+msgstr ""
+
+#: includes/calendars.php:62
+msgid "International Museum Day"
+msgstr ""
+
+#: includes/calendars.php:63
+msgid "World Music Day"
+msgstr ""
+
+#: includes/calendars.php:64
+msgid "World Photography Day"
+msgstr ""
+
+#: includes/calendars.php:65
+msgid "Library Day"
+msgstr ""
+
+#: includes/calendars.php:66
+msgid "Day for Audiovisual Heritage"
+msgstr ""
+
+#: includes/calendars.php:70
+msgid "Popular festivities"
+msgstr ""
+
+#: includes/calendars.php:72
+msgid "Three Kings' parade"
+msgstr ""
+
+#: includes/calendars.php:73
+msgid "Saint Anthony's Day"
+msgstr ""
+
+#: includes/calendars.php:74
+msgid "Fat Thursday"
+msgstr ""
+
+#: includes/calendars.php:75
+msgid "Carnival"
+msgstr ""
+
+#: includes/calendars.php:76
+msgid "Corpus Christi"
+msgstr ""
+
+#: includes/calendars.php:77
+msgid "Saint John's Eve"
+msgstr ""
+
+#: includes/calendars.php:78
+msgid "Castanyada"
+msgstr ""
+
+#: includes/calendars.php:79
+msgid "Saint Lucy's Day"
+msgstr ""
 
 #: includes/data.php:25
 msgctxt "URL slug"
@@ -68,7 +268,7 @@ msgstr ""
 msgid "Event type"
 msgstr ""
 
-#: includes/data.php:78 includes/setup.php:207
+#: includes/data.php:78 includes/setup.php:214
 msgid "Spaces"
 msgstr ""
 
@@ -206,11 +406,11 @@ msgstr ""
 msgid "Artists or companies"
 msgstr ""
 
-#: includes/editor.php:257 includes/setup.php:121 includes/setup.php:143
+#: includes/editor.php:257 includes/setup.php:128 includes/setup.php:150
 msgid "Name"
 msgstr ""
 
-#: includes/editor.php:258 includes/editor.php:289 includes/setup.php:145
+#: includes/editor.php:258 includes/editor.php:289 includes/setup.php:152
 msgid "Website"
 msgstr ""
 
@@ -226,7 +426,7 @@ msgstr ""
 msgid "Kind"
 msgstr ""
 
-#: includes/editor.php:273 includes/setup.php:146 includes/setup.php:205
+#: includes/editor.php:273 includes/setup.php:153 includes/setup.php:212
 #: includes/venues.php:31
 msgid "Address"
 msgstr ""
@@ -287,7 +487,7 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: includes/extras.php:176 includes/import-tec.php:352 includes/setup.php:99
+#: includes/extras.php:176 includes/import-tec.php:352 includes/setup.php:106
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -357,117 +557,131 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: includes/setup.php:124
+#: includes/setup.php:131
 msgid "Colour"
 msgstr ""
 
-#: includes/setup.php:132 includes/setup.php:226
+#: includes/setup.php:139 includes/setup.php:239
 msgid "Envelat settings"
 msgstr ""
 
-#: includes/setup.php:132
+#: includes/setup.php:139
 msgid "Set up Envelat"
 msgstr ""
 
-#: includes/setup.php:135
+#: includes/setup.php:142
 msgid "Saved."
 msgstr ""
 
-#: includes/setup.php:137
+#: includes/setup.php:144
 msgid "Everything here is optional and can be changed later."
 msgstr ""
 
-#: includes/setup.php:141
+#: includes/setup.php:148
 msgid "1. Your organisation"
 msgstr ""
 
-#: includes/setup.php:144
+#: includes/setup.php:151
 msgid "Slogan"
 msgstr ""
 
-#: includes/setup.php:147
+#: includes/setup.php:154
 msgid "Latitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:148
+#: includes/setup.php:155
 msgid "Longitude (only for the weather)"
 msgstr ""
 
-#: includes/setup.php:160
+#: includes/setup.php:167
 msgid "Contact email"
 msgstr ""
 
-#: includes/setup.php:165
+#: includes/setup.php:172
 msgid "Contact phone"
 msgstr ""
 
-#: includes/setup.php:170
+#: includes/setup.php:177
 msgid "Services you offer"
 msgstr ""
 
-#: includes/setup.php:172 includes/setup.php:191
+#: includes/setup.php:179 includes/setup.php:198
 msgid "One per line."
 msgstr ""
 
-#: includes/setup.php:176
+#: includes/setup.php:183
 msgid "2. Event types"
 msgstr ""
 
-#: includes/setup.php:191
+#: includes/setup.php:198
 msgid "3. Spaces"
 msgstr ""
 
-#: includes/setup.php:201
+#: includes/setup.php:208
 msgid "4. Venues"
 msgstr ""
 
-#: includes/setup.php:201
+#: includes/setup.php:208
 msgid ""
 "If you have more than one address, or want to say how to get there. Their "
 "spaces go one per line. Existing venues are edited under Events > Venues."
 msgstr ""
 
-#: includes/setup.php:204
+#: includes/setup.php:211
 msgid "Venue name"
 msgstr ""
 
-#: includes/setup.php:206 includes/venues.php:34
+#: includes/setup.php:213 includes/venues.php:34
 msgid "How to get there"
 msgstr ""
 
-#: includes/setup.php:210
-msgid "5. Optional"
+#: includes/setup.php:217
+msgid "5. Holidays and celebrations"
 msgstr ""
 
-#: includes/setup.php:211
+#: includes/setup.php:217
+msgid "Choose the calendars that matter to you."
+msgstr ""
+
+#: includes/setup.php:221
+msgid ""
+"Local holidays and your own days, one per line: 09-24 | Name (every year) or "
+"2027-05-17 | Name (that year only)"
+msgstr ""
+
+#: includes/setup.php:223
+msgid "6. Optional"
+msgstr ""
+
+#: includes/setup.php:224
 msgid ""
 "Show the weather forecast. The coordinates are sent to Open-Meteo, whose "
 "free service is only for non-commercial use."
 msgstr ""
 
-#: includes/setup.php:212
+#: includes/setup.php:225
 msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
 msgstr ""
 
-#: includes/setup.php:213
+#: includes/setup.php:226
 msgid "We are a for-profit organisation."
 msgstr ""
 
-#: includes/setup.php:214
+#: includes/setup.php:227
 msgid "Delete all Envelat data when the plugin is deleted."
 msgstr ""
 
-#: includes/setup.php:216
+#: includes/setup.php:229
 msgid ""
 "Envelat is free software. If you make a profit, please consider a yearly "
 "contribution:"
 msgstr ""
 
-#: includes/setup.php:221
+#: includes/setup.php:234
 msgid "Save"
 msgstr ""
 
-#: includes/setup.php:226
+#: includes/setup.php:239
 msgid "Settings"
 msgstr ""
 
