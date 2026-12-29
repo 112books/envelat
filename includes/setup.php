@@ -35,6 +35,7 @@ function envelat_setting( string $key ): mixed {
 		'lon'         => '',
 		'for_profit'  => false,
 		'weather'     => false,
+		'phone_prefix' => '',
 		'weather_source' => 'auto',
 		'meteocat_key' => '',
 		'weather_key' => '',
@@ -122,6 +123,9 @@ function envelat_apply_setup( array $input ): void {
 	if ( isset( $input['contact_email'] ) ) {
 		$settings['contact_email'] = sanitize_email( $input['contact_email'] );
 	}
+	if ( isset( $input['phone_prefix'] ) ) {
+		$settings['phone_prefix'] = in_array( ltrim( (string) $input['phone_prefix'], '+' ), envelat_dial_codes(), true ) ? '+' . ltrim( $input['phone_prefix'], '+' ) : '';
+	}
 	if ( isset( $input['contact_phone'] ) ) {
 		$settings['contact_phone'] = sanitize_text_field( $input['contact_phone'] );
 	}
@@ -137,6 +141,11 @@ function envelat_apply_setup( array $input ): void {
 	$settings['setup_done'] = true;
 	$settings             = (array) apply_filters( 'envelat_apply_settings', $settings, $input );
 	update_option( 'envelat_settings', $settings );
+	// Després de desar, perquè el número prengui el país i el prefix d'aquest mateix formulari.
+	if ( ! empty( $settings['contact_phone'] ) ) {
+		$settings['contact_phone'] = envelat_phone_format( $settings['contact_phone'] );
+		update_option( 'envelat_settings', $settings );
+	}
 
 	foreach ( (array) ( $input['types'] ?? array() ) as $type ) {
 		$id    = envelat_ensure_term( (string) ( $type['name'] ?? '' ), 'envelat_type' );
@@ -296,9 +305,14 @@ function envelat_setup_page(): void {
 		esc_attr( (string) envelat_setting( 'contact_email' ) )
 	);
 	printf(
-		'<tr><th scope="row"><label for="envelat-contact_phone">%s</label></th><td><input type="tel" class="regular-text" id="envelat-contact_phone" name="envelat[contact_phone]" value="%s"></td></tr>',
-		esc_html__( 'Contact phone', 'envelat' ),
-		esc_attr( (string) envelat_setting( 'contact_phone' ) )
+		'<tr><th scope="row"><label for="envelat-contact_phone">%s</label></th><td>',
+		esc_html__( 'Contact phone', 'envelat' )
+	);
+	envelat_prefix_select();
+	printf(
+		'<input type="tel" id="envelat-contact_phone" name="envelat[contact_phone]" value="%s" placeholder="600 000 000"><p class="description">%s</p></td></tr>',
+		esc_attr( (string) envelat_setting( 'contact_phone' ) ),
+		esc_html__( 'Numbers written without a prefix get this one, here and on the screens of the team. Numbers starting with + are left as they are.', 'envelat' )
 	);
 	printf(
 		'<tr><th scope="row"><label for="envelat-services">%s</label></th><td><textarea id="envelat-services" name="envelat[services]" rows="4" class="large-text">%s</textarea><p class="description">%s</p></td></tr>',
