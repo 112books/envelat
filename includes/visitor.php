@@ -87,3 +87,16 @@ add_filter( 'the_excerpt', 'envelat_archive_text', 20 );
 add_filter( 'the_content', 'envelat_archive_text', 21 );
 // Els temes de blocs pinten el resum sense passar pel filtre the_excerpt.
 add_filter( 'render_block_core/post-excerpt', 'envelat_archive_text', 20 );
+
+/**
+ * El formulari de filtres envia camps que es diuen com les taxonomies: sense això, el WordPress els
+ * pren per un arxiu i, a la portada, el calendari desapareix. «envelat_s» només l'envia el formulari.
+ */
+function envelat_filter_request( array $vars ): array {
+	if ( isset( $_GET['envelat_s'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- lectura pública.
+		unset( $vars['envelat_type'], $vars['envelat_space'] );
+	}
+	return $vars;
+}
+add_filter( 'request', 'envelat_filter_request' );
+
