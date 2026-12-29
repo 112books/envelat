@@ -535,7 +535,9 @@ function envelat_faq_parse( string $text ): array {
 /** Preguntes freqüents plegades: primer les de l'activitat i després les de l'entitat. */
 function envelat_faq_html( string $own = '' ): string {
 	$out = '';
-	foreach ( array_merge( envelat_faq_parse( $own ), envelat_faq_parse( (string) envelat_setting( 'faq' ) ) ) as list( $question, $answer ) ) {
+	// Altres extensions hi poden sumar preguntes: parelles de pregunta i resposta en text pla.
+	$pairs = (array) apply_filters( 'envelat_faq_pairs', array_merge( envelat_faq_parse( $own ), envelat_faq_parse( (string) envelat_setting( 'faq' ) ) ) );
+	foreach ( $pairs as list( $question, $answer ) ) {
 		$out .= '<details><summary>' . esc_html( $question ) . '</summary><p>' . nl2br( esc_html( $answer ) ) . '</p></details>';
 	}
 	return $out ? '<div class="envelat-faq"><h2>' . esc_html__( 'Frequently asked questions', 'envelat' ) . '</h2>' . $out . '</div>' : '';
