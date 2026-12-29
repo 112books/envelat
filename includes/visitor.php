@@ -16,6 +16,11 @@ function envelat_visitor_query(): array {
 			$out[ $key ] = $value;
 		}
 	}
+	// phpcs:ignore WordPress.Security -- lectura pública, només s'admeten dos valors.
+	$origin = $_GET['envelat_origin'] ?? '';
+	if ( in_array( $origin, array( 'own', 'community' ), true ) ) {
+		$out['origin'] = $origin;
+	}
 	return $out;
 }
 
@@ -24,7 +29,7 @@ function envelat_filters_form(): string {
 	$out   = '<form class="envelat-filters" role="search" method="get">';
 	// Els altres paràmetres de la pàgina (mes, enllaços sense adreces netes) es mantenen.
 	foreach ( $_GET as $key => $value ) { // phpcs:ignore WordPress.Security
-		if ( is_string( $value ) && ! str_starts_with( (string) $key, 'envelat_s' ) && ! in_array( $key, array( 'envelat_type', 'envelat_space' ), true ) ) {
+		if ( is_string( $value ) && ! str_starts_with( (string) $key, 'envelat_s' ) && ! in_array( $key, array( 'envelat_type', 'envelat_space', 'envelat_origin' ), true ) ) {
 			$out .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( wp_unslash( $value ) ) . '">';
 		}
 	}
@@ -41,6 +46,14 @@ function envelat_filters_form(): string {
 		$out .= '<label><span class="envelat-sr">' . esc_html( $label ) . '</span><select name="envelat_' . $key . '"><option value="">' . esc_html( $all ) . '</option>';
 		foreach ( $terms as $term ) {
 			$out .= '<option value="' . esc_attr( $term->slug ) . '"' . selected( $asked[ $key ] ?? '', $term->slug, false ) . '>' . esc_html( $term->name ) . '</option>';
+		}
+		$out .= '</select></label>';
+	}
+	// Qui organitza: només si hi ha alguna activitat d'entitats o col·lectius que distingir.
+	if ( get_posts( array( 'post_type' => 'envelat_event', 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => 'envelat_origin', 'meta_value' => 'community' ) ) ) {
+		$out .= '<label><span class="envelat-sr">' . esc_html__( 'Organised by', 'envelat' ) . '</span><select name="envelat_origin"><option value="">' . esc_html__( 'All organisers', 'envelat' ) . '</option>';
+		foreach ( array( 'own' => __( 'Our own programme', 'envelat' ), 'community' => __( 'Organisations and groups', 'envelat' ) ) as $value => $label ) {
+			$out .= '<option value="' . $value . '"' . selected( $asked['origin'] ?? '', $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		$out .= '</select></label>';
 	}

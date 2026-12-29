@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:15+0100\n"
+"POT-Creation-Date: 2026-12-29 21:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -261,7 +261,7 @@ msgctxt "URL slug"
 msgid "event-tag"
 msgstr ""
 
-#: includes/data.php:66 includes/views.php:612
+#: includes/data.php:66 includes/views.php:614
 msgid "Tags"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgid "Event types"
 msgstr ""
 
 #: includes/data.php:100 includes/editor.php:176 includes/reach.php:89
-#: includes/visitor.php:33
+#: includes/visitor.php:38
 msgid "Event type"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "Spaces"
 msgstr ""
 
-#: includes/data.php:101 includes/visitor.php:34
+#: includes/data.php:101 includes/visitor.php:39
 msgid "Space"
 msgstr ""
 
@@ -408,7 +408,7 @@ msgstr ""
 msgid "Not stated"
 msgstr ""
 
-#: includes/editor.php:290 includes/views.php:557
+#: includes/editor.php:290 includes/views.php:559
 msgid "Minors must always be accompanied by their legal guardians"
 msgstr ""
 
@@ -673,7 +673,7 @@ msgid ""
 "changed."
 msgstr ""
 
-#: includes/holidays.php:92 includes/views.php:690
+#: includes/holidays.php:92 includes/views.php:692
 msgid "Public holiday"
 msgstr ""
 
@@ -974,11 +974,11 @@ msgstr ""
 msgid "Download events (.ics)"
 msgstr ""
 
-#: includes/reach.php:89 includes/views.php:606
+#: includes/reach.php:89 includes/views.php:608
 msgid "Where"
 msgstr ""
 
-#: includes/reach.php:89 includes/views.php:603
+#: includes/reach.php:89 includes/views.php:605
 msgid "Price"
 msgstr ""
 
@@ -1577,7 +1577,7 @@ msgstr ""
 msgid "Carousel"
 msgstr ""
 
-#: includes/views.php:147 includes/views.php:811
+#: includes/views.php:147 includes/views.php:813
 msgid "View"
 msgstr ""
 
@@ -1641,117 +1641,133 @@ msgstr ""
 msgid "Ask us about access"
 msgstr ""
 
-#: includes/views.php:541
+#: includes/views.php:543
 msgid "Frequently asked questions"
 msgstr ""
 
-#: includes/views.php:584
+#: includes/views.php:586
 msgid "Repeats weekly"
 msgstr ""
 
-#: includes/views.php:585
+#: includes/views.php:587
 msgid "Repeats monthly"
 msgstr ""
 
-#: includes/views.php:586
+#: includes/views.php:588
 msgid "Repeats quarterly"
 msgstr ""
 
-#: includes/views.php:587
+#: includes/views.php:589
 msgid "Repeats yearly"
 msgstr ""
 
-#: includes/views.php:604
+#: includes/views.php:606
 msgid "When"
 msgstr ""
 
-#: includes/views.php:608
+#: includes/views.php:610
 msgid "Artists"
 msgstr ""
 
-#: includes/views.php:675
+#: includes/views.php:677
 #, php-format
 msgid "Video: %s"
 msgstr ""
 
-#: includes/views.php:690
+#: includes/views.php:692
 msgid "Celebration"
 msgstr ""
 
-#: includes/views.php:716
+#: includes/views.php:718
 #, php-format
 msgid "Load video from %s"
 msgstr ""
 
-#: includes/views.php:800
+#: includes/views.php:802
 msgid "Events calendar"
 msgstr ""
 
-#: includes/views.php:801
+#: includes/views.php:803
 msgid "Events list"
 msgstr ""
 
-#: includes/views.php:802 includes/weather.php:173
+#: includes/views.php:804 includes/weather.php:173
 msgid "Weather forecast"
 msgstr ""
 
-#: includes/views.php:803
+#: includes/views.php:805
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr ""
 
-#: includes/views.php:804
+#: includes/views.php:806
 msgid "Which events"
 msgstr ""
 
-#: includes/views.php:805
+#: includes/views.php:807
 msgid "Upcoming"
 msgstr ""
 
-#: includes/views.php:806
+#: includes/views.php:808
 msgid "Past"
 msgstr ""
 
-#: includes/views.php:807
+#: includes/views.php:809
 msgid "Event type (slug)"
 msgstr ""
 
-#: includes/views.php:808
+#: includes/views.php:810
 msgid "Space (slug)"
 msgstr ""
 
-#: includes/views.php:809
+#: includes/views.php:811
 msgid "How many"
 msgstr ""
 
-#: includes/views.php:810
+#: includes/views.php:812
 msgid "Search and filters for visitors"
 msgstr ""
 
-#: includes/views.php:812
+#: includes/views.php:814
 msgid "The one in Settings"
 msgstr ""
 
-#: includes/views.php:814
+#: includes/views.php:816
 msgid "Visitors can change the view"
 msgstr ""
 
-#: includes/views.php:815
+#: includes/views.php:817
 msgid "One-line strip"
 msgstr ""
 
-#: includes/visitor.php:31
+#: includes/visitor.php:36
 msgid "Search"
 msgstr ""
 
-#: includes/visitor.php:33
+#: includes/visitor.php:38
 msgid "All types"
 msgstr ""
 
-#: includes/visitor.php:34
+#: includes/visitor.php:39
 msgid "All spaces"
 msgstr ""
 
-#: includes/visitor.php:47
+#: includes/visitor.php:54
+msgid "Organised by"
+msgstr ""
+
+#: includes/visitor.php:54
+msgid "All organisers"
+msgstr ""
+
+#: includes/visitor.php:55
+msgid "Our own programme"
+msgstr ""
+
+#: includes/visitor.php:55
+msgid "Organisations and groups"
+msgstr ""
+
+#: includes/visitor.php:60
 msgid "Filter"
 msgstr ""
 

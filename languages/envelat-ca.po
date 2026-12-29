@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:15+0100\n"
+"POT-Creation-Date: 2026-12-29 21:58+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -253,7 +253,7 @@ msgctxt "URL slug"
 msgid "event-tag"
 msgstr "etiqueta"
 
-#: includes/data.php:66 includes/views.php:612
+#: includes/data.php:66 includes/views.php:614
 msgid "Tags"
 msgstr "Etiquetes"
 
@@ -299,7 +299,7 @@ msgid "Event types"
 msgstr "Tipus d'esdeveniment"
 
 #: includes/data.php:100 includes/editor.php:176 includes/reach.php:89
-#: includes/visitor.php:33
+#: includes/visitor.php:38
 msgid "Event type"
 msgstr "Tipus d'esdeveniment"
 
@@ -307,7 +307,7 @@ msgstr "Tipus d'esdeveniment"
 msgid "Spaces"
 msgstr "Espais"
 
-#: includes/data.php:101 includes/visitor.php:34
+#: includes/data.php:101 includes/visitor.php:39
 msgid "Space"
 msgstr "Espai"
 
@@ -400,7 +400,7 @@ msgstr "El de la seu"
 msgid "Not stated"
 msgstr "No consta"
 
-#: includes/editor.php:290 includes/views.php:557
+#: includes/editor.php:290 includes/views.php:559
 msgid "Minors must always be accompanied by their legal guardians"
 msgstr "Els menors sempre hauran d'anar acompanyats dels seus tutors legals"
 
@@ -617,63 +617,87 @@ msgstr "Propers esdeveniments"
 msgid ""
 "Events are everything you organise: each one with its date, space, price and "
 "description. What you fill in here is what the public sees in the calendar."
-msgstr "Els esdeveniments són tot el que organitzeu: cadascun amb la data, l’espai, el preu i la descripció. El que ompliu aquí és el que veu el públic al calendari."
+msgstr ""
+"Els esdeveniments són tot el que organitzeu: cadascun amb la data, l’espai, "
+"el preu i la descripció. El que ompliu aquí és el que veu el públic al "
+"calendari."
 
 #: includes/help.php:11
 msgid ""
 "A venue is an address of your organisation: how to get there, transport, "
 "parking and accessibility. Its spaces are the rooms inside it."
-msgstr "Una seu és una adreça de l’entitat: com arribar-hi, transport, aparcament i accessibilitat. Els seus espais són les sales que hi ha a dins."
+msgstr ""
+"Una seu és una adreça de l’entitat: com arribar-hi, transport, aparcament i "
+"accessibilitat. Els seus espais són les sales que hi ha a dins."
 
 #: includes/help.php:14
 msgid ""
 "Fill in the event sheet and write the description below. Only the fields you "
 "fill in are shown on the website."
-msgstr "Ompliu la fitxa de l’esdeveniment i escriviu la descripció a sota. Al web només surten els camps que ompliu."
+msgstr ""
+"Ompliu la fitxa de l’esdeveniment i escriviu la descripció a sota. Al web "
+"només surten els camps que ompliu."
 
 #: includes/help.php:15
 msgid ""
 "Types classify events (workshop, concert, talk). Each has a colour in the "
 "calendar and, if you like, an icon. Visitors can filter by type."
-msgstr "Els tipus classifiquen els esdeveniments (taller, concert, xerrada). Cadascun té un color al calendari i, si voleu, una icona. Qui visita el web pot filtrar per tipus."
+msgstr ""
+"Els tipus classifiquen els esdeveniments (taller, concert, xerrada). "
+"Cadascun té un color al calendari i, si voleu, una icona. Qui visita el web "
+"pot filtrar per tipus."
 
 #: includes/help.php:16
 msgid ""
 "Spaces are the rooms or places where events happen. Each can have its own "
 "public sheet (capacity, photo, sound, access) and belongs to a venue."
-msgstr "Els espais són les sales o llocs on passen els esdeveniments. Cadascun pot tenir la seva fitxa pública (aforament, foto, so, accessibilitat) i pertany a una seu."
+msgstr ""
+"Els espais són les sales o llocs on passen els esdeveniments. Cadascun pot "
+"tenir la seva fitxa pública (aforament, foto, so, accessibilitat) i pertany "
+"a una seu."
 
 #: includes/help.php:17
 msgid ""
 "Tags are free words to group events across types: for families, outdoors, in "
 "the neighbourhood."
-msgstr "Les etiquetes són paraules lliures per agrupar esdeveniments de tipus diferents: en família, a l’aire lliure, al barri."
+msgstr ""
+"Les etiquetes són paraules lliures per agrupar esdeveniments de tipus "
+"diferents: en família, a l’aire lliure, al barri."
 
 #: includes/help.php:20
 msgid ""
 "General settings of your agenda: who you are, types, venues, holidays, look "
 "and weather. Everything can be changed later."
-msgstr "Ajustos generals de l’agenda: qui sou, tipus, seus, festius, aspecte i temps. Tot es pot canviar més endavant."
+msgstr ""
+"Ajustos generals de l’agenda: qui sou, tipus, seus, festius, aspecte i "
+"temps. Tot es pot canviar més endavant."
 
 #: includes/help.php:21
 msgid ""
 "Calendars add marked days (holidays, celebrations, the town calendar) to "
 "yours. They are not your events and are painted differently."
-msgstr "Els calendaris afegeixen dies assenyalats (festius, celebracions, el calendari de l’ajuntament) al vostre. No són esdeveniments vostres i es pinten diferent."
+msgstr ""
+"Els calendaris afegeixen dies assenyalats (festius, celebracions, el "
+"calendari de l’ajuntament) al vostre. No són esdeveniments vostres i es "
+"pinten diferent."
 
 #: includes/help.php:22
 msgid ""
 "Download your events to keep a copy, to open them in a spreadsheet or to "
 "load them into another calendar."
-msgstr "Baixeu els esdeveniments per guardar-ne una còpia, obrir-los en un full de càlcul o carregar-los en un altre calendari."
+msgstr ""
+"Baixeu els esdeveniments per guardar-ne una còpia, obrir-los en un full de "
+"càlcul o carregar-los en un altre calendari."
 
 #: includes/help.php:23
 msgid ""
 "Bring in the events you had in The Events Calendar. Your originals are not "
 "changed."
-msgstr "Porteu els esdeveniments que teníeu a The Events Calendar. Els originals no es toquen."
+msgstr ""
+"Porteu els esdeveniments que teníeu a The Events Calendar. Els originals no "
+"es toquen."
 
-#: includes/holidays.php:92 includes/views.php:690
+#: includes/holidays.php:92 includes/views.php:692
 msgid "Public holiday"
 msgstr "Festiu"
 
@@ -985,11 +1009,11 @@ msgstr "Subscriu-t’hi al teu calendari"
 msgid "Download events (.ics)"
 msgstr "Baixals esdeveniments (.ics)"
 
-#: includes/reach.php:89 includes/views.php:606
+#: includes/reach.php:89 includes/views.php:608
 msgid "Where"
 msgstr "On"
 
-#: includes/reach.php:89 includes/views.php:603
+#: includes/reach.php:89 includes/views.php:605
 msgid "Price"
 msgstr "Preu"
 
@@ -1131,7 +1155,9 @@ msgstr "Telèfon de contacte"
 msgid ""
 "Numbers written without a prefix get this one, here and on the screens of "
 "the team. Numbers starting with + are left as they are."
-msgstr "Als números escrits sense prefix se’ls posa aquest, aquí i a les pantalles de l’equip. Els que comencen per + es deixen tal com són."
+msgstr ""
+"Als números escrits sense prefix se’ls posa aquest, aquí i a les pantalles "
+"de l’equip. Els que comencen per + es deixen tal com són."
 
 #: includes/setup.php:319
 msgid "Services you offer"
@@ -1629,7 +1655,7 @@ msgstr "Targetes"
 msgid "Carousel"
 msgstr "Carrusel"
 
-#: includes/views.php:147 includes/views.php:811
+#: includes/views.php:147 includes/views.php:813
 msgid "View"
 msgstr "Vista"
 
@@ -1693,117 +1719,133 @@ msgstr "En aquest esdeveniment"
 msgid "Ask us about access"
 msgstr "Pregunteu-nos per l'accés"
 
-#: includes/views.php:541
+#: includes/views.php:543
 msgid "Frequently asked questions"
 msgstr "Preguntes freqüents"
 
-#: includes/views.php:584
+#: includes/views.php:586
 msgid "Repeats weekly"
 msgstr "Es repeteix cada setmana"
 
-#: includes/views.php:585
+#: includes/views.php:587
 msgid "Repeats monthly"
 msgstr "Es repeteix cada mes"
 
-#: includes/views.php:586
+#: includes/views.php:588
 msgid "Repeats quarterly"
 msgstr "Es repeteix cada trimestre"
 
-#: includes/views.php:587
+#: includes/views.php:589
 msgid "Repeats yearly"
 msgstr "Es repeteix cada any"
 
-#: includes/views.php:604
+#: includes/views.php:606
 msgid "When"
 msgstr "Quan"
 
-#: includes/views.php:608
+#: includes/views.php:610
 msgid "Artists"
 msgstr "Artistes"
 
-#: includes/views.php:675
+#: includes/views.php:677
 #, php-format
 msgid "Video: %s"
 msgstr "Vídeo: %s"
 
-#: includes/views.php:690
+#: includes/views.php:692
 msgid "Celebration"
 msgstr "Celebració"
 
-#: includes/views.php:716
+#: includes/views.php:718
 #, php-format
 msgid "Load video from %s"
 msgstr "Carrega el vídeo de %s"
 
-#: includes/views.php:800
+#: includes/views.php:802
 msgid "Events calendar"
 msgstr "Calendari d'esdeveniments"
 
-#: includes/views.php:801
+#: includes/views.php:803
 msgid "Events list"
 msgstr "Llista d'esdeveniments"
 
-#: includes/views.php:802 includes/weather.php:173
+#: includes/views.php:804 includes/weather.php:173
 msgid "Weather forecast"
 msgstr "Previsió del temps"
 
-#: includes/views.php:803
+#: includes/views.php:805
 msgid "First month (YYYY-MM, empty for the current one)"
 msgstr "Primer mes (AAAA-MM, buit per a l'actual)"
 
-#: includes/views.php:804
+#: includes/views.php:806
 msgid "Which events"
 msgstr "Quines esdeveniments"
 
-#: includes/views.php:805
+#: includes/views.php:807
 msgid "Upcoming"
 msgstr "Properes"
 
-#: includes/views.php:806
+#: includes/views.php:808
 msgid "Past"
 msgstr "Passades"
 
-#: includes/views.php:807
+#: includes/views.php:809
 msgid "Event type (slug)"
 msgstr "Tipus d'esdeveniment (identificador)"
 
-#: includes/views.php:808
+#: includes/views.php:810
 msgid "Space (slug)"
 msgstr "Espai (identificador)"
 
-#: includes/views.php:809
+#: includes/views.php:811
 msgid "How many"
 msgstr "Quantes"
 
-#: includes/views.php:810
+#: includes/views.php:812
 msgid "Search and filters for visitors"
 msgstr "Cercador i filtres per al visitant"
 
-#: includes/views.php:812
+#: includes/views.php:814
 msgid "The one in Settings"
 msgstr "La dels Ajustos"
 
-#: includes/views.php:814
+#: includes/views.php:816
 msgid "Visitors can change the view"
 msgstr "Qui visita pot canviar la vista"
 
-#: includes/views.php:815
+#: includes/views.php:817
 msgid "One-line strip"
 msgstr "Franja d'una sola línia"
 
-#: includes/visitor.php:31
+#: includes/visitor.php:36
 msgid "Search"
 msgstr "Cerca"
 
-#: includes/visitor.php:33
+#: includes/visitor.php:38
 msgid "All types"
 msgstr "Tots els tipus"
 
-#: includes/visitor.php:34
+#: includes/visitor.php:39
 msgid "All spaces"
 msgstr "Tots els espais"
 
-#: includes/visitor.php:47
+#: includes/visitor.php:54
+msgid "Organised by"
+msgstr "Organitza"
+
+#: includes/visitor.php:54
+msgid "All organisers"
+msgstr "Tots els organitzadors"
+
+#: includes/visitor.php:55
+msgid "Our own programme"
+msgstr "Programació pròpia"
+
+#: includes/visitor.php:55
+msgid "Organisations and groups"
+msgstr "Entitats i col·lectius"
+
+#: includes/visitor.php:60
 msgid "Filter"
 msgstr "Filtra"
 

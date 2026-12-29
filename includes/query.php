@@ -45,6 +45,17 @@ function envelat_events( array $args ): array {
 		}
 	}
 
+	// Sense res apuntat, l'activitat és pròpia.
+	if ( 'community' === ( $args['origin'] ?? '' ) ) {
+		$query['meta_query'][] = array( 'key' => 'envelat_origin', 'value' => 'community' );
+	} elseif ( 'own' === ( $args['origin'] ?? '' ) ) {
+		$query['meta_query'][] = array(
+			'relation' => 'OR',
+			array( 'key' => 'envelat_origin', 'compare' => 'NOT EXISTS' ),
+			array( 'key' => 'envelat_origin', 'value' => 'community', 'compare' => '!=' ),
+		);
+	}
+
 	if ( ! empty( $args['event'] ) ) {
 		$query['post__in'] = array( (int) $args['event'] );
 	}
