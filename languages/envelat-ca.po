@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 00:33+0100\n"
+"POT-Creation-Date: 2026-12-29 08:31+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -221,7 +221,7 @@ msgstr "Tots els esdeveniments"
 msgid "Calendars"
 msgstr "Calendaris"
 
-#: includes/dashboard.php:17 includes/setup.php:365
+#: includes/dashboard.php:17 includes/setup.php:417
 msgid "Settings"
 msgstr "Ajustos"
 
@@ -303,7 +303,7 @@ msgstr "Tipus d'esdeveniment"
 msgid "Event type"
 msgstr "Tipus d'esdeveniment"
 
-#: includes/data.php:101 includes/setup.php:286
+#: includes/data.php:101
 msgid "Spaces"
 msgstr "Espais"
 
@@ -465,7 +465,7 @@ msgstr "Anual: el mateix dia de la setmana més proper a la data"
 msgid "Yearly: moves with Easter (Carnival, Corpus...)"
 msgstr "Anual: es mou amb Pasqua (Carnaval, Corpus...)"
 
-#: includes/editor.php:321 includes/setup.php:328
+#: includes/editor.php:321 includes/setup.php:372
 msgid "Until (included)"
 msgstr "Fins al (inclòs)"
 
@@ -511,11 +511,11 @@ msgid "Video: a taste of the show (YouTube or Vimeo address)"
 msgstr "Vídeo: un tast de l’espectacle (adreça de YouTube o Vimeo)"
 
 #: includes/editor.php:357 includes/ics.php:174 includes/ics.php:182
-#: includes/setup.php:200 includes/setup.php:222
+#: includes/setup.php:251 includes/setup.php:275
 msgid "Name"
 msgstr "Nom"
 
-#: includes/editor.php:358 includes/editor.php:391 includes/setup.php:224
+#: includes/editor.php:358 includes/editor.php:391 includes/setup.php:277
 msgid "Website"
 msgstr "Web"
 
@@ -531,8 +531,8 @@ msgstr "Enllaços"
 msgid "Kind"
 msgstr "Classe"
 
-#: includes/editor.php:373 includes/reach.php:89 includes/setup.php:225
-#: includes/setup.php:284 includes/venues.php:34
+#: includes/editor.php:373 includes/reach.php:89 includes/setup-venues.php:37
+#: includes/setup.php:278 includes/venues.php:34
 msgid "Address"
 msgstr "Adreça"
 
@@ -605,7 +605,7 @@ msgid "Duplicate"
 msgstr "Duplica"
 
 #: includes/extras.php:251 includes/ics.php:192 includes/import-tec.php:352
-#: includes/reach.php:130 includes/setup.php:178
+#: includes/reach.php:130 includes/setup.php:229
 msgid "You are not allowed to do this."
 msgstr "No teniu permís per fer això."
 
@@ -621,6 +621,122 @@ msgstr "Festiu"
 #, php-format
 msgid "Local holiday (%s)"
 msgstr "Festa local (%s)"
+
+#: includes/icons.php:11
+msgid "Music"
+msgstr "Música"
+
+#: includes/icons.php:12
+msgid "Singing or talk"
+msgstr "Cant o xerrada"
+
+#: includes/icons.php:13
+msgid "Theatre"
+msgstr "Teatre"
+
+#: includes/icons.php:14
+msgid "Cinema and video"
+msgstr "Cinema i vídeo"
+
+#: includes/icons.php:15
+msgid "Dance or walks"
+msgstr "Dansa o caminades"
+
+#: includes/icons.php:16
+msgid "Art and exhibitions"
+msgstr "Art i exposicions"
+
+#: includes/icons.php:17
+msgid "Photography"
+msgstr "Fotografia"
+
+#: includes/icons.php:18
+msgid "Reading and books"
+msgstr "Lectura i llibres"
+
+#: includes/icons.php:19
+msgid "Debate and meetings"
+msgstr "Debat i trobades"
+
+#: includes/icons.php:20
+msgid "Campaigns and announcements"
+msgstr "Campanyes i convocatòries"
+
+#: includes/icons.php:21
+msgid "Courses and training"
+msgstr "Cursos i formació"
+
+#: includes/icons.php:22
+msgid "Workshops and repairs"
+msgstr "Tallers i reparacions"
+
+#: includes/icons.php:23
+msgid "Crafts and sewing"
+msgstr "Manualitats i costura"
+
+#: includes/icons.php:24
+msgid "Technology"
+msgstr "Tecnologia"
+
+#: includes/icons.php:25
+msgid "Early childhood"
+msgstr "Petita infància"
+
+#: includes/icons.php:26
+msgid "Family and community"
+msgstr "Família i comunitat"
+
+#: includes/icons.php:27
+msgid "Games"
+msgstr "Jocs"
+
+#: includes/icons.php:28
+msgid "Sport"
+msgstr "Esport"
+
+#: includes/icons.php:29
+msgid "Health and care"
+msgstr "Salut i cures"
+
+#: includes/icons.php:30
+msgid "Environment"
+msgstr "Medi ambient"
+
+#: includes/icons.php:31
+msgid "Gardening and allotments"
+msgstr "Jardineria i horts"
+
+#: includes/icons.php:32
+msgid "Food and cooking"
+msgstr "Menjar i cuina"
+
+#: includes/icons.php:33
+msgid "Social gathering"
+msgstr "Trobada social"
+
+#: includes/icons.php:34
+msgid "Market or fair"
+msgstr "Mercat o fira"
+
+#: includes/icons.php:35
+msgid "Festival and celebration"
+msgstr "Festa i celebració"
+
+#: includes/icons.php:36
+msgid "Special event"
+msgstr "Acte especial"
+
+#: includes/icons.php:37
+msgid "Ticketed show"
+msgstr "Espectacle amb entrades"
+
+#: includes/icons.php:69
+msgid "Icon"
+msgstr "Icona"
+
+#: includes/icons.php:69
+msgid "No icon"
+msgstr "Sense icona"
 
 #: includes/ics.php:164
 msgid ""
@@ -640,7 +756,7 @@ msgstr ""
 "No s’ha pogut afegir el calendari: poseu un nom i una adreça o un "
 "fitxer .ics vàlid."
 
-#: includes/ics.php:168 includes/setup.php:214
+#: includes/ics.php:168 includes/setup.php:267
 msgid "Saved."
 msgstr "Desat."
 
@@ -672,7 +788,7 @@ msgstr "Adreça del calendari (.ics)"
 msgid "Or upload a file"
 msgstr "O pugeu un fitxer"
 
-#: includes/ics.php:185 includes/setup.php:203
+#: includes/ics.php:185 includes/setup.php:254
 msgid "Colour"
 msgstr "Color"
 
@@ -816,87 +932,149 @@ msgstr "Exporta"
 msgid "All events (CSV)"
 msgstr "Tots els esdeveniments (CSV)"
 
-#: includes/setup.php:211 includes/setup.php:365
-msgid "Envelat settings"
-msgstr "Ajustos d'Envelat"
+#: includes/setup-venues.php:11
+msgid "Space name"
+msgstr "Nom de l’espai"
 
-#: includes/setup.php:211
-msgid "Set up Envelat"
-msgstr "Configura Envelat"
+#: includes/setup-venues.php:13
+msgid "Capacity, photo and access"
+msgstr "Aforament, foto i accessibilitat"
 
-#: includes/setup.php:216
-msgid "Everything here is optional and can be changed later."
-msgstr "Tot és opcional i es pot canviar després."
+#: includes/setup-venues.php:26
+msgid "Add a space"
+msgstr "Afegeix un espai"
 
-#: includes/setup.php:220
-msgid "1. Your organisation"
-msgstr "1. La vostra entitat"
+#: includes/setup-venues.php:34 includes/setup-venues.php:60
+msgid "New venue"
+msgstr "Seu nova"
 
-#: includes/setup.php:223
-msgid "Slogan"
-msgstr "Eslògan"
-
-#: includes/setup.php:226
-msgid "Latitude (only for the weather)"
-msgstr "Latitud (només per al temps)"
-
-#: includes/setup.php:227
-msgid "Longitude (only for the weather)"
-msgstr "Longitud (només per al temps)"
-
-#: includes/setup.php:239
-msgid "Contact email"
-msgstr "Correu de contacte"
-
-#: includes/setup.php:244
-msgid "Contact phone"
-msgstr "Telèfon de contacte"
-
-#: includes/setup.php:249
-msgid "Services you offer"
-msgstr "Serveis que oferiu"
-
-#: includes/setup.php:251 includes/setup.php:270
-msgid "One per line."
-msgstr "Un per línia."
-
-#: includes/setup.php:255
-msgid "2. Event types"
-msgstr "2. Tipus d'esdeveniment"
-
-#: includes/setup.php:270
-msgid "3. Spaces"
-msgstr "3. Espais"
-
-#: includes/setup.php:280
-msgid "4. Venues"
-msgstr "4. Seus"
-
-#: includes/setup.php:280
-msgid ""
-"If you have more than one address, or want to say how to get there. Their "
-"spaces go one per line. Existing venues are edited under Events > Venues."
-msgstr ""
-"Si teniu més d’una adreça, o voleu explicar com arribar-hi. Els seus espais, "
-"un per línia. Les seus ja creades s’editen a Esdeveniments > Seus."
-
-#: includes/setup.php:283
+#: includes/setup-venues.php:36
 msgid "Venue name"
 msgstr "Nom de la seu"
 
-#: includes/setup.php:285 includes/views.php:435
+#: includes/setup-venues.php:38 includes/views.php:435
 msgid "How to get there"
 msgstr "Com arribar-hi"
 
-#: includes/setup.php:289
-msgid "5. Holidays and celebrations"
-msgstr "5. Festius i celebracions"
+#: includes/setup-venues.php:40 includes/venues.php:35
+msgid "Latitude"
+msgstr "Latitud"
 
-#: includes/setup.php:289
+#: includes/setup-venues.php:41 includes/venues.php:36
+msgid "Longitude"
+msgstr "Longitud"
+
+#: includes/setup-venues.php:43
+msgid "Spaces of this venue"
+msgstr "Espais d’aquesta seu"
+
+#: includes/setup-venues.php:46
+msgid "Transport, parking and access of this venue"
+msgstr "Transport, aparcament i accessibilitat d’aquesta seu"
+
+#: includes/setup-venues.php:60
+msgid "3. Venues and their spaces"
+msgstr "3. Seus i els seus espais"
+
+#: includes/setup-venues.php:60
+msgid ""
+"A venue is an address; its spaces are the rooms where things happen. With a "
+"single address, one venue is enough."
+msgstr "Una seu és una adreça; els seus espais són les sales on passen les coses. Si només teniu una adreça, amb una seu n’hi ha prou."
+
+#: includes/setup-venues.php:68
+msgid "Add another venue"
+msgstr "Afegeix una altra seu"
+
+#: includes/setup-venues.php:70
+msgid "Spaces without a venue"
+msgstr "Espais sense seu"
+
+#: includes/setup-venues.php:70
+msgid "Assign each one from its own screen, under Events > Spaces."
+msgstr "Assigneu-ne la seu des de la pantalla de cada espai, a Esdeveniments > Espais."
+
+#: includes/setup-venues.php:80
+msgid "Check on the map"
+msgstr "Comprova-ho al mapa"
+
+#: includes/setup-venues.php:83
+msgid "Look it up on the map"
+msgstr "Busca-ho al mapa"
+
+#: includes/setup-venues.php:128
+msgid ""
+"Start typing to choose the country or region code. All countries, their "
+"codes and regions:"
+msgstr "Comenceu a escriure per triar el codi de país o de regió. Tots els països, amb els seus codis i regions:"
+
+#: includes/setup.php:264 includes/setup.php:417
+msgid "Envelat settings"
+msgstr "Ajustos d'Envelat"
+
+#: includes/setup.php:264
+msgid "Set up Envelat"
+msgstr "Configura Envelat"
+
+#: includes/setup.php:269
+msgid "Everything here is optional and can be changed later."
+msgstr "Tot és opcional i es pot canviar després."
+
+#: includes/setup.php:273
+msgid "1. Your organisation"
+msgstr "1. La vostra entitat"
+
+#: includes/setup.php:276
+msgid "Slogan"
+msgstr "Eslògan"
+
+#: includes/setup.php:279
+msgid "Latitude (only for the weather)"
+msgstr "Latitud (només per al temps)"
+
+#: includes/setup.php:280
+msgid "Longitude (only for the weather)"
+msgstr "Longitud (només per al temps)"
+
+#: includes/setup.php:290
+msgid ""
+"Leave latitude and longitude empty: they are calculated from the address (or "
+"the town) when saving, asking OpenStreetMap."
+msgstr "Deixeu la latitud i la longitud buides: en desar es calculen a partir de l’adreça (o de la població), preguntant-ho a OpenStreetMap."
+
+#: includes/setup.php:295
+msgid "Contact email"
+msgstr "Correu de contacte"
+
+#: includes/setup.php:300
+msgid "Contact phone"
+msgstr "Telèfon de contacte"
+
+#: includes/setup.php:305
+msgid "Services you offer"
+msgstr "Serveis que oferiu"
+
+#: includes/setup.php:307
+msgid "One per line."
+msgstr "Un per línia."
+
+#: includes/setup.php:311
+msgid "2. Event types"
+msgstr "2. Tipus d'esdeveniment"
+
+#: includes/setup.php:326
+msgid "Add a type"
+msgstr "Afegeix un tipus"
+
+#: includes/setup.php:330
+msgid "4. Holidays and celebrations"
+msgstr "4. Festius i celebracions"
+
+#: includes/setup.php:330
 msgid "Choose the calendars that matter to you."
 msgstr "Trieu els calendaris que us interessen."
 
-#: includes/setup.php:293
+#: includes/setup.php:334
 msgid ""
 "Download the official public holidays. The year and the town are sent to the "
 "Catalan open data portal and, outside Catalonia or if the year is not there "
@@ -906,23 +1084,29 @@ msgstr ""
 "de la Generalitat i, fora de Catalunya o si l’any encara no hi és, l’any i "
 "el país a date.nager.at."
 
-#: includes/setup.php:295 includes/venues.php:54
+#: includes/setup.php:336 includes/venues.php:54
 msgid "Country (two letters)"
 msgstr "País (dues lletres)"
 
-#: includes/setup.php:296 includes/venues.php:53
+#: includes/setup.php:337 includes/venues.php:53
 msgid "Region code (Catalonia: ES-CT)"
 msgstr "Codi de la regió (Catalunya: ES-CT)"
 
-#: includes/setup.php:297 includes/venues.php:52
+#: includes/setup.php:338 includes/venues.php:52
 msgid "Town, as in the official list"
 msgstr "Municipi, tal com surt a la llista oficial"
 
-#: includes/setup.php:302
+#: includes/setup.php:343
 msgid "A venue with its own town uses it instead."
 msgstr "Una seu amb municipi propi fa servir el seu."
 
-#: includes/setup.php:303
+#: includes/setup.php:345
+msgid ""
+"05-01 | Labour Day\n"
+"2027-05-17 | Neighbourhood festival"
+msgstr "05-01 | Dia del Treball\n2027-05-17 | Festa del barri"
+
+#: includes/setup.php:346
 msgid ""
 "Local holidays and your own days, one per line: 09-24 | Name (every year) or "
 "2027-05-17 | Name (that year only)"
@@ -930,35 +1114,41 @@ msgstr ""
 "Festes locals i dies propis, un per línia: 09-24 | Nom (cada any) o "
 "2027-05-17 | Nom (només aquell any)"
 
-#: includes/setup.php:305
-msgid "6. Optional"
-msgstr "6. Opcional"
+#: includes/setup.php:347
+msgid ""
+"Example: \"05-01 | Labour Day\" shows it every 1 May; \"2027-05-17 | "
+"Neighbourhood festival\" only in 2027."
+msgstr "Exemple: «05-01 | Dia del Treball» surt cada 1 de maig; «2027-05-17 | Festa del barri», només el 2027."
 
-#: includes/setup.php:307
+#: includes/setup.php:349
+msgid "5. Optional"
+msgstr "5. Opcional"
+
+#: includes/setup.php:351
 msgid "How event lists are shown by default"
 msgstr "Com es mostren les llistes d’esdeveniments per defecte"
 
-#: includes/setup.php:310
+#: includes/setup.php:354
 msgid "First day of the week in the calendar"
 msgstr "Primer dia de la setmana al calendari"
 
-#: includes/setup.php:313
+#: includes/setup.php:357
 msgid "Look of the agenda"
 msgstr "Aspecte de l’agenda"
 
-#: includes/setup.php:316
+#: includes/setup.php:360
 msgid "Same as the theme"
 msgstr "El del tema"
 
-#: includes/setup.php:317
+#: includes/setup.php:361
 msgid "White"
 msgstr "Blanc"
 
-#: includes/setup.php:318
+#: includes/setup.php:362
 msgid "Dark"
 msgstr "Fosc"
 
-#: includes/setup.php:323
+#: includes/setup.php:367
 msgid ""
 "Frequently asked questions, shown on every event: question on one line, "
 "answer below, a blank line between them"
@@ -966,43 +1156,43 @@ msgstr ""
 "Preguntes freqüents, a tots els esdeveniments: la pregunta en una línia, la "
 "resposta a sota i una línia en blanc entre elles"
 
-#: includes/setup.php:323
+#: includes/setup.php:367
 msgid "Can I bring food or drink?"
 msgstr "Puc portar beguda o menjar?"
 
-#: includes/setup.php:324
+#: includes/setup.php:368
 msgid "Last-minute notice: a small closable box on the whole website"
 msgstr "Avís de darrera hora: una capsa petita que es pot tancar, a tot el web"
 
-#: includes/setup.php:325
+#: includes/setup.php:369
 msgid "Text (empty: no notice)"
 msgstr "Text (buit: sense avís)"
 
-#: includes/setup.php:326
+#: includes/setup.php:370
 msgid "Link"
 msgstr "Enllaç"
 
-#: includes/setup.php:327
+#: includes/setup.php:371
 msgid "From"
 msgstr "Des del"
 
-#: includes/setup.php:330
+#: includes/setup.php:374
 msgid "Do not suggest other events on the event page."
 msgstr "No suggerir altres esdeveniments a la pàgina de l'esdeveniment."
 
-#: includes/setup.php:332
+#: includes/setup.php:376
 msgid "Use our own accent colour for buttons and bands"
 msgstr "Fem servir el nostre color d'accent als botons i a les franges"
 
-#: includes/setup.php:332
+#: includes/setup.php:376
 msgid "Accent colour"
 msgstr "Color d'accent"
 
-#: includes/setup.php:333
+#: includes/setup.php:377
 msgid "Required fields: without them an event cannot be published"
 msgstr "Camps obligatoris: sense ells l'esdeveniment no es pot publicar"
 
-#: includes/setup.php:338
+#: includes/setup.php:382
 msgid ""
 "Say on every event that minors must come with their legal guardians (not on "
 "adults-only events)."
@@ -1010,31 +1200,35 @@ msgstr ""
 "Dir a tots els esdeveniments que els menors han d'anar acompanyats dels "
 "tutors legals (no a les de només adults)."
 
-#: includes/setup.php:339
+#: includes/setup.php:383
 msgid ""
 "Show the weather forecast. Your server sends the coordinates of your venues "
 "to the service chosen below."
-msgstr "Mostra la previsió del temps. El vostre servidor envia les coordenades de les seus al servei que trieu a sota."
+msgstr ""
+"Mostra la previsió del temps. El vostre servidor envia les coordenades de "
+"les seus al servei que trieu a sota."
 
-#: includes/setup.php:340
+#: includes/setup.php:384
 msgid "Where the forecast comes from"
 msgstr "D’on surt la previsió"
 
-#: includes/setup.php:344
+#: includes/setup.php:388
 msgid "Meteocat key (ask for it at apidocs.meteocat.gencat.cat)"
 msgstr "Clau de Meteocat (es demana a apidocs.meteocat.gencat.cat)"
 
-#: includes/setup.php:345
+#: includes/setup.php:389
 msgid "Open-Meteo key (only for the paid service)"
 msgstr "Clau d’Open-Meteo (només per al servei de pagament)"
 
-#: includes/setup.php:347
+#: includes/setup.php:391
 msgid ""
 "You have marked your organisation as for-profit: the free Open-Meteo service "
 "is not for you. Choose another option."
-msgstr "Heu marcat que sou una entitat amb ànim de lucre: el servei gratuït d’Open-Meteo no us correspon. Trieu una altra opció."
+msgstr ""
+"Heu marcat que sou una entitat amb ànim de lucre: el servei gratuït d’Open-"
+"Meteo no us correspon. Trieu una altra opció."
 
-#: includes/setup.php:350
+#: includes/setup.php:394
 msgid ""
 "Do not add the weather strip at the foot of the website. Without "
 "coordinates, they are looked up from the address in OpenStreetMap."
@@ -1042,19 +1236,19 @@ msgstr ""
 "No afegir la franja del temps al peu del web. Sense coordenades, es busquen "
 "a l'OpenStreetMap a partir de l'adreça."
 
-#: includes/setup.php:351
+#: includes/setup.php:395
 msgid "Show \"Powered by LinuxBCN.com\" under the calendar and the lists."
 msgstr "Mostra \"Powered by LinuxBCN.com\" sota el calendari i les llistes."
 
-#: includes/setup.php:352
+#: includes/setup.php:396
 msgid "We are a for-profit organisation."
 msgstr "Som una entitat amb ànim de lucre."
 
-#: includes/setup.php:353
+#: includes/setup.php:397
 msgid "Delete all Envelat data when the plugin is deleted."
 msgstr "Esborra totes les dades d'Envelat quan s'esborri l'extensió."
 
-#: includes/setup.php:355
+#: includes/setup.php:399
 msgid ""
 "Envelat is free software. If you make a profit, please consider a yearly "
 "contribution:"
@@ -1062,7 +1256,7 @@ msgstr ""
 "Envelat és programari lliure. Si hi teniu ànim de lucre, penseu en una "
 "aportació anual:"
 
-#: includes/setup.php:360
+#: includes/setup.php:404
 msgid "Save"
 msgstr "Desa"
 
@@ -1125,14 +1319,6 @@ msgstr "Afegeix una seu"
 #: includes/venues.php:16
 msgid "Edit Venue"
 msgstr "Edita la seu"
-
-#: includes/venues.php:35
-msgid "Latitude"
-msgstr "Latitud"
-
-#: includes/venues.php:36
-msgid "Longitude"
-msgstr "Longitud"
 
 #: includes/venues.php:37
 msgid "Metro"
@@ -1538,7 +1724,9 @@ msgstr "Filtra"
 msgid ""
 "Automatic (recommended): Meteocat for venues in Catalonia if you have a key, "
 "AEMET in the rest of Spain, MET Norway everywhere else."
-msgstr "Automàtic (recomanat): Meteocat per a les seus de Catalunya si teniu clau, AEMET a la resta d’Espanya i MET Norway a tota la resta del món."
+msgstr ""
+"Automàtic (recomanat): Meteocat per a les seus de Catalunya si teniu clau, "
+"AEMET a la resta d’Espanya i MET Norway a tota la resta del món."
 
 #: includes/weather-sources.php:13
 msgid ""
@@ -1546,35 +1734,52 @@ msgid ""
 "own key. Free for public administrations, research and personal use; "
 "organisations with economic activity pay a monthly fee (from about 67 "
 "euros). Gives chance of rain, not millimetres or wind gusts."
-msgstr "Meteocat (Servei Meteorològic de Catalunya). Només Catalunya, amb clau pròpia. Gratuït per a administracions, recerca i ús personal; les entitats amb activitat econòmica paguen una quota mensual (des d’uns 67 euros). Dona probabilitat de pluja, no mil·límetres ni ratxes de vent."
+msgstr ""
+"Meteocat (Servei Meteorològic de Catalunya). Només Catalunya, amb clau "
+"pròpia. Gratuït per a administracions, recerca i ús personal; les entitats "
+"amb activitat econòmica paguen una quota mensual (des d’uns 67 euros). Dona "
+"probabilitat de pluja, no mil·límetres ni ratxes de vent."
 
 #: includes/weather-sources.php:14
 msgid ""
 "AEMET (Spanish State Meteorological Agency). Spain only. Free, also for "
 "commercial use, quoting the source. Gives chance of rain and wind gusts, not "
 "millimetres of rain."
-msgstr "AEMET (Agència Estatal de Meteorologia). Només Espanya. Gratuït, també per a ús comercial, citant la font. Dona probabilitat de pluja i ratxes de vent, no mil·límetres de pluja."
+msgstr ""
+"AEMET (Agència Estatal de Meteorologia). Només Espanya. Gratuït, també per a "
+"ús comercial, citant la font. Dona probabilitat de pluja i ratxes de vent, "
+"no mil·límetres de pluja."
 
 #: includes/weather-sources.php:15
 msgid ""
 "MET Norway (Norwegian Meteorological Institute). Free, also for commercial "
 "use, credited under CC BY 4.0. Outside the Nordic countries it gives no "
 "chance of rain or wind gusts: rain is shown in millimetres."
-msgstr "MET Norway (Institut Meteorològic de Noruega). Gratuït, també per a ús comercial, citant-lo (CC BY 4.0). Fora dels països nòrdics no dona probabilitat de pluja ni ratxes de vent: la pluja es mostra en mil·límetres."
+msgstr ""
+"MET Norway (Institut Meteorològic de Noruega). Gratuït, també per a ús "
+"comercial, citant-lo (CC BY 4.0). Fora dels països nòrdics no dona "
+"probabilitat de pluja ni ratxes de vent: la pluja es mostra en mil·límetres."
 
 #: includes/weather-sources.php:16
 msgid ""
 "DWD (German Weather Service) through Bright Sky. Free for any use, stations "
 "worldwide. Gives chance of rain, millimetres and wind gusts. Bright Sky is a "
 "community service with no guarantee."
-msgstr "DWD (servei meteorològic alemany) a través de Bright Sky. Gratuït per a qualsevol ús, amb estacions d’arreu. Dona probabilitat de pluja, mil·límetres i ratxes de vent. Bright Sky és un servei comunitari sense garanties."
+msgstr ""
+"DWD (servei meteorològic alemany) a través de Bright Sky. Gratuït per a "
+"qualsevol ús, amb estacions d’arreu. Dona probabilitat de pluja, "
+"mil·límetres i ratxes de vent. Bright Sky és un servei comunitari sense "
+"garanties."
 
 #: includes/weather-sources.php:17
 msgid ""
 "Open-Meteo, free service. Gives chance of rain and wind gusts, but it is "
 "only for non-commercial use: no subscriptions, advertising or commercial "
 "products."
-msgstr "Open-Meteo, servei gratuït. Dona probabilitat de pluja i ratxes, però només és per a ús no comercial: sense subscripcions, publicitat ni productes comercials."
+msgstr ""
+"Open-Meteo, servei gratuït. Dona probabilitat de pluja i ratxes, però només "
+"és per a ús no comercial: sense subscripcions, publicitat ni productes "
+"comercials."
 
 #: includes/weather-sources.php:18
 msgid "Open-Meteo with your own paid key. For commercial use."

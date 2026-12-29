@@ -61,7 +61,7 @@ function envelat_items( array $events, array $anchors = array() ): string {
 		$out .= '<time class="envelat-day" datetime="' . esc_attr( str_replace( ' ', 'T', $event['start'] ) ) . '"><strong>' . esc_html( envelat_date( 'j', $event['start'] ) ) . '</strong>' . esc_html( envelat_date( 'M', $event['start'] ) ) . '</time>';
 		$out .= '<div class="envelat-thumb">' . get_the_post_thumbnail( $id, 'medium_large', array( 'alt' => '' ) ) . '</div><div>';
 		if ( $type ) {
-			$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
+			$out .= '<span class="envelat-tag">' . envelat_event_icon( $id ) . esc_html( $type ) . '</span>';
 		}
 		$out .= '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_post_field( 'post_title', $id ) ) . '</a>' . envelat_status_label( $id ) . '</h3>';
 		$out .= '<p>' . esc_html( implode( ' · ', $meta ) ) . '</p></div></li>';
@@ -241,7 +241,7 @@ function envelat_calendar_view( $atts ): string {
 		$out .= '<ul class="envelat-legend">';
 		foreach ( $terms as $term ) {
 			$color = sanitize_hex_color( get_term_meta( $term->term_id, 'envelat_color', true ) ) ?: '#555555';
-			$out  .= '<li style="--envelat-c:' . esc_attr( $color ) . '">' . esc_html( $term->name ) . '</li>';
+			$out  .= '<li style="--envelat-c:' . esc_attr( $color ) . '">' . envelat_type_icon( $term->term_id ) . esc_html( $term->name ) . '</li>';
 		}
 		$out .= '</ul>';
 	}
@@ -595,7 +595,7 @@ function envelat_single_data( int $post_id, string $content = '' ): string {
 
 	$out = '<div class="' . esc_attr( envelat_wrap_class( 'envelat-single' ) ) . '" data-envelat-event="' . (int) $post_id . $style;
 	if ( $type ) {
-		$out .= '<span class="envelat-tag">' . esc_html( $type ) . '</span>';
+		$out .= '<span class="envelat-tag">' . envelat_event_icon( $post_id ) . esc_html( $type ) . '</span>';
 	}
 	$out  .= envelat_status_label( $post_id );
 	$out  .= envelat_event_alert( $post_id, $start );

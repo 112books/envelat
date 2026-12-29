@@ -125,11 +125,14 @@ function envelat_apply_setup( array $input ): void {
 	if ( isset( $input['contact_phone'] ) ) {
 		$settings['contact_phone'] = sanitize_text_field( $input['contact_phone'] );
 	}
-	// Amb el temps activat i només l'adreça, se'n busquen les coordenades (una consulta a OpenStreetMap).
-	if ( ! empty( $settings['weather'] ) && '' === $settings['lat'] && '' !== $settings['address'] ) {
-		$found           = envelat_geocode( $settings['address'] );
-		$settings['lat'] = $found['lat'] ?? '';
-		$settings['lon'] = $found['lon'] ?? '';
+	// Les coordenades surten soles de l'adreça (o de la població): una consulta a OpenStreetMap.
+	if ( isset( $input['address'] ) || ! empty( $settings['weather'] ) ) {
+		$before   = array(
+			'address' => (string) envelat_setting( 'address' ),
+			'lat'     => (string) envelat_setting( 'lat' ),
+			'lon'     => (string) envelat_setting( 'lon' ),
+		);
+		$settings = envelat_fill_coordinates( $settings, $before, (string) $settings['holiday_town'] );
 	}
 	$settings['setup_done'] = true;
 	$settings             = (array) apply_filters( 'envelat_apply_settings', $settings, $input );
@@ -141,23 +144,71 @@ function envelat_apply_setup( array $input ): void {
 		if ( $id && $color ) {
 			update_term_meta( $id, 'envelat_color', $color );
 		}
+		if ( $id && isset( $type['icon'] ) ) {
+			update_term_meta( $id, 'envelat_icon', isset( envelat_icons()[ $type['icon'] ] ) ? $type['icon'] : '' );
+		}
 	}
 	$spaces = $input['spaces'] ?? array();
 	foreach ( is_array( $spaces ) ? $spaces : preg_split( '/\R/', $spaces ) as $space ) {
 		envelat_ensure_term( (string) $space, 'envelat_space' );
 	}
+	envelat_apply_spaces( (array) ( $input['orphans'] ?? array() ), 0 );
 	foreach ( (array) ( $input['venues'] ?? array() ) as $row ) {
-		$venue = envelat_ensure_venue( (string) ( $row['name'] ?? '' ) );
+		$id    = absint( $row['id'] ?? 0 );
+		$known = $id && 'envelat_venue' === get_post_type( $id );
+		$name  = sanitize_text_field( $row['name'] ?? '' );
+		$venue = $known ? $id : envelat_ensure_venue( $name );
+		$rooms = $row['spaces'] ?? array();
 		if ( ! $venue ) {
+			// Sales escrites sense posar nom a la seu: es creen igualment.
+			envelat_apply_spaces( $rooms, 0 );
 			continue;
 		}
-		// Un camp buit a l'assistent no esborra el que ja hi ha a la fitxa de la seu.
-		envelat_save_venue( $venue, array_filter( (array) $row, static fn( $value ) => '' !== $value ) );
-		foreach ( preg_split( '/\R/', (string) ( $row['spaces'] ?? '' ) ) as $space ) {
-			$term = envelat_ensure_term( $space, 'envelat_space' );
-			if ( $term ) {
-				update_term_meta( $term, 'envelat_venue', $venue );
+		if ( $known && '' !== $name && html_entity_decode( get_post_field( 'post_title', $venue ), ENT_QUOTES, 'UTF-8' ) !== $name ) {
+			wp_update_post( wp_slash( array( 'ID' => $venue, 'post_title' => $name ) ) );
+		}
+		$fields = array_intersect_key( (array) $row, envelat_venue_fields() );
+		// En una seu que ja hi és, buidar un camp l'esborra; en una d'escrita pel nom, un camp buit no toca res.
+		if ( ! $known ) {
+			$fields = array_filter( $fields, static fn( $value ) => '' !== $value );
+		}
+		$old = array(
+			'address' => (string) get_post_meta( $venue, 'envelat_address', true ),
+			'lat'     => (string) get_post_meta( $venue, 'envelat_lat', true ),
+			'lon'     => (string) get_post_meta( $venue, 'envelat_lon', true ),
+		);
+		// El formulari envia sempre l'id (buit si la seu és nova): només llavors es pregunta a OpenStreetMap.
+		if ( array_key_exists( 'id', (array) $row ) ) {
+			$fields = envelat_fill_coordinates( $fields + ( $known ? array() : $old ), $old );
+		}
+		envelat_save_venue( $venue, $fields );
+		envelat_apply_spaces( $rooms, $venue );
+	}
+}
+
+/**
+ * Sales d'una seu: llista de files amb id i nom, o text amb una per línia.
+ * No escriure'n una no l'esborra.
+ */
+function envelat_apply_spaces( $rooms, int $venue ): void {
+	$rooms = is_array( $rooms ) ? $rooms : preg_split( '/\R/', (string) $rooms );
+	foreach ( $rooms as $room ) {
+		$id   = is_array( $room ) ? absint( $room['id'] ?? 0 ) : 0;
+		$name = sanitize_text_field( is_array( $room ) ? ( $room['name'] ?? '' ) : (string) $room );
+		if ( '' === $name ) {
+			continue;
+		}
+		$known = $id ? get_term( $id, 'envelat_space' ) : null;
+		if ( $known instanceof WP_Term ) {
+			if ( html_entity_decode( $known->name, ENT_QUOTES, 'UTF-8' ) !== $name ) {
+				wp_update_term( $id, 'envelat_space', wp_slash( array( 'name' => $name ) ) );
 			}
+			$term = $id;
+		} else {
+			$term = envelat_ensure_term( $name, 'envelat_space' );
+		}
+		if ( $term && $venue ) {
+			update_term_meta( $term, 'envelat_venue', $venue );
 		}
 	}
 }
@@ -194,9 +245,9 @@ function envelat_check( string $key, string $label ): void {
 	);
 }
 
-function envelat_type_row( int $i, string $name, string $color ): void {
+function envelat_type_row( int $i, string $name, string $color, string $icon = '' ): void {
 	printf(
-		'<p><label>%s <input type="text" name="envelat[types][%d][name]" value="%s"></label> <label>%s <input type="color" name="envelat[types][%d][color]" value="%s"></label></p>',
+		'<p><label>%s <input type="text" name="envelat[types][%d][name]" value="%s"></label> <label>%s <input type="color" name="envelat[types][%d][color]" value="%s"></label> ',
 		esc_html__( 'Name', 'envelat' ),
 		(int) $i,
 		esc_attr( $name ),
@@ -204,6 +255,8 @@ function envelat_type_row( int $i, string $name, string $color ): void {
 		(int) $i,
 		esc_attr( $color )
 	);
+	envelat_icon_select( "envelat[types][$i][icon]", $icon );
+	echo '</p>';
 }
 
 function envelat_setup_page(): void {
@@ -234,6 +287,9 @@ function envelat_setup_page(): void {
 			esc_attr( (string) envelat_setting( $key ) )
 		);
 	}
+	echo '<tr><th></th><td><p class="description">' . esc_html__( 'Leave latitude and longitude empty: they are calculated from the address (or the town) when saving, asking OpenStreetMap.', 'envelat' ) . ' ';
+	envelat_map_link( (string) envelat_setting( 'lat' ), (string) envelat_setting( 'lon' ), (string) envelat_setting( 'address' ) );
+	echo '</p></td></tr>';
 	printf(
 		'<tr><th scope="row"><label for="envelat-contact_email">%s</label></th><td><input type="email" class="regular-text" id="envelat-contact_email" name="envelat[contact_email]" value="%s"></td></tr>',
 		esc_html__( 'Contact email', 'envelat' ),
@@ -260,49 +316,37 @@ function envelat_setup_page(): void {
 		)
 	);
 	$i     = 0;
+	echo '<div>';
 	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-		envelat_type_row( $i++, html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ), sanitize_hex_color( get_term_meta( $term->term_id, 'envelat_color', true ) ) ?: '#555555' );
+		envelat_type_row( $i++, html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ), sanitize_hex_color( get_term_meta( $term->term_id, 'envelat_color', true ) ) ?: '#555555', (string) get_term_meta( $term->term_id, 'envelat_icon', true ) );
 	}
 	foreach ( array( '#8e3b63', '#1f5f8b', '#2f6b3a' ) as $color ) {
 		envelat_type_row( $i++, '', $color );
 	}
+	echo '</div><p><button type="button" class="button" data-envelat-add-type>' . esc_html__( 'Add a type', 'envelat' ) . '</button></p>';
 
-	echo '<h2><label for="envelat-spaces">' . esc_html__( '3. Spaces', 'envelat' ) . '</label></h2><p>' . esc_html__( 'One per line.', 'envelat' ) . '</p>';
-	$spaces = get_terms(
-		array(
-			'taxonomy'   => 'envelat_space',
-			'hide_empty' => false,
-			'fields'     => 'names',
-		)
-	);
-	echo '<textarea id="envelat-spaces" name="envelat[spaces]" rows="5" class="large-text">' . esc_textarea( is_array( $spaces ) ? html_entity_decode( implode( "\n", $spaces ), ENT_QUOTES, 'UTF-8' ) : '' ) . '</textarea>';
+	envelat_setup_venues_section();
 
-	echo '<h2>' . esc_html__( '4. Venues', 'envelat' ) . '</h2><p>' . esc_html__( 'If you have more than one address, or want to say how to get there. Their spaces go one per line. Existing venues are edited under Events > Venues.', 'envelat' ) . '</p>';
-	for ( $row = 0; $row < 2; $row++ ) {
-		echo '<fieldset style="margin-bottom:1em">';
-		envelat_field( __( 'Venue name', 'envelat' ), "envelat[venues][$row][name]", '' );
-		envelat_field( __( 'Address', 'envelat' ), "envelat[venues][$row][address]", '', 'text', 'class="regular-text"' );
-		envelat_field( __( 'How to get there', 'envelat' ), "envelat[venues][$row][directions]", '', 'text', 'class="regular-text"' );
-		printf( '<br><label>%s<br><textarea name="envelat[venues][%d][spaces]" rows="3" class="large-text"></textarea></label></fieldset>', esc_html__( 'Spaces', 'envelat' ), (int) $row );
-	}
-
-	echo '<h2>' . esc_html__( '5. Holidays and celebrations', 'envelat' ) . '</h2><p>' . esc_html__( 'Choose the calendars that matter to you.', 'envelat' ) . '</p><input type="hidden" name="envelat[calendars][]" value="">';
+	echo '<h2>' . esc_html__( '4. Holidays and celebrations', 'envelat' ) . '</h2><p>' . esc_html__( 'Choose the calendars that matter to you.', 'envelat' ) . '</p><input type="hidden" name="envelat[calendars][]" value="">';
 	foreach ( envelat_calendars() as $id => $calendar ) {
 		printf( '<p><label><input type="checkbox" name="envelat[calendars][]" value="%s"%s> %s</label></p>', esc_attr( $id ), checked( in_array( $id, (array) envelat_setting( 'calendars' ), true ), true, false ), esc_html( $calendar['label'] ) );
 	}
 	envelat_check( 'holidays_auto', __( 'Download the official public holidays. The year and the town are sent to the Catalan open data portal and, outside Catalonia or if the year is not there yet, the year and country to date.nager.at.', 'envelat' ) );
 	echo '<p>';
-	envelat_field( __( 'Country (two letters)', 'envelat' ), 'envelat[holiday_country]', (string) envelat_setting( 'holiday_country' ), 'text', 'maxlength="2" size="3"' );
-	envelat_field( __( 'Region code (Catalonia: ES-CT)', 'envelat' ), 'envelat[holiday_region]', (string) envelat_setting( 'holiday_region' ), 'text', 'size="8"' );
+	envelat_field( __( 'Country (two letters)', 'envelat' ), 'envelat[holiday_country]', (string) envelat_setting( 'holiday_country' ), 'text', 'maxlength="2" size="5" list="envelat-countries"' );
+	envelat_field( __( 'Region code (Catalonia: ES-CT)', 'envelat' ), 'envelat[holiday_region]', (string) envelat_setting( 'holiday_region' ), 'text', 'size="8" list="envelat-regions"' );
 	envelat_field( __( 'Town, as in the official list', 'envelat' ), 'envelat[holiday_town]', (string) envelat_setting( 'holiday_town' ), 'text', 'list="envelat-towns" class="regular-text"' );
 	echo '</p><datalist id="envelat-towns">';
 	foreach ( envelat_town_list() as $town ) {
 		echo '<option value="' . esc_attr( $town ) . '">';
 	}
 	echo '</datalist><p class="description">' . esc_html__( 'A venue with its own town uses it instead.', 'envelat' ) . '</p>';
-	echo '<p><label for="envelat-custom_days">' . esc_html__( 'Local holidays and your own days, one per line: 09-24 | Name (every year) or 2027-05-17 | Name (that year only)', 'envelat' ) . '</label><br><textarea id="envelat-custom_days" name="envelat[custom_days]" rows="4" class="large-text">' . esc_textarea( (string) envelat_setting( 'custom_days' ) ) . '</textarea></p>';
+	envelat_code_help();
+	$example = __( "05-01 | Labour Day\n2027-05-17 | Neighbourhood festival", 'envelat' );
+	echo '<p><label for="envelat-custom_days">' . esc_html__( 'Local holidays and your own days, one per line: 09-24 | Name (every year) or 2027-05-17 | Name (that year only)', 'envelat' ) . '</label><br><textarea id="envelat-custom_days" name="envelat[custom_days]" rows="4" class="large-text" placeholder="' . esc_attr( $example ) . '">' . esc_textarea( (string) envelat_setting( 'custom_days' ) ) . '</textarea></p>';
+	echo '<p class="description">' . esc_html__( 'Example: "05-01 | Labour Day" shows it every 1 May; "2027-05-17 | Neighbourhood festival" only in 2027.', 'envelat' ) . '</p>';
 
-	echo '<h2>' . esc_html__( '6. Optional', 'envelat' ) . '</h2>';
+	echo '<h2>' . esc_html__( '5. Optional', 'envelat' ) . '</h2>';
 	echo '<p>';
 	envelat_select( __( 'How event lists are shown by default', 'envelat' ), 'envelat[list_view]', envelat_views(), (string) envelat_setting( 'list_view' ) );
 	echo '</p><p>';
@@ -360,6 +404,14 @@ function envelat_setup_page(): void {
 	submit_button( __( 'Save', 'envelat' ) );
 	echo '</form></div>';
 }
+
+function envelat_setup_assets(): void {
+	// phpcs:ignore WordPress.Security.NonceVerification -- només decideix quin guió es carrega.
+	if ( 'envelat-settings' === sanitize_key( $_GET['page'] ?? '' ) ) {
+		wp_enqueue_script( 'envelat-setup', plugins_url( 'assets/setup.js', ENVELAT_FILE ), array(), (string) filemtime( ENVELAT_DIR . 'assets/setup.js' ), true );
+	}
+}
+add_action( 'admin_enqueue_scripts', 'envelat_setup_assets' );
 
 function envelat_setup_menu(): void {
 	add_submenu_page( 'edit.php?post_type=envelat_event', __( 'Envelat settings', 'envelat' ), __( 'Settings', 'envelat' ), 'manage_options', 'envelat-settings', 'envelat_setup_page' );
