@@ -56,6 +56,10 @@ Only if you tick "Delete all Envelat data" in the settings.
 == Changelog ==
 
 = 1.1.0 =
+* Weather source of your choice: AEMET, MET Norway, DWD, Meteocat or Open-Meteo.
+* The event sheet sits right under the title on the edit screen.
+* A dashboard box with the options of each installed module.
+* Better on small screens.
 * Venues with address, how to get there, accessibility and a map loaded on request.
 * Artists and a video for each event, loaded only on click.
 * Quarterly repetition and moving dates: weekday of the month, nearest weekday and Easter.
