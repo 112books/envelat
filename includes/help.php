@@ -35,7 +35,7 @@ function envelat_screen_help(): void {
 	$key  = isset( $_GET['page'] ) ? sanitize_key( $_GET['page'] ) : $screen->id;
 	$text = envelat_screen_texts()[ $key ] ?? '';
 	if ( $text ) {
-		echo '<div class="envelat-screen-help" style="margin:12px 20px 0 2px;padding:10px 14px;background:#fff;border-left:4px solid #2271b1;max-width:62em"><p style="margin:0">' . esc_html( $text ) . '</p></div>';
+		echo '<div class="envelat-screen-help"><p>' . esc_html( $text ) . '</p></div>';
 	}
 }
 add_action( 'all_admin_notices', 'envelat_screen_help' );

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:29+0100\n"
+"POT-Creation-Date: 2026-12-31 00:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: includes/admin-look.php:27 includes/dashboard.php:26
+msgid "Agenda"
+msgstr ""
+
+#: includes/admin-look.php:30
+msgid "Programming"
+msgstr ""
+
+#: includes/admin-look.php:33
+msgid "Reports"
+msgstr ""
+
+#: includes/admin-look.php:36 includes/dashboard.php:17 includes/setup.php:432
+msgid "Settings"
+msgstr ""
+
+#: includes/admin-look.php:61
+msgid "Envelat sections"
+msgstr ""
 
 #: includes/calendars.php:16
 msgid "Public holidays in Catalonia (check the official calendar every year)"
@@ -227,14 +247,6 @@ msgstr ""
 
 #: includes/dashboard.php:16 includes/ics.php:159 includes/ics.php:164
 msgid "Calendars"
-msgstr ""
-
-#: includes/dashboard.php:17 includes/setup.php:432
-msgid "Settings"
-msgstr ""
-
-#: includes/dashboard.php:26
-msgid "Agenda"
 msgstr ""
 
 #: includes/dashboard.php:27

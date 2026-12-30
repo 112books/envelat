@@ -1,0 +1,63 @@
+/* Envelat admin: the same look as the reports dashboard. Only on our screens (body.envelat-admin). */
+body.envelat-admin{--ink:#111110;--ink2:#52514c;--line:#e3e2dd;--bg:#faf8f5;--accent:#ff7a00;--s1:#c24e00;background:var(--bg);color:var(--ink)}
+body.envelat-admin #wpcontent{padding-left:0}
+body.envelat-admin #wpbody-content{padding:0 24px 60px}
+.envelat-head{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:.8rem 24px;margin-bottom:6px}
+.envelat-brand{display:flex;gap:.5rem;align-items:center;font-size:1.2rem;font-weight:700}
+.envelat-brand img{filter:brightness(0)}
+.envelat-head nav{display:flex;flex-wrap:wrap;gap:1.3rem}
+.envelat-head nav a{color:var(--ink);text-decoration:none;font-size:14px;padding-bottom:3px;border-bottom:3px solid transparent}
+.envelat-head nav a:hover{border-color:var(--line)}
+.envelat-head nav a[aria-current]{border-color:var(--accent);font-weight:600}
+body.envelat-admin .wrap{margin:14px 0 0}
+body.envelat-admin .wrap h1,body.envelat-admin .wrap h1.wp-heading-inline{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;line-height:1.2;color:var(--ink);padding-bottom:.3rem}
+body.envelat-admin .wrap h2{font-size:1.2rem;color:var(--ink);margin:1.8rem 0 .7rem}
+body.envelat-admin a{color:var(--s1)}
+body.envelat-admin a:hover,body.envelat-admin a:active{color:var(--ink)}
+body.envelat-admin #wpbody-content :focus-visible,.envelat-head a:focus-visible{outline:2px solid var(--s1);outline-offset:2px;box-shadow:none}
+body.envelat-admin #wpbody-content .button,body.envelat-admin #wpbody-content .page-title-action{border:1px solid #8c8c85;background:#fff;color:var(--ink);border-radius:6px;padding-left:14px;padding-right:14px}
+body.envelat-admin #wpbody-content .button:hover,body.envelat-admin #wpbody-content .page-title-action:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+body.envelat-admin #wpbody-content .button-primary,body.envelat-admin #wpbody-content .page-title-action{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+body.envelat-admin #wpbody-content .button-primary:hover,body.envelat-admin #wpbody-content .page-title-action:hover{background:var(--s1);border-color:var(--s1);color:#fff}
+body.envelat-admin #wpbody-content .button:disabled{opacity:.5}
+body.envelat-admin #wpbody-content input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=color]):not([type=file]),
+body.envelat-admin #wpbody-content select,body.envelat-admin #wpbody-content textarea{border:1px solid #c6c5be;border-radius:6px;box-shadow:none}
+body.envelat-admin #wpbody-content input[type=checkbox]:checked{border-color:var(--ink);background:var(--ink)}
+body.envelat-admin #wpbody-content input[type=checkbox]:checked::before{filter:brightness(0) invert(1)}
+body.envelat-admin #wpbody-content input[type=radio]:checked::before{background:var(--ink)}
+body.envelat-admin .wp-list-table,body.envelat-admin .wrap table.widefat{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+body.envelat-admin .widefat thead th,body.envelat-admin .widefat thead td{border-bottom:1px solid var(--line);font-weight:700;padding-top:12px;padding-bottom:12px}
+body.envelat-admin .widefat tfoot th,body.envelat-admin .widefat tfoot td{border-top:1px solid var(--line)}
+body.envelat-admin .widefat tbody td,body.envelat-admin .widefat tbody th{padding-top:12px;padding-bottom:12px}
+body.envelat-admin .striped>tbody>:nth-child(odd),body.envelat-admin .alternate{background:#fcfbf9}
+body.envelat-admin .widefat tbody tr:hover{background:#fff6ee}
+body.envelat-admin .wrap .form-table{background:#fff;border:1px solid var(--line);border-radius:8px;border-collapse:separate;border-spacing:0;margin-top:.6rem}
+body.envelat-admin .wrap .form-table th{padding:16px 16px 16px 20px;color:var(--ink)}
+body.envelat-admin .wrap .form-table td{padding:13px 20px 13px 10px}
+body.envelat-admin .wrap .envelat-settings-panel .form-table{border:0;border-radius:0}
+body.envelat-admin .wrap .envelat-settings-panel .form-table th{padding-left:0}
+body.envelat-admin .envelat-settings-panel{border-color:var(--line);border-top:4px solid var(--accent)}
+body.envelat-admin .postbox,body.envelat-admin .card,body.envelat-admin .form-wrap form{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+body.envelat-admin .form-wrap form{padding:4px 18px}
+body.envelat-admin .postbox-header{border-color:var(--line)}
+body.envelat-admin .subsubsub{display:flex;flex-wrap:wrap;gap:6px;float:none;margin:6px 0 10px;color:transparent}
+body.envelat-admin .subsubsub a{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 14px;color:var(--ink);font-size:13px}
+body.envelat-admin .subsubsub a.current{background:var(--ink);border-color:var(--ink);color:#fff}
+body.envelat-admin .subsubsub a.current .count{color:#e3e2dd}
+body.envelat-admin .nav-tab-wrapper{border-bottom:1px solid var(--line)}
+body.envelat-admin .nav-tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--ink)}
+body.envelat-admin .nav-tab-active{border-bottom-color:var(--accent);font-weight:700}
+body.envelat-admin .notice{border-radius:6px;border-top-color:var(--line);border-right-color:var(--line);border-bottom-color:var(--line)}
+@media(max-width:782px){body.envelat-admin #wpbody-content{padding:0 12px 60px}.envelat-head{padding:.7rem 12px}body.envelat-admin .wp-list-table,body.envelat-admin .wrap table.widefat{overflow:visible}}
+/* The line that says what a screen is for. */
+body.envelat-admin .envelat-screen-help{display:flex;gap:.7rem;align-items:flex-start;margin:14px 0 0;padding:.7rem 1rem;background:#fff;border:1px solid var(--line);border-radius:8px;max-width:none}
+body.envelat-admin .envelat-screen-help::before{content:"i";flex:none;display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ink);color:#fff;font:italic 700 .9rem Georgia,serif}
+body.envelat-admin .envelat-screen-help p{margin:0;color:var(--ink2);line-height:1.6}
+/* States, leads and empty screens. */
+body.envelat-admin .envmem-lead{font-size:1.05rem;font-weight:600;margin:1rem 0 .7rem}
+body.envelat-admin .envmem-state{display:inline-block;border-radius:20px;padding:2px 11px;margin-right:.6rem;font-size:12px;font-weight:600;background:#e3f1e3;color:#1c5b22}
+body.envelat-admin .envmem-state.is-missing{background:#fff0d9;color:#8a4b00}
+body.envelat-admin .envmem-state.is-review{background:#fbe3e3;color:#8f1d1d}
+body.envelat-admin .envmem-empty,body.envelat-admin .envelat-empty{background:#fff;border:1px dashed #c6c5be;border-radius:8px;padding:1.6rem 1.8rem;margin-top:1rem;max-width:46em}
+body.envelat-admin .envmem-empty h2,body.envelat-admin .envelat-empty h2{margin:0 0 .5rem}
+body.envelat-admin .envelat-empty p,body.envelat-admin .envmem-empty p{margin:.3rem 0 0;color:var(--ink2);font-size:14px}
