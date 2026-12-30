@@ -1,7 +1,7 @@
 /* Envelat admin: the same look as the reports dashboard. Only on our screens (body.envelat-admin). */
 body.envelat-admin{--ink:#111110;--ink2:#52514c;--line:#e3e2dd;--bg:#faf8f5;--accent:#ff7a00;--s1:#c24e00;background:var(--bg);color:var(--ink)}
 body.envelat-admin #wpcontent{padding-left:0}
-body.envelat-admin #wpbody-content{padding:0 24px 60px}
+body.envelat-admin #wpbody-content{padding:0 24px 60px;box-sizing:border-box}
 .envelat-head{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:.8rem 24px;margin-bottom:6px}
 .envelat-brand{display:flex;gap:.5rem;align-items:center;font-size:1.2rem;font-weight:700}
 .envelat-brand img{filter:brightness(0)}
@@ -61,3 +61,19 @@ body.envelat-admin .envmem-state.is-review{background:#fbe3e3;color:#8f1d1d}
 body.envelat-admin .envmem-empty,body.envelat-admin .envelat-empty{background:#fff;border:1px dashed #c6c5be;border-radius:8px;padding:1.6rem 1.8rem;margin-top:1rem;max-width:46em}
 body.envelat-admin .envmem-empty h2,body.envelat-admin .envelat-empty h2{margin:0 0 .5rem}
 body.envelat-admin .envelat-empty p,body.envelat-admin .envmem-empty p{margin:.3rem 0 0;color:var(--ink2);font-size:14px}
+/* Choosing the promotion material to ask for. */
+.envelat-picker{border:1px solid var(--line);border-radius:8px;padding:.2rem 1rem;margin:.4rem 0 1rem;background:#fff}
+.envelat-picker summary{cursor:pointer;font-weight:700;padding:.6rem 0}
+.envelat-pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:1rem}
+.envelat-picker fieldset{border:1px solid var(--line);border-radius:8px;padding:.3rem .8rem .7rem;margin:0;min-width:0}
+.envelat-picker legend{font-weight:700;padding:0 .3rem}
+.envelat-pieces label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0}
+.envelat-pieces label input{margin-top:.15rem}
+.envelat-pieces small{display:block;color:var(--ink2);font-size:12px}
+.envelat-pieces abbr{color:var(--accent);text-decoration:none}
+.envelat-own{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1rem!important}
+.envelat-own label{display:flex;flex-direction:column;gap:.2rem;font-size:12px}
+.envelat-own input[type=number]{width:7rem}
+.envelat-request{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.2rem 1rem;margin:1rem 0}
+.envelat-asked{font-weight:600;color:#1c5b22}
+@media(max-width:782px){.envelat-pieces fieldset{min-width:0}.envelat-own label,.envelat-own input[type=text]{width:100%}#envelat-promotion table.widefat,#envelat-promotion table.widefat :is(tbody,tr,td){display:block;width:auto!important}#envelat-promotion table.widefat thead{display:none}#envelat-promotion .widefat td input:not([type=checkbox]){width:100%}.envelat-request :is(input[type=email],textarea){width:100%;max-width:100%}}
