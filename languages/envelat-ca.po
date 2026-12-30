@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Envelat 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:58+0100\n"
+"POT-Creation-Date: 2026-12-31 00:04+0100\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1120,6 +1120,10 @@ msgid "Everything here is optional and can be changed later."
 msgstr "Tot és opcional i es pot canviar després."
 
 #: includes/setup.php:282
+msgid "Organisation"
+msgstr "Entitat"
+
+#: includes/setup.php:282
 msgid "1. Your organisation"
 msgstr "1. La vostra entitat"
 
@@ -1168,12 +1172,20 @@ msgid "One per line."
 msgstr "Un per línia."
 
 #: includes/setup.php:325
+msgid "Types and venues"
+msgstr "Tipus i seus"
+
+#: includes/setup.php:325
 msgid "2. Event types"
 msgstr "2. Tipus d'esdeveniment"
 
 #: includes/setup.php:340
 msgid "Add a type"
 msgstr "Afegeix un tipus"
+
+#: includes/setup.php:344
+msgid "Holidays"
+msgstr "Festius"
 
 #: includes/setup.php:344
 msgid "4. Holidays and celebrations"
@@ -1232,6 +1244,10 @@ msgid ""
 msgstr ""
 "Exemple: «05-01 | Dia del Treball» surt cada 1 de maig; «2027-05-17 | Festa "
 "del barri», només el 2027."
+
+#: includes/setup.php:363
+msgid "Website and agenda"
+msgstr "Web i agenda"
 
 #: includes/setup.php:363
 msgid "5. Optional"

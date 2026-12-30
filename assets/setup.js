@@ -1,4 +1,4 @@
-/* Ajustos: afegir seus i sales, i veure la icona triada. */
+/* Ajustos: pestanyes, afegir seus i sales, i veure la icona triada. */
 (function () {
 	function renumber(node, pattern, value) {
 		node.querySelectorAll('[name]').forEach(function (f) { f.name = f.name.replace(pattern, value); });
@@ -52,4 +52,54 @@
 			preview.appendChild(img);
 		}
 	});
+})();
+
+/* Els apartats, en pestanyes. És un sol formulari: el botó Desa ho guarda tot, es vegi la pestanya que es vegi.
+   Cada <h2 data-tab> obre (o continua) la pestanya amb aquell nom; sense JavaScript es veu tot seguit. */
+(function () {
+	var first = document.querySelector('form h2[data-tab]');
+	if (!first) { return; }
+	var form = first.closest('form');
+	var nav = document.createElement('nav');
+	nav.className = 'nav-tab-wrapper';
+	nav.style.margin = '1em 0';
+	var panels = [], names = {}, current = null, node = first;
+	form.insertBefore(nav, first);
+	while (node && !(node.classList && node.classList.contains('submit'))) {
+		var next = node.nextSibling;
+		var name = node.nodeType === 1 && node.tagName === 'H2' ? node.getAttribute('data-tab') : null;
+		if (name) {
+			if (!(name in names)) {
+				var panel = document.createElement('div');
+				form.insertBefore(panel, node);
+				names[name] = panels.push({ name: name, panel: panel }) - 1;
+			}
+			current = panels[names[name]].panel;
+		}
+		current.appendChild(node);
+		node = next;
+	}
+	function show(i) {
+		panels.forEach(function (p, j) {
+			p.panel.hidden = i !== j;
+			p.tab.classList.toggle('nav-tab-active', i === j);
+			p.tab.setAttribute('aria-current', i === j ? 'true' : 'false');
+		});
+		try { window.sessionStorage.setItem('envelat_tab', String(i)); } catch (e) { /* sense emmagatzematge */ }
+	}
+	panels.forEach(function (p, i) {
+		p.tab = document.createElement('button');
+		p.tab.type = 'button';
+		p.tab.className = 'nav-tab';
+		p.tab.textContent = p.name;
+		p.tab.addEventListener('click', function () { show(i); });
+		nav.appendChild(p.tab);
+	});
+	var saved = 0;
+	try { saved = Number(window.sessionStorage.getItem('envelat_tab')) || 0; } catch (e) { /* la primera */ }
+	show(panels[saved] ? saved : 0);
+	// Un camp incorrecte en una pestanya amagada impediria desar sense dir res: s'hi va.
+	form.addEventListener('invalid', function (e) {
+		panels.forEach(function (p, i) { if (p.panel.contains(e.target)) { show(i); } });
+	}, true);
 })();

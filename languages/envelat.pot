@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 21:58+0100\n"
+"POT-Creation-Date: 2026-12-31 00:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1079,6 +1079,10 @@ msgid "Everything here is optional and can be changed later."
 msgstr ""
 
 #: includes/setup.php:282
+msgid "Organisation"
+msgstr ""
+
+#: includes/setup.php:282
 msgid "1. Your organisation"
 msgstr ""
 
@@ -1123,11 +1127,19 @@ msgid "One per line."
 msgstr ""
 
 #: includes/setup.php:325
+msgid "Types and venues"
+msgstr ""
+
+#: includes/setup.php:325
 msgid "2. Event types"
 msgstr ""
 
 #: includes/setup.php:340
 msgid "Add a type"
+msgstr ""
+
+#: includes/setup.php:344
+msgid "Holidays"
 msgstr ""
 
 #: includes/setup.php:344
@@ -1177,6 +1189,10 @@ msgstr ""
 msgid ""
 "Example: \"05-01 | Labour Day\" shows it every 1 May; \"2027-05-17 | "
 "Neighbourhood festival\" only in 2027."
+msgstr ""
+
+#: includes/setup.php:363
+msgid "Website and agenda"
 msgstr ""
 
 #: includes/setup.php:363
