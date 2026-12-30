@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:04+0100\n"
+"POT-Creation-Date: 2026-12-31 00:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -229,7 +229,7 @@ msgstr ""
 msgid "Calendars"
 msgstr ""
 
-#: includes/dashboard.php:17 includes/setup.php:431
+#: includes/dashboard.php:17 includes/setup.php:432
 msgid "Settings"
 msgstr ""
 
@@ -1066,7 +1066,7 @@ msgid ""
 "codes and regions:"
 msgstr ""
 
-#: includes/setup.php:273 includes/setup.php:431
+#: includes/setup.php:273 includes/setup.php:432
 msgid "Envelat settings"
 msgstr ""
 
@@ -1076,6 +1076,10 @@ msgstr ""
 
 #: includes/setup.php:278
 msgid "Everything here is optional and can be changed later."
+msgstr ""
+
+#: includes/setup.php:282
+msgid "Name, address and contact"
 msgstr ""
 
 #: includes/setup.php:282
@@ -1127,6 +1131,10 @@ msgid "One per line."
 msgstr ""
 
 #: includes/setup.php:325
+msgid "Kinds of event, venues and rooms"
+msgstr ""
+
+#: includes/setup.php:325
 msgid "Types and venues"
 msgstr ""
 
@@ -1136,6 +1144,10 @@ msgstr ""
 
 #: includes/setup.php:340
 msgid "Add a type"
+msgstr ""
+
+#: includes/setup.php:344
+msgid "Public holidays and your own days"
 msgstr ""
 
 #: includes/setup.php:344
@@ -1189,6 +1201,10 @@ msgstr ""
 msgid ""
 "Example: \"05-01 | Labour Day\" shows it every 1 May; \"2027-05-17 | "
 "Neighbourhood festival\" only in 2027."
+msgstr ""
+
+#: includes/setup.php:363
+msgid "Look, notices, weather and required fields"
 msgstr ""
 
 #: includes/setup.php:363

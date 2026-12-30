@@ -54,35 +54,39 @@
 	});
 })();
 
-/* Els apartats, en pestanyes. És un sol formulari: el botó Desa ho guarda tot, es vegi la pestanya que es vegi.
-   Cada <h2 data-tab> obre (o continua) la pestanya amb aquell nom; sense JavaScript es veu tot seguit. */
+/* Els apartats, en un menú lateral. És un sol formulari: «Desa» ho guarda tot, es vegi l'apartat que es vegi.
+   Cada <h2 data-tab> obre (o continua) l'apartat amb aquell nom; sense JavaScript es veu tot seguit. */
 (function () {
 	var first = document.querySelector('form h2[data-tab]');
 	if (!first) { return; }
 	var form = first.closest('form');
-	var nav = document.createElement('nav');
-	nav.className = 'nav-tab-wrapper';
-	nav.style.margin = '1em 0';
+	var shell = document.createElement('div'), nav = document.createElement('nav'), body = document.createElement('div');
+	shell.className = 'envelat-settings';
+	nav.className = 'envelat-settings-nav';
+	body.className = 'envelat-settings-body';
 	var panels = [], names = {}, current = null, node = first;
-	form.insertBefore(nav, first);
+	form.insertBefore(shell, first);
+	shell.appendChild(nav);
+	shell.appendChild(body);
 	while (node && !(node.classList && node.classList.contains('submit'))) {
-		var next = node.nextSibling;
+		var next = node === first ? shell.nextSibling : node.nextSibling;
 		var name = node.nodeType === 1 && node.tagName === 'H2' ? node.getAttribute('data-tab') : null;
 		if (name) {
 			if (!(name in names)) {
-				var panel = document.createElement('div');
-				form.insertBefore(panel, node);
-				names[name] = panels.push({ name: name, panel: panel }) - 1;
+				var panel = document.createElement('section');
+				panel.className = 'envelat-settings-panel';
+				body.appendChild(panel);
+				names[name] = panels.push({ name: name, panel: panel, icon: node.getAttribute('data-icon') || 'admin-generic', desc: node.getAttribute('data-desc') || '' }) - 1;
 			}
 			current = panels[names[name]].panel;
 		}
 		current.appendChild(node);
 		node = next;
 	}
+	if (node) { node.classList.add('envelat-settings-save'); }
 	function show(i) {
 		panels.forEach(function (p, j) {
 			p.panel.hidden = i !== j;
-			p.tab.classList.toggle('nav-tab-active', i === j);
 			p.tab.setAttribute('aria-current', i === j ? 'true' : 'false');
 		});
 		try { window.sessionStorage.setItem('envelat_tab', String(i)); } catch (e) { /* sense emmagatzematge */ }
@@ -90,15 +94,25 @@
 	panels.forEach(function (p, i) {
 		p.tab = document.createElement('button');
 		p.tab.type = 'button';
-		p.tab.className = 'nav-tab';
-		p.tab.textContent = p.name;
-		p.tab.addEventListener('click', function () { show(i); });
+		var icon = document.createElement('span'), text = document.createElement('span'), title = document.createElement('strong'), desc = document.createElement('small');
+		icon.className = 'dashicons dashicons-' + p.icon;
+		icon.setAttribute('aria-hidden', 'true');
+		title.textContent = p.name;
+		desc.textContent = p.desc;
+		text.appendChild(title);
+		text.appendChild(desc);
+		p.tab.appendChild(icon);
+		p.tab.appendChild(text);
+		p.tab.addEventListener('click', function () {
+			show(i);
+			if (shell.getBoundingClientRect().top < 0) { shell.scrollIntoView(); }
+		});
 		nav.appendChild(p.tab);
 	});
 	var saved = 0;
-	try { saved = Number(window.sessionStorage.getItem('envelat_tab')) || 0; } catch (e) { /* la primera */ }
+	try { saved = Number(window.sessionStorage.getItem('envelat_tab')) || 0; } catch (e) { /* el primer */ }
 	show(panels[saved] ? saved : 0);
-	// Un camp incorrecte en una pestanya amagada impediria desar sense dir res: s'hi va.
+	// Un camp incorrecte en un apartat amagat impediria desar sense dir res: s'hi va.
 	form.addEventListener('invalid', function (e) {
 		panels.forEach(function (p, i) { if (p.panel.contains(e.target)) { show(i); } });
 	}, true);

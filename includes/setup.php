@@ -279,7 +279,7 @@ function envelat_setup_page(): void {
 	echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="envelat_setup">';
 	wp_nonce_field( 'envelat_setup' );
 
-	echo '<h2 data-tab="' . esc_attr__( 'Organisation', 'envelat' ) . '">' . esc_html__( '1. Your organisation', 'envelat' ) . '</h2><table class="form-table" role="presentation">';
+	echo '<h2 data-icon="admin-home" data-desc="' . esc_attr__( 'Name, address and contact', 'envelat' ) . '" data-tab="' . esc_attr__( 'Organisation', 'envelat' ) . '">' . esc_html__( '1. Your organisation', 'envelat' ) . '</h2><table class="form-table" role="presentation">';
 	$fields = array(
 		'org_name' => __( 'Name', 'envelat' ),
 		'slogan'   => __( 'Slogan', 'envelat' ),
@@ -322,7 +322,7 @@ function envelat_setup_page(): void {
 	);
 	echo '</table>';
 
-	echo '<h2 data-tab="' . esc_attr__( 'Types and venues', 'envelat' ) . '">' . esc_html__( '2. Event types', 'envelat' ) . '</h2>';
+	echo '<h2 data-icon="location" data-desc="' . esc_attr__( 'Kinds of event, venues and rooms', 'envelat' ) . '" data-tab="' . esc_attr__( 'Types and venues', 'envelat' ) . '">' . esc_html__( '2. Event types', 'envelat' ) . '</h2>';
 	$terms = get_terms(
 		array(
 			'taxonomy'   => 'envelat_type',
@@ -341,7 +341,7 @@ function envelat_setup_page(): void {
 
 	envelat_setup_venues_section();
 
-	echo '<h2 data-tab="' . esc_attr__( 'Holidays', 'envelat' ) . '">' . esc_html__( '4. Holidays and celebrations', 'envelat' ) . '</h2><p>' . esc_html__( 'Choose the calendars that matter to you.', 'envelat' ) . '</p><input type="hidden" name="envelat[calendars][]" value="">';
+	echo '<h2 data-icon="calendar-alt" data-desc="' . esc_attr__( 'Public holidays and your own days', 'envelat' ) . '" data-tab="' . esc_attr__( 'Holidays', 'envelat' ) . '">' . esc_html__( '4. Holidays and celebrations', 'envelat' ) . '</h2><p>' . esc_html__( 'Choose the calendars that matter to you.', 'envelat' ) . '</p><input type="hidden" name="envelat[calendars][]" value="">';
 	foreach ( envelat_calendars() as $id => $calendar ) {
 		printf( '<p><label><input type="checkbox" name="envelat[calendars][]" value="%s"%s> %s</label></p>', esc_attr( $id ), checked( in_array( $id, (array) envelat_setting( 'calendars' ), true ), true, false ), esc_html( $calendar['label'] ) );
 	}
@@ -360,7 +360,7 @@ function envelat_setup_page(): void {
 	echo '<p><label for="envelat-custom_days">' . esc_html__( 'Local holidays and your own days, one per line: 09-24 | Name (every year) or 2027-05-17 | Name (that year only)', 'envelat' ) . '</label><br><textarea id="envelat-custom_days" name="envelat[custom_days]" rows="4" class="large-text" placeholder="' . esc_attr( $example ) . '">' . esc_textarea( (string) envelat_setting( 'custom_days' ) ) . '</textarea></p>';
 	echo '<p class="description">' . esc_html__( 'Example: "05-01 | Labour Day" shows it every 1 May; "2027-05-17 | Neighbourhood festival" only in 2027.', 'envelat' ) . '</p>';
 
-	echo '<h2 data-tab="' . esc_attr__( 'Website and agenda', 'envelat' ) . '">' . esc_html__( '5. Optional', 'envelat' ) . '</h2>';
+	echo '<h2 data-icon="admin-appearance" data-desc="' . esc_attr__( 'Look, notices, weather and required fields', 'envelat' ) . '" data-tab="' . esc_attr__( 'Website and agenda', 'envelat' ) . '">' . esc_html__( '5. Optional', 'envelat' ) . '</h2>';
 	echo '<p>';
 	envelat_select( __( 'How event lists are shown by default', 'envelat' ), 'envelat[list_view]', envelat_views(), (string) envelat_setting( 'list_view' ) );
 	echo '</p><p>';
@@ -422,6 +422,7 @@ function envelat_setup_page(): void {
 function envelat_setup_assets(): void {
 	// phpcs:ignore WordPress.Security.NonceVerification -- només decideix quin guió es carrega.
 	if ( 'envelat-settings' === sanitize_key( $_GET['page'] ?? '' ) ) {
+		wp_enqueue_style( 'envelat-setup', plugins_url( 'assets/setup.css', ENVELAT_FILE ), array( 'dashicons' ), (string) filemtime( ENVELAT_DIR . 'assets/setup.css' ) );
 		wp_enqueue_script( 'envelat-setup', plugins_url( 'assets/setup.js', ENVELAT_FILE ), array(), (string) filemtime( ENVELAT_DIR . 'assets/setup.js' ), true );
 	}
 }
