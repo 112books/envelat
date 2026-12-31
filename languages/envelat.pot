@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: envelat\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 00:42+0100\n"
+"POT-Creation-Date: 2026-12-31 09:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,24 +17,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: includes/admin-look.php:27 includes/dashboard.php:26
+#: includes/admin-look.php:34 includes/dashboard.php:26
 msgid "Agenda"
 msgstr ""
 
-#: includes/admin-look.php:30
+#: includes/admin-look.php:37
 msgid "Programming"
 msgstr ""
 
-#: includes/admin-look.php:33
+#: includes/admin-look.php:43 includes/admin-look.php:44
 msgid "Reports"
 msgstr ""
 
-#: includes/admin-look.php:36 includes/dashboard.php:17 includes/setup.php:432
+#: includes/admin-look.php:47 includes/dashboard.php:17 includes/setup.php:432
 msgid "Settings"
 msgstr ""
 
-#: includes/admin-look.php:61
+#: includes/admin-look.php:71
 msgid "Envelat sections"
+msgstr ""
+
+#: includes/admin-look.php:79
+msgid "Envelat website, by LinuxBCN"
 msgstr ""
 
 #: includes/calendars.php:16

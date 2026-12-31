@@ -14,7 +14,12 @@ function envelat_admin_is_ours(): bool {
 	return str_starts_with( (string) $screen->post_type, 'envelat_' ) || (bool) preg_match( '/envelat|envmem/', $screen->id );
 }
 
-/** The parts the current person can open: label, address and whether we are in it. */
+/** The site of the organisation's language: Catalan or, for everyone else, English. */
+function envelat_admin_lang(): string {
+	return str_starts_with( get_user_locale(), 'ca' ) ? 'ca' : 'en';
+}
+
+/** The parts the current person can open: label, address, whether we are in it, tag and whether it leaves the site. */
 function envelat_admin_nav(): array {
 	$screen  = get_current_screen();
 	$id      = $screen->id . ' ' . $screen->post_type;
@@ -31,8 +36,12 @@ function envelat_admin_nav(): array {
 	if ( defined( 'ENVELAT_DOSSIER_CAP' ) && current_user_can( ENVELAT_DOSSIER_CAP ) ) {
 		$nav[] = array( __( 'Programming', 'envelat' ), admin_url( 'admin.php?page=envelat-calendar' ), $manage );
 	}
-	if ( defined( 'ENVMEM_CAP' ) && current_user_can( ENVMEM_CAP ) ) {
-		$nav[] = array( __( 'Reports', 'envelat' ), admin_url( 'admin.php?page=envmem-dashboard' ), $reports );
+	// Reports is the paid add-on: always offered. Without it installed, the button leads to the order page.
+	$installed = defined( 'ENVMEM_CAP' );
+	if ( current_user_can( $installed ? ENVMEM_CAP : 'edit_others_posts' ) ) {
+		$nav[] = $installed
+			? array( __( 'Reports', 'envelat' ), admin_url( 'admin.php?page=envmem-dashboard' ), $reports, 'vPRO' )
+			: array( __( 'Reports', 'envelat' ), 'https://linuxbcn.com/' . envelat_admin_lang() . '/comanda-envelat/', false, 'vPRO', true );
 	}
 	if ( current_user_can( 'manage_options' ) ) {
 		$nav[] = array( __( 'Settings', 'envelat' ), admin_url( $event . '&page=envelat-settings' ), $setup );
@@ -54,16 +63,19 @@ add_action(
 	}
 );
 
-add_action(
-	'in_admin_header',
-	static function (): void {
-		if ( ! envelat_admin_is_ours() || get_current_screen()->is_block_editor() ) {
-			return;
-		}
-		echo '<div class="envelat-head"><span class="envelat-brand"><img src="' . esc_url( plugins_url( 'assets/menu-icon.svg', ENVELAT_DIR . 'envelat.php' ) ) . '" alt="" width="22" height="22">Envelat</span><nav aria-label="' . esc_attr__( 'Envelat sections', 'envelat' ) . '">';
-		foreach ( envelat_admin_nav() as list( $label, $url, $here ) ) {
-			echo '<a href="' . esc_url( $url ) . '"' . ( $here ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
-		}
-		echo '</nav></div>';
+/** The bar at the top of every Envelat screen. */
+function envelat_admin_header(): void {
+	if ( ! envelat_admin_is_ours() || get_current_screen()->is_block_editor() ) {
+		return;
 	}
-);
+	echo '<div class="envelat-head"><span class="envelat-brand"><img src="' . esc_url( plugins_url( 'assets/menu-icon.svg', ENVELAT_DIR . 'envelat.php' ) ) . '" alt="" width="22" height="22">Envelat</span><nav aria-label="' . esc_attr__( 'Envelat sections', 'envelat' ) . '">';
+	foreach ( envelat_admin_nav() as $item ) {
+		list( $label, $url, $here ) = $item;
+		$tag  = $item[3] ?? '';
+		$away = ! empty( $item[4] );
+		echo '<a href="' . esc_url( $url ) . '"' . ( $away ? ' target="_blank" rel="noopener"' : '' ) . ( $here ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . ( $tag ? ' <span class="envelat-tag">' . esc_html( $tag ) . '</span>' : '' ) . '</a>';
+	}
+	$site = 'https://envelat.linuxbcn.com/' . ( 'ca' === envelat_admin_lang() ? '' : 'en/' );
+	echo '</nav><a class="envelat-lbcn" href="' . esc_url( $site ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Envelat website, by LinuxBCN', 'envelat' ) . '">Linux<span>BCN</span></a></div>';
+}
+add_action( 'in_admin_header', 'envelat_admin_header' );

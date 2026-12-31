@@ -5,10 +5,13 @@ body.envelat-admin #wpbody-content{padding:0 24px 60px;box-sizing:border-box}
 .envelat-head{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:.8rem 24px;margin-bottom:6px}
 .envelat-brand{display:flex;gap:.5rem;align-items:center;font-size:1.2rem;font-weight:700}
 .envelat-brand img{filter:brightness(0)}
-.envelat-head nav{display:flex;flex-wrap:wrap;gap:1.3rem}
-.envelat-head nav a{color:var(--ink);text-decoration:none;font-size:14px;padding-bottom:3px;border-bottom:3px solid transparent}
-.envelat-head nav a:hover{border-color:var(--line)}
-.envelat-head nav a[aria-current]{border-color:var(--accent);font-weight:600}
+.envelat-head nav{display:flex;flex-wrap:wrap;gap:.5rem}
+body.envelat-admin .envelat-head nav a{display:inline-flex;gap:.45rem;align-items:center;color:var(--ink);text-decoration:none;font-size:14px;border:1px solid #c6c5be;border-radius:6px;padding:.3rem .9rem;background:#fff}
+body.envelat-admin .envelat-head nav a:hover{border-color:var(--ink);color:var(--ink)}
+body.envelat-admin .envelat-head nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.envelat-tag{background:var(--accent);color:#111110;font-size:10px;font-weight:800;line-height:1;border-radius:3px;padding:3px 5px}
+body.envelat-admin .envelat-head .envelat-lbcn{margin-left:auto;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.envelat-lbcn span{color:var(--s1)}
 body.envelat-admin .wrap{margin:14px 0 0}
 body.envelat-admin .wrap h1,body.envelat-admin .wrap h1.wp-heading-inline{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:700;line-height:1.2;color:var(--ink);padding-bottom:.3rem}
 body.envelat-admin .wrap h2{font-size:1.2rem;color:var(--ink);margin:1.8rem 0 .7rem}
