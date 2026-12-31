@@ -23,7 +23,9 @@ function envelat_admin_nav(): array {
 	$setup   = str_contains( $id, 'envelat-settings' );
 	$manage  = ! $reports && ! $setup && (bool) preg_match( '/envelat_(dossier|document|service|person|consent)|envelat-(calendar\b|occupancy|promotion|team|tasks)/', $screen->id . ' ' );
 	$nav     = array();
-	if ( current_user_can( 'edit_posts' ) ) {
+	// Un web amb calendari propi pot amagar el menú de l'agenda: llavors tampoc surt aquí.
+	$agenda = in_array( $event, array_column( (array) ( $GLOBALS['menu'] ?? array() ), 2 ), true );
+	if ( $agenda && current_user_can( 'edit_posts' ) ) {
 		$nav[] = array( __( 'Agenda', 'envelat' ), admin_url( $event ), ! $reports && ! $setup && ! $manage );
 	}
 	if ( defined( 'ENVELAT_DOSSIER_CAP' ) && current_user_can( ENVELAT_DOSSIER_CAP ) ) {
