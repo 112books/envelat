@@ -80,3 +80,6 @@ body.envelat-admin .envelat-empty p,body.envelat-admin .envmem-empty p{margin:.3
 .envelat-request{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:.2rem 1rem;margin:1rem 0}
 .envelat-asked{font-weight:600;color:#1c5b22}
 @media(max-width:782px){.envelat-pieces fieldset{min-width:0}.envelat-own label,.envelat-own input[type=text]{width:100%}#envelat-promotion table.widefat,#envelat-promotion table.widefat :is(tbody,tr,td){display:block;width:auto!important}#envelat-promotion table.widefat thead{display:none}#envelat-promotion .widefat td input:not([type=checkbox]){width:100%}.envelat-request :is(input[type=email],textarea){width:100%;max-width:100%}}
+/* Editable rows of an organisation sheet. */
+body.envelat-admin #wpbody-content .envelat-rows td input:not([type=checkbox]),body.envelat-admin #wpbody-content .envelat-rows td select{width:100%}
+@media(max-width:782px){body.envelat-admin .envelat-rows,body.envelat-admin .envelat-rows :is(tbody,tr,td){display:block;width:auto!important}body.envelat-admin .envelat-rows thead{display:none}body.envelat-admin .envelat-rows td::before{content:attr(data-label);display:block;font-size:12px;color:var(--ink2)}}
