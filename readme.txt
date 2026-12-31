@@ -4,7 +4,7 @@ Tags: events, calendar, agenda, venue, ical
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,9 @@ Videos: if an event has a YouTube or Vimeo address, the player is loaded from yo
 Only if you tick "Delete all Envelat data" in the settings.
 
 == Changelog ==
+
+= 1.2.1 =
+* Agenda, Programming and Reports sit together in the menu.
 
 = 1.2.0 =
 * One look for every Envelat screen in the admin, with a header to move between parts.

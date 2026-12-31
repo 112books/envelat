@@ -29,9 +29,11 @@ function envelat_admin_nav(): array {
 	$manage  = ! $reports && ! $setup && (bool) preg_match( '/envelat_(dossier|document|service|person|consent|org|item)|envelat-(calendar\b|occupancy|promotion|team|tasks|loans|home)/', $screen->id . ' ' );
 	$nav     = array();
 	// Un web amb calendari propi pot amagar el menú de l'agenda: llavors tampoc surt aquí.
-	$agenda = in_array( $event, array_column( (array) ( $GLOBALS['menu'] ?? array() ), 2 ), true );
+	$own = in_array( $event, array_column( (array) ( $GLOBALS['menu'] ?? array() ), 2 ), true ) ? admin_url( $event ) : '';
+	// Aquest mateix web hi pot posar l'adreça del seu calendari.
+	$agenda = (string) apply_filters( 'envelat_admin_agenda_url', $own );
 	if ( $agenda && current_user_can( 'edit_posts' ) ) {
-		$nav[] = array( __( 'Agenda', 'envelat' ), admin_url( $event ), ! $reports && ! $setup && ! $manage );
+		$nav[] = array( __( 'Agenda', 'envelat' ), $agenda, ! $reports && ! $setup && ! $manage );
 	}
 	if ( defined( 'ENVELAT_DOSSIER_CAP' ) && current_user_can( ENVELAT_DOSSIER_CAP ) ) {
 		$nav[] = array( __( 'Programming', 'envelat' ), admin_url( 'admin.php?page=envelat-calendar' ), $manage );
@@ -87,3 +89,18 @@ add_action(
 		echo '<style>#adminmenu .wp-submenu a[href*="#envelat-area-"]{pointer-events:none;cursor:default;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}#adminmenu .envelat-menu-area{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb066}#adminmenu .envelat-menu-child{display:block;padding-left:12px;opacity:.8}#adminmenu li:has(>a>.envelat-menu-hidden){display:none}</style>';
 	}
 );
+
+/** Agenda, Programming and Reports sit together, in the order of the header. */
+function envelat_admin_menu_order( array $order ): array {
+	$ours    = array( 'edit.php?post_type=envelat_event', 'envelat-programme', 'envmem-activities' );
+	$present = array_values( array_intersect( $ours, $order ) );
+	if ( count( $present ) < 2 ) {
+		return $order;
+	}
+	$anchor = in_array( 'envelat-programme', $order, true ) ? 'envelat-programme' : $present[0];
+	$rest   = array_values( array_diff( $order, array_diff( $present, array( $anchor ) ) ) );
+	array_splice( $rest, (int) array_search( $anchor, $rest, true ), 1, $present );
+	return $rest;
+}
+add_filter( 'custom_menu_order', '__return_true' );
+add_filter( 'menu_order', 'envelat_admin_menu_order', 1000 );
