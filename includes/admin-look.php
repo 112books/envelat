@@ -26,7 +26,7 @@ function envelat_admin_nav(): array {
 	$event   = 'edit.php?post_type=envelat_event';
 	$reports = (bool) preg_match( '/envmem/', $id );
 	$setup   = str_contains( $id, 'envelat-settings' );
-	$manage  = ! $reports && ! $setup && (bool) preg_match( '/envelat_(dossier|document|service|person|consent|org|item)|envelat-(calendar\b|occupancy|promotion|team|tasks)/', $screen->id . ' ' );
+	$manage  = ! $reports && ! $setup && (bool) preg_match( '/envelat_(dossier|document|service|person|consent|org|item)|envelat-(calendar\b|occupancy|promotion|team|tasks|loans)/', $screen->id . ' ' );
 	$nav     = array();
 	// Un web amb calendari propi pot amagar el menú de l'agenda: llavors tampoc surt aquí.
 	$agenda = in_array( $event, array_column( (array) ( $GLOBALS['menu'] ?? array() ), 2 ), true );
