@@ -83,3 +83,12 @@ body.envelat-admin .envelat-empty p,body.envelat-admin .envmem-empty p{margin:.3
 /* Editable rows of an organisation sheet. */
 body.envelat-admin #wpbody-content .envelat-rows td input:not([type=checkbox]),body.envelat-admin #wpbody-content .envelat-rows td select{width:100%}
 @media(max-width:782px){body.envelat-admin .envelat-rows,body.envelat-admin .envelat-rows :is(tbody,tr,td){display:block;width:auto!important}body.envelat-admin .envelat-rows thead{display:none}body.envelat-admin .envelat-rows td::before{content:attr(data-label);display:block;font-size:12px;color:var(--ink2)}}
+/* Promotion: one card per event. */
+body.envelat-admin .envelat-promo-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:.4rem 1.2rem .6rem;margin-top:1rem}
+body.envelat-admin .envelat-promo-card header{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+body.envelat-admin .envelat-promo-card header h2{margin:.6rem auto .4rem 0}
+.envelat-promo-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));gap:0 2rem}
+.envelat-promo-cols li{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:.5rem 0;margin:0}
+.envelat-promo-cols label{display:flex;gap:.6rem;align-items:flex-start}
+.envelat-promo-cols small{display:block;color:var(--ink2)}
+.envelat-promo-cols select{flex:none}
