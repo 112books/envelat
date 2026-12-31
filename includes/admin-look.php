@@ -8,8 +8,8 @@ defined( 'ABSPATH' ) || exit;
 /** Whether the current admin screen belongs to Envelat or one of its add-ons. */
 function envelat_admin_is_ours(): bool {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-	if ( ! $screen || str_contains( $screen->id, 'envmem-dashboard' ) ) {
-		return false; // The dashboard has its own full window.
+	if ( ! $screen ) {
+		return false;
 	}
 	return str_starts_with( (string) $screen->post_type, 'envelat_' ) || (bool) preg_match( '/envelat|envmem/', $screen->id );
 }
@@ -26,7 +26,7 @@ function envelat_admin_nav(): array {
 	$event   = 'edit.php?post_type=envelat_event';
 	$reports = (bool) preg_match( '/envmem/', $id );
 	$setup   = str_contains( $id, 'envelat-settings' );
-	$manage  = ! $reports && ! $setup && (bool) preg_match( '/envelat_(dossier|document|service|person|consent|org|item)|envelat-(calendar\b|occupancy|promotion|team|tasks|loans)/', $screen->id . ' ' );
+	$manage  = ! $reports && ! $setup && (bool) preg_match( '/envelat_(dossier|document|service|person|consent|org|item)|envelat-(calendar\b|occupancy|promotion|team|tasks|loans|home)/', $screen->id . ' ' );
 	$nav     = array();
 	// Un web amb calendari propi pot amagar el menú de l'agenda: llavors tampoc surt aquí.
 	$agenda = in_array( $event, array_column( (array) ( $GLOBALS['menu'] ?? array() ), 2 ), true );
@@ -79,3 +79,11 @@ function envelat_admin_header(): void {
 	echo '</nav><a class="envelat-lbcn" href="' . esc_url( $site ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Envelat website, by LinuxBCN', 'envelat' ) . '">Linux<span>BCN</span></a></div>';
 }
 add_action( 'in_admin_header', 'envelat_admin_header' );
+
+/* Menus grouped by areas: the titles are not links, sub-lists hang from their item. */
+add_action(
+	'admin_head',
+	static function (): void {
+		echo '<style>#adminmenu .wp-submenu a[href*="#envelat-area-"]{pointer-events:none;cursor:default;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}#adminmenu .envelat-menu-area{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb066}#adminmenu .envelat-menu-child{display:block;padding-left:12px;opacity:.8}#adminmenu li:has(>a>.envelat-menu-hidden){display:none}</style>';
+	}
+);
